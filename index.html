@@ -566,7 +566,7 @@
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
                     <div>
                         <h3 class="font-extrabold text-lg text-slate-900">Manage Catalog Rates, Stock Quantities, Pkg Weight & Out-of-Stock Status</h3>
-                        <p class="text-xs text-slate-500">Edit rate (₹), stock count, and package weight directly, or toggle items Out of Stock.</p>
+                        <p class="text-xs text-slate-500">Edit rate (₹), stock count, and package weight directly, or toggle items Out of Stock. Changes sync to Supabase.</p>
                     </div>
                     <span id="kds-catalog-count" class="px-3 py-1 rounded-full bg-emerald-50 text-farm-700 font-extrabold text-xs border border-emerald-200 self-start">0 Items</span>
                 </div>
@@ -1351,30 +1351,118 @@
             return 1000;
         }
 
+        // --- PRODUCT NORMALIZATION & SUPABASE CLOUD SYNC ---
+        function normalizeProductRecord(row) {
+            return {
+                id: row.id,
+                name: row.name,
+                category: row.category || 'Vegetables',
+                unit: row.unit || '1 kg',
+                weightGrams: Number(row.weight_grams ?? row.weightGrams ?? 1000),
+                price: Number(row.price ?? 0),
+                stock: Number(row.stock ?? 0),
+                outOfStock: Boolean(row.out_of_stock ?? row.outOfStock ?? false),
+                badge: row.badge || '',
+                veg: row.veg !== undefined ? Boolean(row.veg) : true,
+                desc: row.desc || '',
+                image: row.image || '',
+                customizable: Boolean(row.customizable),
+                variants: Array.isArray(row.variants) ? row.variants : [],
+                addons: Array.isArray(row.addons) ? row.addons : []
+            };
+        }
+
+        function toDbProductPayload(p) {
+            return {
+                id: p.id,
+                name: p.name,
+                category: p.category,
+                unit: p.unit,
+                weight_grams: Number(p.weightGrams || 1000),
+                price: Number(p.price || 0),
+                stock: Number(p.stock || 0),
+                out_of_stock: Boolean(p.outOfStock),
+                badge: p.badge || '',
+                veg: p.veg !== undefined ? Boolean(p.veg) : true,
+                desc: p.desc || '',
+                image: p.image || '',
+                customizable: Boolean(p.customizable),
+                variants: p.variants || [],
+                addons: p.addons || []
+            };
+        }
+
+        async function fetchProductsFromCloud() {
+            if (!supabaseClient) return;
+            const { data, error } = await supabaseClient
+                .from('products')
+                .select('*')
+                .order('created_at', { ascending: false });
+
+            if (error) {
+                console.error('Error fetching products from Supabase:', error.message);
+                const savedProducts = localStorage.getItem('ff_products');
+                state.products = savedProducts
+                    ? JSON.parse(savedProducts).map(normalizeProductRecord)
+                    : JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+                return;
+            }
+
+            if (data && data.length > 0) {
+                state.products = data.map(normalizeProductRecord);
+                localStorage.setItem('ff_products', JSON.stringify(state.products));
+            } else {
+                state.products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+                localStorage.setItem('ff_products', JSON.stringify(state.products));
+                await supabaseClient
+                    .from('products')
+                    .upsert(state.products.map(toDbProductPayload));
+            }
+            refreshAllUI();
+        }
+
+        async function saveProductToCloud(productObj) {
+            if (!supabaseClient) return;
+            const { error } = await supabaseClient
+                .from('products')
+                .upsert([toDbProductPayload(productObj)]);
+            if (error) {
+                console.error('Error saving product to Supabase:', error.message);
+                showToast('Cloud sync failed for product update', 'error');
+            }
+        }
+
+        async function deleteProductFromCloud(productId) {
+            if (!supabaseClient) return;
+            const { error } = await supabaseClient
+                .from('products')
+                .delete()
+                .eq('id', productId);
+            if (error) {
+                console.error('Error deleting product from Supabase:', error.message);
+            }
+        }
+
         async function loadState() {
             try {
                 const savedCart = localStorage.getItem('ff_cart');
-                const savedProducts = localStorage.getItem('ff_products');
                 const savedConfig = localStorage.getItem('ff_config');
                 const savedStoreOpen = localStorage.getItem('ff_store_open');
 
                 if (savedCart) state.cart = JSON.parse(savedCart);
-                if (savedProducts) {
-                    state.products = JSON.parse(savedProducts).map(p => ({
-                        ...p,
-                        outOfStock: Boolean(p.outOfStock)
-                    }));
-                } else {
-                    state.products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
-                }
                 if (savedConfig) {
                     state.config = { ...state.config, ...JSON.parse(savedConfig) };
                 }
                 if (savedStoreOpen !== null) state.storeOpen = JSON.parse(savedStoreOpen);
 
                 if (supabaseClient) {
+                    await fetchProductsFromCloud();
                     await fetchOrdersFromCloud();
                 } else {
+                    const savedProducts = localStorage.getItem('ff_products');
+                    state.products = savedProducts
+                        ? JSON.parse(savedProducts).map(normalizeProductRecord)
+                        : JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
                     const savedOrders = localStorage.getItem('ff_orders');
                     if (savedOrders) state.orders = JSON.parse(savedOrders);
                 }
@@ -1504,6 +1592,13 @@
                     .channel('public:orders')
                     .on('postgres_changes', { event: '*', schema: 'public', table: 'orders' }, () => {
                         fetchOrdersFromCloud();
+                    })
+                    .subscribe();
+
+                supabaseClient
+                    .channel('public:products')
+                    .on('postgres_changes', { event: '*', schema: 'public', table: 'products' }, () => {
+                        fetchProductsFromCloud();
                     })
                     .subscribe();
             }
@@ -2298,13 +2393,14 @@
         }
 
         async function finalizeOrder(orderObj) {
-            orderObj.items.forEach(ordered => {
+            for (const ordered of orderObj.items) {
                 const prod = state.products.find(p => p.id === ordered.itemId);
                 if (prod) {
                     prod.stock = Math.max(0, Number(prod.stock) - Number(ordered.qty));
                     if (prod.stock === 0) prod.outOfStock = true;
+                    await saveProductToCloud(prod);
                 }
-            });
+            }
 
             state.orders.unshift(orderObj);
             state.cart = [];
@@ -3028,7 +3124,7 @@
             reader.readAsDataURL(file);
         }
 
-        function handleAddNewProduct(event) {
+        async function handleAddNewProduct(event) {
             event.preventDefault();
             const name = document.getElementById('new-prod-name').value.trim();
             const category = document.getElementById('new-prod-category').value;
@@ -3040,15 +3136,34 @@
             const finalImage = state.newProductPhotoBase64 || document.getElementById('new-prod-image-url').value.trim() || 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80';
             const weightGrams = parseWeightGramsFromText(unit) || 1000;
 
-            state.products.unshift({ id: 'ff-' + Date.now(), name, category, unit, weightGrams, price, stock, outOfStock: stock <= 0, badge, veg: true, desc, image: finalImage });
+            const newProd = {
+                id: 'ff-' + Date.now(),
+                name,
+                category,
+                unit,
+                weightGrams,
+                price,
+                stock,
+                outOfStock: stock <= 0,
+                badge,
+                veg: true,
+                desc,
+                image: finalImage,
+                customizable: false,
+                variants: [],
+                addons: []
+            };
+
+            state.products.unshift(newProd);
             state.newProductPhotoBase64 = '';
             document.getElementById('add-product-form').reset();
             saveState();
+            await saveProductToCloud(newProd);
             refreshAllUI();
             showToast(`Added "${name}"!`, 'success');
         }
 
-        function updateCatalogProductFields(itemId, field, rawValue) {
+        async function updateCatalogProductFields(itemId, field, rawValue) {
             const prod = state.products.find(p => p.id === itemId);
             if (!prod) return;
 
@@ -3086,16 +3201,18 @@
             }
 
             saveState();
+            await saveProductToCloud(prod);
             renderMenu();
             updateCartUI();
             showToast(`Updated ${prod.name}`, 'success');
         }
 
-        function toggleProductOutOfStock(itemId, checked) {
+        async function toggleProductOutOfStock(itemId, checked) {
             const prod = state.products.find(p => p.id === itemId);
             if (!prod) return;
             prod.outOfStock = Boolean(checked);
             saveState();
+            await saveProductToCloud(prod);
             renderMenu();
             updateCartUI();
             showToast(`${prod.name} marked ${prod.outOfStock ? 'Out of Stock' : 'In Stock'}`, prod.outOfStock ? 'warning' : 'success');
@@ -3148,9 +3265,10 @@
             }).join('');
         }
 
-        function deleteProductFromCatalog(itemId) {
+        async function deleteProductFromCatalog(itemId) {
             state.products = state.products.filter(p => p.id !== itemId);
             saveState();
+            await deleteProductFromCloud(itemId);
             refreshAllUI();
             showToast('Product removed', 'warning');
         }
