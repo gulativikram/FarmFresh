@@ -79,7 +79,7 @@
                 <div>
                     <div class="flex items-center gap-2">
                         <h1 class="font-extrabold text-base sm:text-xl tracking-tight text-slate-900">Farm Fresh</h1>
-                        <span id="store-status-badge" class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        <span id="store-status-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Open Now
                         </span>
                     </div>
@@ -132,8 +132,8 @@
                     <i data-lucide="clock" class="w-5 h-5"></i>
                 </div>
                 <div>
-                    <h3 class="font-bold text-base">Store is Currently Closed for New Orders</h3>
-                    <p class="text-xs text-red-100">Order intake is paused right now. Please check back soon for next-day delivery slots.</p>
+                    <h3 class="font-bold text-base">Store is Closed</h3>
+                    <p class="text-xs text-red-100">Store is currently closed for new orders. Please check back when the store reopens.</p>
                 </div>
             </div>
         </div>
@@ -309,7 +309,7 @@
                     </span>
                 </div>
                 <h2 class="text-xl sm:text-2xl font-extrabold mt-1.5">Operations, Procurement & Daily MIS</h2>
-                <p class="text-xs text-slate-400">Manage next-day slot orders, aggregate weight procurement lists, daily MIS reports & store configuration.</p>
+                <p class="text-xs text-slate-400">Manage next-day slot orders, modify/cancel/refund orders, aggregate procurement lists, daily MIS & store configuration.</p>
             </div>
 
             <div class="flex flex-wrap items-center gap-3">
@@ -574,7 +574,7 @@
             </div>
         </div>
 
-        <!-- KDS TAB 5: SETTINGS, UPI, OFFERS, 3KM RADIUS -->
+        <!-- KDS TAB 5: SETTINGS, UPI, MIN ORDER, 3KM RADIUS & ZONE B PER-KM CHARGE -->
         <div id="kds-settings-section" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
             
             <!-- Configurable UPI ID Box -->
@@ -605,33 +605,39 @@
                 </button>
             </div>
 
+            <!-- Portal PINs & Minimum Order Threshold Configuration -->
             <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-4">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center">
                         <i data-lucide="shield-lock" class="w-5 h-5"></i>
                     </div>
                     <div>
-                        <h3 class="font-extrabold text-base text-slate-900">Portal Access PIN Configuration</h3>
-                        <p class="text-xs text-slate-500">Configure 4-digit security PINs for Store Ops KDS and Rider Portal.</p>
+                        <h3 class="font-extrabold text-base text-slate-900">Portal Access PINs & Minimum Order Threshold</h3>
+                        <p class="text-xs text-slate-500">Configure 4-digit security PINs and minimum cart subtotal required for checkout.</p>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-2 gap-4 pt-2">
-                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
-                        <label class="block text-[11px] font-extrabold text-slate-700 mb-1">Store Ops KDS PIN</label>
-                        <input id="cfg-kds-pin" type="text" maxlength="4" pattern="\d{4}" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono text-base font-extrabold tracking-widest text-center bg-white focus:outline-none focus:border-farm-600">
+                <div class="grid grid-cols-3 gap-3 pt-2">
+                    <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+                        <label class="block text-[10px] font-extrabold text-slate-700 mb-1">Store Ops PIN</label>
+                        <input id="cfg-kds-pin" type="text" maxlength="4" pattern="\d{4}" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 font-mono text-sm font-extrabold tracking-widest text-center bg-white focus:outline-none focus:border-farm-600">
                     </div>
-                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
-                        <label class="block text-[11px] font-extrabold text-slate-700 mb-1">Rider Portal PIN</label>
-                        <input id="cfg-rider-pin" type="text" maxlength="4" pattern="\d{4}" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono text-base font-extrabold tracking-widest text-center bg-white focus:outline-none focus:border-amber-600">
+                    <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+                        <label class="block text-[10px] font-extrabold text-slate-700 mb-1">Rider PIN</label>
+                        <input id="cfg-rider-pin" type="text" maxlength="4" pattern="\d{4}" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 font-mono text-sm font-extrabold tracking-widest text-center bg-white focus:outline-none focus:border-amber-600">
+                    </div>
+                    <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200">
+                        <label class="block text-[10px] font-extrabold text-amber-900 mb-1">Min Order (₹)</label>
+                        <input id="cfg-min-order-amount" type="number" min="0" placeholder="199" class="w-full px-2.5 py-2 rounded-xl border border-amber-300 font-mono text-sm font-extrabold text-center bg-white focus:outline-none focus:border-amber-600">
                     </div>
                 </div>
 
                 <button onclick="savePortalPinsConfig()" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs transition">
-                    Save Portal PINs
+                    Save PINs & Minimum Order Threshold
                 </button>
             </div>
 
+            <!-- Base Store Location, Zone A (< 3 km) & Zone B (> 3 km) Delivery Controls -->
             <div class="lg:col-span-2 bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-5">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div class="flex items-center gap-3">
@@ -639,8 +645,8 @@
                             <i data-lucide="radar" class="w-5 h-5"></i>
                         </div>
                         <div>
-                            <h3 class="font-extrabold text-base text-slate-900">Base Store Location & 3 km Delivery Radius Controls</h3>
-                            <p class="text-xs text-slate-500">Configure store hub GPS and delivery fees for within 3 km and beyond 3 km zones.</p>
+                            <h3 class="font-extrabold text-base text-slate-900">Base Store Location & Zone A / Zone B Delivery Charges</h3>
+                            <p class="text-xs text-slate-500">Configure store hub GPS, Zone A (≤ 3 km) flat fee, and Zone B (> 3 km) per-km charge (Distance × Charge/km).</p>
                         </div>
                     </div>
                 </div>
@@ -670,11 +676,12 @@
                             </div>
                         </div>
 
+                        <!-- Zone A: Within 3 km -->
                         <div class="p-4 rounded-2xl border-2 border-emerald-200 bg-emerald-50/40 space-y-2.5">
                             <div class="flex items-center justify-between">
                                 <div>
-                                    <span class="font-extrabold text-xs text-slate-900 block">Zone A: Within 3 km Radius</span>
-                                    <span class="text-[10px] text-slate-500">Hyperlocal express zone</span>
+                                    <span class="font-extrabold text-xs text-slate-900 block">Zone A: Less than 3 km</span>
+                                    <span class="text-[10px] text-slate-500">Hyperlocal express zone (≤ 3 km)</span>
                                 </div>
                                 <label class="relative inline-flex items-center cursor-pointer">
                                     <input id="cfg-within-3km-enabled" type="checkbox" onchange="saveDeliveryZoneConfig()" class="sr-only peer">
@@ -682,13 +689,31 @@
                                 </label>
                             </div>
                             <div class="flex items-center justify-between gap-2 pt-1">
-                                <label class="text-[11px] font-bold text-slate-700">Delivery Fee (₹):</label>
+                                <label class="text-[11px] font-bold text-slate-700">Zone A Delivery Fee (₹):</label>
                                 <input id="cfg-within-3km-fee" type="number" min="0" class="w-24 px-2.5 py-1 rounded-lg border border-slate-300 font-mono text-xs font-bold text-right bg-white">
                             </div>
                         </div>
 
+                        <!-- Zone B: Beyond 3 km (Distance * Charge/km) -->
+                        <div class="p-4 rounded-2xl border-2 border-amber-200 bg-amber-50/40 space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <span class="font-extrabold text-xs text-slate-900 block">Zone B: Beyond 3 km</span>
+                                    <span class="text-[10px] text-slate-500">Fee = Delivery Distance × Charge/km</span>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input id="cfg-beyond-3km-enabled" type="checkbox" onchange="saveDeliveryZoneConfig()" class="sr-only peer">
+                                    <div class="w-11 h-6 bg-slate-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-600"></div>
+                                </label>
+                            </div>
+                            <div class="flex items-center justify-between gap-2 pt-1">
+                                <label class="text-[11px] font-bold text-slate-700">Charge / km (₹):</label>
+                                <input id="cfg-beyond-3km-per-km" type="number" min="0" step="0.5" class="w-24 px-2.5 py-1 rounded-lg border border-slate-300 font-mono text-xs font-bold text-right bg-white">
+                            </div>
+                        </div>
+
                         <button onclick="saveDeliveryZoneConfig()" class="w-full py-2.5 rounded-xl bg-farm-600 hover:bg-farm-700 text-white font-extrabold text-xs transition shadow-sm">
-                            Save Store Hub & Radius Settings
+                            Save Store Hub & Zone Settings
                         </button>
                     </div>
 
@@ -771,6 +796,15 @@
             <div id="cart-items-container" class="space-y-3 hidden"></div>
 
             <div id="checkout-form-section" class="hidden space-y-5 pt-4 border-t border-slate-200">
+                <!-- MINIMUM ORDER THRESHOLD WARNING BANNER -->
+                <div id="min-order-warning-banner" class="hidden p-3.5 rounded-2xl bg-red-50 border border-red-200 text-xs text-red-800 flex items-start gap-2.5">
+                    <i data-lucide="alert-circle" class="w-4 h-4 text-red-600 shrink-0 mt-0.5"></i>
+                    <div>
+                        <span class="font-extrabold block">Minimum Order Value Not Met</span>
+                        <span id="min-order-warning-text" class="text-[11px] block mt-0.5">Minimum produce order value is ₹199.</span>
+                    </div>
+                </div>
+
                 <!-- NEXT-DAY DELIVERY SLOT & SCHEDULE BANNER -->
                 <div class="p-3.5 rounded-2xl bg-emerald-50/90 border border-emerald-200 space-y-3">
                     <div class="flex items-start gap-2.5">
@@ -829,11 +863,16 @@
                         <div>
                             <div class="flex items-center justify-between mb-1">
                                 <label class="block text-[11px] font-bold text-slate-700">Complete Delivery Address *</label>
-                                <button type="button" onclick="captureCustomerGPS('checkout')" class="text-[11px] font-bold text-farm-600 hover:underline flex items-center gap-1">
-                                    <i data-lucide="crosshair" class="w-3 h-3"></i> Use Live GPS
+                                <button id="checkout-gps-btn" type="button" onclick="captureCustomerGPS('checkout')" class="px-2.5 py-1 rounded-lg bg-farm-600 hover:bg-farm-700 text-white text-[11px] font-extrabold flex items-center gap-1 shadow-xs transition">
+                                    <i data-lucide="crosshair" class="w-3 h-3"></i> Use Live GPS *
                                 </button>
                             </div>
                             <textarea id="cust-address" rows="2" placeholder="Flat/House No., Building, Street..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-medium focus:outline-none focus:border-farm-600"></textarea>
+
+                            <div id="checkout-gps-requirement-note" class="mt-1.5 px-2.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] font-bold text-amber-800 flex items-center justify-between">
+                                <span>Mandatory: Click "Use Live GPS" to verify delivery pin</span>
+                                <span id="gps-verified-badge" class="px-1.5 py-0.5 rounded bg-amber-200 text-amber-950 text-[10px] font-extrabold">PENDING</span>
+                            </div>
 
                             <div class="mt-2.5 p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
                                 <div class="flex items-center justify-between gap-1">
@@ -841,7 +880,7 @@
                                 </div>
                                 <div id="checkout-leaflet-map" class="w-full h-36 rounded-xl border border-slate-200 z-10"></div>
                                 <div id="delivery-distance-status" class="flex items-center justify-between text-[11px] font-bold px-2.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200">
-                                    <span id="distance-km-label">1.2 km from store (Within 3 km Zone)</span>
+                                    <span id="distance-km-label">1.2 km from store (Zone A: Within 3 km)</span>
                                     <span id="distance-zone-badge" class="uppercase text-[10px] font-extrabold">Serviceable</span>
                                 </div>
                             </div>
@@ -1026,25 +1065,87 @@
         </div>
     </div>
 
-    <!-- MODAL 4: ORDER CANCELLATION -->
+    <!-- MODAL 4: OPS ORDER CANCELLATION & REFUND -->
     <div id="cancel-modal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl">
             <div class="w-12 h-12 rounded-2xl bg-red-100 text-red-600 flex items-center justify-center mb-4">
                 <i data-lucide="alert-triangle" class="w-6 h-6"></i>
             </div>
-            <h3 class="font-extrabold text-lg text-slate-900">Cancel Order <span id="cancel-modal-order-id" class="font-mono text-red-600"></span>?</h3>
-            <p class="text-xs text-slate-500 mt-1 mb-4">Please select a reason for cancellation. If paid via UPI, an instant refund reference will be generated.</p>
+            <h3 class="font-extrabold text-lg text-slate-900">Ops Cancel / Refund Order <span id="cancel-modal-order-id" class="font-mono text-red-600"></span>?</h3>
+            <p class="text-xs text-slate-500 mt-1 mb-4">Select a cancellation/refund reason. If paid via UPI (or marked for refund), an instant refund reference will be recorded.</p>
             
-            <select id="cancel-reason-select" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold mb-4 focus:outline-none focus:border-red-500">
-                <option value="Ordered by mistake">Ordered by mistake</option>
-                <option value="Want to change delivery slot or address">Want to change delivery slot or address</option>
-                <option value="Produce out of stock / Store request">Produce out of stock / Store request</option>
-                <option value="Schedule changed">Schedule changed</option>
+            <select id="cancel-reason-select" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold mb-3 focus:outline-none focus:border-red-500">
+                <option value="Customer requested cancellation via Ops">Customer requested cancellation via Ops</option>
+                <option value="Produce out of stock / Quality check hold">Produce out of stock / Quality check hold</option>
+                <option value="Delivery address unserviceable">Delivery address unserviceable</option>
+                <option value="Duplicate order / Schedule changed">Duplicate order / Schedule changed</option>
             </select>
+
+            <label class="flex items-center gap-2 text-xs font-bold text-slate-700 mb-4 bg-slate-50 p-2.5 rounded-xl border border-slate-200 cursor-pointer">
+                <input id="ops-issue-refund-checkbox" type="checkbox" checked class="accent-red-600 w-4 h-4">
+                <span>Issue / Record Refund Reference (₹<span id="cancel-modal-refund-amt">0</span>)</span>
+            </label>
 
             <div class="flex items-center gap-2.5">
                 <button onclick="closeCancelModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">Keep Order</button>
-                <button onclick="confirmOrderCancellation()" class="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs transition">Confirm Cancel</button>
+                <button onclick="confirmOrderCancellation()" class="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs transition">Confirm Cancel & Refund</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 4B: OPS MODIFY ORDER MODAL -->
+    <div id="ops-modify-modal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+            <div class="p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+                <div>
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-farm-600">Ops Order Editor</span>
+                    <h3 class="font-extrabold text-lg text-slate-900">Modify Order <span id="ops-mod-order-id" class="font-mono text-farm-700"></span></h3>
+                </div>
+                <button onclick="closeOpsModifyModal()" class="p-2 rounded-xl hover:bg-slate-200 text-slate-500">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-5 overflow-y-auto space-y-4 flex-1 text-xs">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-700 mb-1">Delivery Date</label>
+                        <input id="ops-mod-date" type="date" class="w-full px-3 py-2 rounded-xl border border-slate-200 font-bold focus:outline-none focus:border-farm-600">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-700 mb-1">Delivery Slot</label>
+                        <select id="ops-mod-slot" class="w-full px-3 py-2 rounded-xl border border-slate-200 font-bold bg-white focus:outline-none focus:border-farm-600">
+                            <option value="09:00 AM - 12:00 PM">09:00 AM - 12:00 PM</option>
+                            <option value="12:00 PM - 03:00 PM">12:00 PM - 03:00 PM</option>
+                            <option value="03:00 PM - 06:00 PM">03:00 PM - 06:00 PM</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Delivery Address</label>
+                    <textarea id="ops-mod-address" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-200 font-medium focus:outline-none focus:border-farm-600"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Packing / Ops Notes</label>
+                    <input id="ops-mod-notes" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-200 font-medium focus:outline-none focus:border-farm-600">
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-2">Order Items & Quantities</label>
+                    <div id="ops-mod-items-list" class="space-y-2"></div>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+                    <span class="font-bold text-slate-600">Updated Grand Total</span>
+                    <span id="ops-mod-total-preview" class="font-mono font-extrabold text-base text-farm-700">₹0</span>
+                </div>
+            </div>
+
+            <div class="p-4 border-t border-slate-100 bg-slate-50 flex items-center gap-2.5">
+                <button onclick="closeOpsModifyModal()" class="flex-1 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs transition">Discard</button>
+                <button onclick="saveOpsOrderModification()" class="flex-1 py-2.5 rounded-xl bg-farm-600 hover:bg-farm-700 text-white font-extrabold text-xs transition">Save Modified Order</button>
             </div>
         </div>
     </div>
@@ -1261,6 +1362,7 @@
                 upiName: 'Farm Fresh Produce',
                 kdsPin: '1234',
                 riderPin: '5678',
+                minOrderAmount: 199,
                 promoEnabled: true,
                 promoCode: 'FRESH15',
                 promoPercent: 15,
@@ -1270,17 +1372,18 @@
                 within3kmEnabled: true,
                 within3kmFee: 0,
                 beyond3kmEnabled: true,
-                beyond3kmFee: 49
+                beyond3kmPerKmCharge: 15
             },
             customerLocation: {
                 address: 'Block B, Connaught Place, New Delhi',
                 lat: 28.6380,
                 lng: 77.2210,
-                gpsVerified: true
+                gpsVerified: false
             },
             activeCustomizingItem: null,
             pendingOrderDraft: null,
-            cancelingOrderId: null
+            cancelingOrderId: null,
+            modifyingOrderDraft: null
         };
 
         let checkoutMap = null;
@@ -1301,7 +1404,6 @@
             return `${yr}-${mo}-${da}`;
         }
 
-        // Any order placed up to 23:59:59 PM on Day D gets processed & delivered on Day D + 1
         function getNextDaySchedule(orderTimestamp = new Date()) {
             const orderDate = new Date(orderTimestamp);
             const nextDay = new Date(orderDate.getFullYear(), orderDate.getMonth(), orderDate.getDate() + 1);
@@ -1451,7 +1553,8 @@
 
                 if (savedCart) state.cart = JSON.parse(savedCart);
                 if (savedConfig) {
-                    state.config = { ...state.config, ...JSON.parse(savedConfig) };
+                    const parsedCfg = JSON.parse(savedConfig);
+                    state.config = { ...state.config, ...parsedCfg };
                 }
                 if (savedStoreOpen !== null) state.storeOpen = JSON.parse(savedStoreOpen);
 
@@ -1464,7 +1567,7 @@
                         ? JSON.parse(savedProducts).map(normalizeProductRecord)
                         : JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
                     const savedOrders = localStorage.getItem('ff_orders');
-                    if (savedOrders) state.orders = JSON.parse(savedOrders);
+                    if (savedOrders) state.orders = JSON.parse(savedOrders).map(normalizeOrderRecord);
                 }
             } catch (e) {
                 console.warn('State load error:', e);
@@ -1485,12 +1588,34 @@
                 distanceKm: row.customer_distance_km || 1.2
             };
 
+            // Extract embedded slot/date if stored inside customer_notes metadata or customer object
+            let extractedSlot = row.delivery_slot || row.deliverySlot || customerObj.deliverySlot || '';
+            let extractedDate = row.delivery_date || row.deliveryDate || customerObj.deliveryDate || '';
+            let cleanNotes = customerObj.notes || '';
+
+            if (!extractedSlot && typeof cleanNotes === 'string') {
+                const slotMatch = cleanNotes.match(/\[SLOT:([^\]]+)\]/);
+                if (slotMatch) {
+                    extractedSlot = slotMatch[1].trim();
+                    cleanNotes = cleanNotes.replace(slotMatch[0], '').trim();
+                }
+            }
+            if (!extractedDate && typeof cleanNotes === 'string') {
+                const dateMatch = cleanNotes.match(/\[DATE:([^\]]+)\]/);
+                if (dateMatch) {
+                    extractedDate = dateMatch[1].trim();
+                    cleanNotes = cleanNotes.replace(dateMatch[0], '').trim();
+                }
+            }
+
+            customerObj.notes = cleanNotes;
+
             return {
                 id: row.id,
                 createdAt,
                 orderDate: row.order_date || row.orderDate || sched.orderDateStr,
-                deliveryDate: row.delivery_date || row.deliveryDate || customerObj.deliveryDate || sched.deliveryDateStr,
-                deliverySlot: row.delivery_slot || row.deliverySlot || customerObj.deliverySlot || DELIVERY_SLOTS[0],
+                deliveryDate: extractedDate || sched.deliveryDateStr,
+                deliverySlot: extractedSlot || DELIVERY_SLOTS[0],
                 customer: customerObj,
                 items: row.items || [],
                 totals: row.totals || { subtotal: 0, discountAmount: 0, gst: 0, delivery: 0, total: 0 },
@@ -1526,6 +1651,8 @@
 
         async function saveOrderToCloud(orderObj) {
             if (!supabaseClient) return;
+            const encodedNotes = `${orderObj.customer.notes || ''} [DATE:${orderObj.deliveryDate}] [SLOT:${orderObj.deliverySlot}]`.trim();
+
             const { error } = await supabaseClient
                 .from('orders')
                 .upsert([{
@@ -1534,7 +1661,7 @@
                     customer_name: orderObj.customer.name,
                     customer_phone: orderObj.customer.phone,
                     customer_address: orderObj.customer.address,
-                    customer_notes: orderObj.customer.notes,
+                    customer_notes: encodedNotes,
                     customer_lat: orderObj.customer.lat,
                     customer_lng: orderObj.customer.lng,
                     customer_distance_km: orderObj.customer.distanceKm,
@@ -1634,6 +1761,7 @@
                 }
             });
 
+            if (viewName === 'customer') updateStoreStatusUI();
             if (viewName === 'kitchen') renderKDS();
             if (viewName === 'rider') renderRiderPortal();
             lucide.createIcons();
@@ -1696,15 +1824,15 @@
 
             if (state.storeOpen) {
                 badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Open till 23:59 PM`;
-                badge.className = 'hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
+                badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
                 banner.classList.add('hidden');
                 if (kdsBtn) {
                     kdsBtn.className = 'px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-2 transition';
                     kdsText.textContent = 'Store: OPEN (Accepting Orders)';
                 }
             } else {
-                badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-red-500"></span> Store Closed`;
-                badge.className = 'hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-red-50 text-red-700 border border-red-200';
+                badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-red-500"></span> Store is Closed`;
+                badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-red-50 text-red-700 border border-red-200';
                 banner.classList.remove('hidden');
                 if (kdsBtn) {
                     kdsBtn.className = 'px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold flex items-center gap-2 transition';
@@ -1782,7 +1910,7 @@
             const cartQty = state.cart.filter(c => c.itemId === item.id).reduce((sum, c) => sum + c.qty, 0);
 
             return `
-                <div class="bg-white rounded-3xl border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col ${!available ? 'opacity-75' : ''}">
+                <div class="bg-white rounded-3xl border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col ${!available || !state.storeOpen ? 'opacity-80' : ''}">
                     <div class="relative h-44 sm:h-48 bg-slate-100 overflow-hidden">
                         <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover ${!available ? 'grayscale' : ''}" onerror="this.src='https://placehold.co/600x400/15803d/ffffff?text=Farm+Fresh+Produce'">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
@@ -1815,11 +1943,13 @@
                         </div>
 
                         <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
-                            <span class="text-[11px] font-semibold ${!available ? 'text-red-600' : 'text-farm-700'}">
-                                ${!available ? 'Out of stock' : 'Fresh & available'}
+                            <span class="text-[11px] font-semibold ${!state.storeOpen ? 'text-red-600' : !available ? 'text-red-600' : 'text-farm-700'}">
+                                ${!state.storeOpen ? 'Store is closed' : !available ? 'Out of stock' : 'Fresh & available'}
                             </span>
 
-                            ${!available ? `
+                            ${!state.storeOpen ? `
+                                <button disabled class="px-3.5 py-2 rounded-xl bg-red-50 text-red-500 border border-red-200 font-bold text-xs cursor-not-allowed">Store Closed</button>
+                            ` : !available ? `
                                 <button disabled class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-400 font-bold text-xs cursor-not-allowed">Sold Out</button>
                             ` : cartQty > 0 ? `
                                 <div class="flex items-center gap-2 bg-farm-600 text-white rounded-xl p-1 shadow-md shadow-farm-600/20">
@@ -1915,7 +2045,7 @@
 
         function handleAddItemClick(itemId) {
             if (!state.storeOpen) {
-                showToast('Store is currently closed for new orders!', 'error');
+                showToast('Store is closed! New orders are paused.', 'error');
                 return;
             }
             const item = state.products.find(m => m.id === itemId);
@@ -2073,12 +2203,22 @@
             return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
         }
 
+        // Zone A (<= 3km): configurable flat fee
+        // Zone B (> 3km): Delivery Distance * Charge/km
         function evaluateDeliveryZone() {
-            const distKm = calculateHaversineKm(Number(state.config.storeLat), Number(state.config.storeLng), Number(state.customerLocation.lat), Number(state.customerLocation.lng));
+            const distKm = Number(calculateHaversineKm(
+                Number(state.config.storeLat),
+                Number(state.config.storeLng),
+                Number(state.customerLocation.lat),
+                Number(state.customerLocation.lng)
+            ).toFixed(2));
             const isWithin3km = distKm <= 3.0;
-            const serviceable = isWithin3km ? state.config.within3kmEnabled : state.config.beyond3kmEnabled;
-            const fee = isWithin3km ? Number(state.config.within3kmFee) : Number(state.config.beyond3kmFee);
-            return { distanceKm: Number(distKm.toFixed(2)), isWithin3km, serviceable, fee };
+            const serviceable = isWithin3km ? Boolean(state.config.within3kmEnabled) : Boolean(state.config.beyond3kmEnabled);
+            const perKmRate = Number(state.config.beyond3kmPerKmCharge ?? 15);
+            const fee = isWithin3km
+                ? Number(state.config.within3kmFee ?? 0)
+                : Math.round(distKm * perKmRate);
+            return { distanceKm: distKm, isWithin3km, serviceable, fee, perKmRate };
         }
 
         function applyPromoCodeInCheckout() {
@@ -2140,6 +2280,33 @@
             checkoutSection.classList.remove('hidden');
             drawerFooter.classList.remove('hidden');
 
+            // Minimum Order Threshold Check
+            const minThreshold = Number(state.config.minOrderAmount || 0);
+            const belowMinOrder = minThreshold > 0 && subtotal < minThreshold;
+            const minBanner = document.getElementById('min-order-warning-banner');
+            const minBannerText = document.getElementById('min-order-warning-text');
+            if (belowMinOrder) {
+                minBanner.classList.remove('hidden');
+                minBannerText.textContent = `Minimum order amount is ₹${minThreshold}. Please add ₹${minThreshold - subtotal} more of fresh produce to proceed.`;
+            } else {
+                minBanner.classList.add('hidden');
+            }
+
+            // Mandatory GPS Verification Status Badge
+            const gpsNoteEl = document.getElementById('checkout-gps-requirement-note');
+            const gpsBadgeEl = document.getElementById('gps-verified-badge');
+            if (state.customerLocation.gpsVerified) {
+                gpsNoteEl.className = 'mt-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-[11px] font-bold text-emerald-800 flex items-center justify-between';
+                gpsNoteEl.firstElementChild.textContent = `✓ Live GPS Verified (${state.customerLocation.lat}, ${state.customerLocation.lng})`;
+                gpsBadgeEl.className = 'px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-extrabold';
+                gpsBadgeEl.textContent = 'VERIFIED';
+            } else {
+                gpsNoteEl.className = 'mt-1.5 px-2.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] font-bold text-amber-800 flex items-center justify-between';
+                gpsNoteEl.firstElementChild.textContent = 'Mandatory: Click "Use Live GPS" to verify delivery pin';
+                gpsBadgeEl.className = 'px-1.5 py-0.5 rounded bg-amber-200 text-amber-950 text-[10px] font-extrabold';
+                gpsBadgeEl.textContent = 'REQUIRED';
+            }
+
             const sched = getNextDaySchedule(new Date());
             const dateLabelEl = document.getElementById('checkout-next-day-date-label');
             if (dateLabelEl) {
@@ -2170,9 +2337,17 @@
             const ctaBtn = document.getElementById('place-order-cta-btn');
             const ctaText = document.getElementById('place-order-cta-text');
 
-            distKmLabel.textContent = `${zone.distanceKm} km from store (${zone.isWithin3km ? 'Within 3 km' : 'Beyond 3 km'})`;
+            distKmLabel.textContent = zone.isWithin3km
+                ? `${zone.distanceKm} km from store (Zone A: Within 3 km)`
+                : `${zone.distanceKm} km from store (Zone B: ${zone.distanceKm} km × ₹${zone.perKmRate}/km)`;
 
-            if (zone.serviceable) {
+            if (!state.storeOpen) {
+                distStatusEl.className = 'flex items-center justify-between text-[11px] font-bold px-2.5 py-1.5 rounded-xl bg-red-50 text-red-700 border border-red-200';
+                distBadge.textContent = 'STORE CLOSED';
+                ctaBtn.disabled = true;
+                ctaBtn.className = 'w-full py-3.5 px-5 rounded-2xl bg-red-600/90 text-white font-extrabold text-xs flex items-center justify-between cursor-not-allowed opacity-90';
+                ctaText.textContent = 'Store is Closed';
+            } else if (zone.serviceable) {
                 distStatusEl.className = 'flex items-center justify-between text-[11px] font-bold px-2.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200';
                 distBadge.textContent = delivery === 0 ? 'FREE DELIVERY' : `₹${delivery} FEE`;
                 ctaBtn.disabled = false;
@@ -2197,7 +2372,9 @@
 
             document.getElementById('bill-subtotal').textContent = `₹${subtotal}`;
             document.getElementById('bill-gst').textContent = `₹${gst}`;
-            document.getElementById('bill-delivery-label').textContent = `Delivery Fee`;
+            document.getElementById('bill-delivery-label').textContent = zone.isWithin3km
+                ? `Delivery Fee (Zone A ≤ 3 km)`
+                : `Delivery Fee (Zone B: ${zone.distanceKm} km × ₹${zone.perKmRate}/km)`;
             document.getElementById('bill-delivery').textContent = delivery === 0 ? 'FREE' : `₹${delivery}`;
             document.getElementById('bill-total').textContent = `₹${total}`;
             document.getElementById('footer-cta-amount').textContent = `₹${total}`;
@@ -2262,7 +2439,7 @@
 
         function captureCustomerGPS(source) {
             if (!navigator.geolocation) {
-                showToast('Geolocation not supported.', 'warning');
+                showToast('Geolocation not supported by your browser.', 'error');
                 return;
             }
             showToast('Capturing live GPS & resolving address...', 'info');
@@ -2278,13 +2455,16 @@
                     }
                 } catch (e) {}
 
+                state.customerLocation.gpsVerified = true;
                 updateCustomerMapCoordinates(lat, lng, addressLabel);
                 if (source === 'hero') {
                     const heroInput = document.getElementById('hero-location-input');
                     if (heroInput) heroInput.value = addressLabel;
                 }
-                showToast('GPS Pin captured!', 'success');
-            }, () => showToast('GPS capture failed.', 'warning'), { timeout: 8000, enableHighAccuracy: true });
+                showToast('Live GPS verified & pin captured!', 'success');
+            }, () => {
+                showToast('Unable to capture GPS. Please allow Location permission in your browser.', 'error');
+            }, { timeout: 8000, enableHighAccuracy: true });
         }
 
         function initiateOrderPlacement() {
@@ -2292,7 +2472,30 @@
                 showToast('Store is closed for new orders!', 'error');
                 return;
             }
+
             const totals = calculateCartTotals();
+
+            // 6. Minimum Order Threshold Validation
+            const minThreshold = Number(state.config.minOrderAmount || 0);
+            if (minThreshold > 0 && totals.subtotal < minThreshold) {
+                showToast(`Minimum order value is ₹${minThreshold}. Add ₹${minThreshold - totals.subtotal} more to checkout!`, 'error');
+                const minBanner = document.getElementById('min-order-warning-banner');
+                if (minBanner) minBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+
+            // 8. Mandatory "Use Live GPS" Validation
+            if (!state.customerLocation.gpsVerified) {
+                showToast('Error: Please click "Use Live GPS" to verify your location before placing the order.', 'error');
+                const gpsBtn = document.getElementById('checkout-gps-btn');
+                if (gpsBtn) {
+                    gpsBtn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    gpsBtn.classList.add('ring-4', 'ring-red-400');
+                    setTimeout(() => gpsBtn.classList.remove('ring-4', 'ring-red-400'), 2000);
+                }
+                return;
+            }
+
             if (!totals.zone.serviceable) {
                 showToast('Delivery zone currently paused.', 'error');
                 return;
@@ -2511,6 +2714,7 @@
             const steps = ['PREPARING', 'READY', 'OUT_FOR_DELIVERY', 'DELIVERED'];
             const currentIdx = steps.indexOf(order.status);
 
+            // 1. Customer cancel option removed from customer order view
             container.innerHTML = `
                 <div class="rounded-2xl border ${isCancelled ? 'border-red-200 bg-red-50/30' : 'border-slate-200 bg-white'} p-4 sm:p-5 shadow-sm">
                     <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
@@ -2583,18 +2787,21 @@
                         <button onclick="downloadOrderPDF('${order.id}')" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs flex items-center gap-1.5 transition">
                             <i data-lucide="download" class="w-3.5 h-3.5 text-harvest-400"></i> PDF Invoice
                         </button>
-                        ${order.status === 'PREPARING' ? `
-                            <button onclick="openCancelModal('${order.id}')" class="px-3 py-2 rounded-xl bg-red-50 text-red-600 border border-red-200 font-bold text-xs">Cancel Order</button>
-                        ` : ''}
+                        <span class="text-[11px] text-slate-400">Need changes? Contact Store Ops</span>
                     </div>
                 </div>
             `;
             lucide.createIcons();
         }
 
+        // --- 2. OPS CANCEL / REFUND & MODIFY ORDER CONTROLS ---
         function openCancelModal(orderId) {
+            const order = state.orders.find(o => o.id === orderId);
+            if (!order) return;
             state.cancelingOrderId = orderId;
             document.getElementById('cancel-modal-order-id').textContent = `#${orderId}`;
+            document.getElementById('cancel-modal-refund-amt').textContent = order.totals.total;
+            document.getElementById('ops-issue-refund-checkbox').checked = order.paymentStatus === 'PAID_UPI';
             document.getElementById('cancel-modal').classList.remove('hidden');
         }
 
@@ -2604,12 +2811,13 @@
             const order = state.orders.find(o => o.id === state.cancelingOrderId);
             if (!order) return;
             const reason = document.getElementById('cancel-reason-select').value;
+            const issueRefund = document.getElementById('ops-issue-refund-checkbox').checked;
             order.status = 'CANCELLED';
             order.cancelReason = reason;
 
             let refundRef = '';
-            if (order.paymentStatus === 'PAID_UPI') {
-                refundRef = `Instant UPI Refund (Ref: RFND-${Math.floor(100000 + Math.random() * 900000)})`;
+            if (issueRefund) {
+                refundRef = `Refund Processed ₹${order.totals.total} (Ref: RFND-${Math.floor(100000 + Math.random() * 900000)})`;
                 order.refundStatus = refundRef;
             }
 
@@ -2617,8 +2825,95 @@
             await updateOrderStatusInCloud(order.id, 'CANCELLED', reason, refundRef);
             closeCancelModal();
             refreshAllUI();
-            openMyOrdersModal(order.id);
-            showToast('Order cancelled.', 'warning');
+            showToast(`Order #${order.id} cancelled${issueRefund ? ' & refund recorded' : ''}.`, 'warning');
+        }
+
+        function openOpsModifyModal(orderId) {
+            const order = state.orders.find(o => o.id === orderId);
+            if (!order) return;
+            state.modifyingOrderDraft = JSON.parse(JSON.stringify(order));
+
+            document.getElementById('ops-mod-order-id').textContent = `#${order.id}`;
+            document.getElementById('ops-mod-date').value = order.deliveryDate;
+            document.getElementById('ops-mod-slot').value = order.deliverySlot;
+            document.getElementById('ops-mod-address').value = order.customer.address || '';
+            document.getElementById('ops-mod-notes').value = order.customer.notes || '';
+
+            renderOpsModItemsList();
+            document.getElementById('ops-modify-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeOpsModifyModal() {
+            document.getElementById('ops-modify-modal').classList.add('hidden');
+            state.modifyingOrderDraft = null;
+        }
+
+        function renderOpsModItemsList() {
+            const draft = state.modifyingOrderDraft;
+            if (!draft) return;
+            const listEl = document.getElementById('ops-mod-items-list');
+            listEl.innerHTML = draft.items.map((item, idx) => `
+                <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="min-w-0 flex-1">
+                        <span class="font-bold text-slate-900 block truncate">${item.name}</span>
+                        <span class="text-[10px] text-slate-500">₹${item.unitPrice} / pack ${item.customizationText ? '• ' + item.customizationText : ''}</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="adjustOpsModItemQty(${idx}, -1)" class="w-6 h-6 rounded-lg bg-white border border-slate-300 font-bold">-</button>
+                        <span class="font-mono font-extrabold px-1.5">${item.qty}</span>
+                        <button type="button" onclick="adjustOpsModItemQty(${idx}, 1)" class="w-6 h-6 rounded-lg bg-white border border-slate-300 font-bold">+</button>
+                    </div>
+                </div>
+            `).join('');
+
+            const subtotal = draft.items.reduce((s, i) => s + (i.unitPrice * i.qty), 0);
+            const discountAmount = draft.totals.discountAmount || 0;
+            const discountedSubtotal = Math.max(0, subtotal - discountAmount);
+            const gst = Math.round(discountedSubtotal * 0.05);
+            const delivery = subtotal === 0 ? 0 : (draft.totals.delivery || 0);
+            const total = discountedSubtotal + gst + delivery;
+
+            draft.totals = { ...draft.totals, subtotal, gst, delivery, total };
+            document.getElementById('ops-mod-total-preview').textContent = `₹${total}`;
+        }
+
+        function adjustOpsModItemQty(idx, delta) {
+            const draft = state.modifyingOrderDraft;
+            if (!draft || !draft.items[idx]) return;
+            draft.items[idx].qty += delta;
+            if (draft.items[idx].qty <= 0) {
+                if (draft.items.length === 1) {
+                    showToast('Order must keep at least 1 item (or use Cancel/Refund).', 'warning');
+                    draft.items[idx].qty = 1;
+                    return;
+                }
+                draft.items.splice(idx, 1);
+            }
+            renderOpsModItemsList();
+        }
+
+        async function saveOpsOrderModification() {
+            const draft = state.modifyingOrderDraft;
+            if (!draft) return;
+
+            const idx = state.orders.findIndex(o => o.id === draft.id);
+            if (idx === -1) return;
+
+            draft.deliveryDate = document.getElementById('ops-mod-date').value || draft.deliveryDate;
+            draft.deliverySlot = document.getElementById('ops-mod-slot').value || draft.deliverySlot;
+            draft.customer.address = document.getElementById('ops-mod-address').value.trim() || draft.customer.address;
+            draft.customer.notes = document.getElementById('ops-mod-notes').value.trim();
+            draft.customer.deliveryDate = draft.deliveryDate;
+            draft.customer.deliverySlot = draft.deliverySlot;
+
+            state.orders[idx] = draft;
+            saveState();
+            await saveOrderToCloud(draft);
+
+            closeOpsModifyModal();
+            refreshAllUI();
+            showToast(`Order #${draft.id} modified & saved!`, 'success');
         }
 
         // --- STORE OPS NAVIGATION & TABS ---
@@ -2704,12 +2999,15 @@
                 return;
             }
 
-            grid.innerHTML = filteredOrders.map(order => `
-                <div class="bg-white rounded-3xl border-2 ${order.status === 'PREPARING' ? 'border-farm-500 shadow-lg' : 'border-slate-200'} p-5 flex flex-col justify-between">
+            grid.innerHTML = filteredOrders.map(order => {
+                const isCancelled = order.status === 'CANCELLED';
+                const isDelivered = order.status === 'DELIVERED';
+                return `
+                <div class="bg-white rounded-3xl border-2 ${isCancelled ? 'border-red-200 bg-red-50/20' : order.status === 'PREPARING' ? 'border-farm-500 shadow-lg' : 'border-slate-200'} p-5 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
                             <span class="font-mono font-extrabold text-base text-slate-900">#${order.id}</span>
-                            <span class="px-2.5 py-1 rounded-lg border text-[10px] font-extrabold uppercase bg-emerald-50 text-farm-700">${order.status}</span>
+                            <span class="px-2.5 py-1 rounded-lg border text-[10px] font-extrabold uppercase ${isCancelled ? 'bg-red-100 text-red-700 border-red-200' : 'bg-emerald-50 text-farm-700'}">${order.status}</span>
                         </div>
                         <div class="mt-2.5 px-3 py-2 rounded-xl bg-amber-50 border border-amber-200/80 flex items-center justify-between text-[11px]">
                             <span class="font-bold text-amber-900">Deliv: ${order.deliveryDate}</span>
@@ -2718,21 +3016,47 @@
                         <div class="my-3 text-xs">
                             <p class="font-bold text-slate-900">${order.customer.name} • ${order.customer.phone}</p>
                             <p class="text-slate-500 mt-0.5">${order.customer.address}</p>
+                            ${order.customer.notes ? `<p class="text-[11px] text-farm-700 mt-0.5">Note: ${order.customer.notes}</p>` : ''}
                         </div>
                         <div class="space-y-1 my-3 bg-slate-50 p-3 rounded-2xl text-xs max-h-36 overflow-y-auto">
                             ${order.items.map(i => `<div class="flex justify-between"><span>${i.qty}x ${i.name} <span class="text-slate-400">(${i.customizationText || ''})</span></span><span class="font-mono font-bold">₹${i.unitPrice * i.qty}</span></div>`).join('')}
                         </div>
+                        ${order.refundStatus ? `<div class="mb-2 px-2.5 py-1.5 rounded-xl bg-red-100 text-red-800 text-[10px] font-bold">${order.refundStatus}</div>` : ''}
                     </div>
-                    <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
-                        <span class="font-mono font-extrabold text-sm">₹${order.totals.total}</span>
-                        ${order.status === 'PREPARING' ? `<button onclick="updateOrderStatus('${order.id}', 'READY')" class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-extrabold text-xs">Mark Packed</button>` : `<span class="text-xs font-bold text-slate-500">${order.status}</span>`}
+                    <div class="pt-3 border-t border-slate-100 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="font-mono font-extrabold text-sm block">₹${order.totals.total}</span>
+                                <span class="text-[10px] font-bold text-slate-400">${order.paymentMethod}</span>
+                            </div>
+                            ${order.status === 'PREPARING' ? `<button onclick="updateOrderStatus('${order.id}', 'READY')" class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-extrabold text-xs">Mark Packed</button>` : `<span class="text-xs font-bold text-slate-500">${order.status}</span>`}
+                        </div>
+
+                        <!-- Ops Action Buttons: Modify / Cancel / Refund -->
+                        <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-100">
+                            ${!isCancelled && !isDelivered ? `
+                                <button onclick="openOpsModifyModal('${order.id}')" class="flex-1 py-1.5 px-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-[11px] flex items-center justify-center gap-1 transition">
+                                    <i data-lucide="edit-3" class="w-3 h-3"></i> Modify
+                                </button>
+                            ` : ''}
+                            ${!isCancelled ? `
+                                <button onclick="openCancelModal('${order.id}')" class="flex-1 py-1.5 px-2.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 font-bold text-[11px] flex items-center justify-center gap-1 transition">
+                                    <i data-lucide="rotate-ccw" class="w-3 h-3"></i> Cancel / Refund
+                                </button>
+                            ` : !order.refundStatus ? `
+                                <button onclick="openCancelModal('${order.id}')" class="flex-1 py-1.5 px-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold text-[11px] flex items-center justify-center gap-1 transition">
+                                    <i data-lucide="indian-rupee" class="w-3 h-3"></i> Issue Refund
+                                </button>
+                            ` : ''}
+                        </div>
                     </div>
                 </div>
-            `).join('');
+            `;
+            }).join('');
             lucide.createIcons();
         }
 
-        // --- (2) AGGREGATE PROCUREMENT LIST (LIST OF ITEMS, SUM OF WEIGHTS) ---
+        // --- AGGREGATE PROCUREMENT LIST (LIST OF ITEMS, SUM OF WEIGHTS) ---
         function computeProcurementData(orderDateStr) {
             const validOrders = state.orders.filter(o => o.status !== 'CANCELLED' && (!orderDateStr || o.orderDate === orderDateStr));
             const itemMap = new Map();
@@ -2866,9 +3190,8 @@
                 showToast('No procurement items for selected date.', 'warning');
                 return;
             }
-            const container = document.getElementById('pdf-receipt-template');
-            container.innerHTML = `
-                <div style="font-family: Arial, sans-serif; padding: 24px; color: #0f172a;">
+            const htmlContent = `
+                <div style="font-family: Arial, sans-serif; padding: 24px; color: #0f172a; background: #ffffff; width: 720px;">
                     <h2 style="margin:0 0 4px 0; color:#15803d;">FARM FRESH — DAILY MANDI & FARM PROCUREMENT LIST</h2>
                     <p style="margin:0 0 16px 0; font-size:12px; color:#475569;">
                         Orders Placed Date: <strong>${data.orderDateStr} (Cutoff 23:59 PM)</strong> &nbsp;|&nbsp;
@@ -2906,11 +3229,10 @@
                     </table>
                 </div>
             `;
-            container.classList.remove('hidden');
-            html2pdf().set({ margin: 0.3, filename: `Procurement_${selectedDate}.pdf` }).from(container).save().then(() => container.classList.add('hidden'));
+            generateHtmlPdfBlob(htmlContent, `Procurement_${selectedDate}.pdf`);
         }
 
-        // --- (3) DAILY MIS IN OPS PORTAL ---
+        // --- DAILY MIS IN OPS PORTAL ---
         function computeDailyMISData(selectedDate, dateMode) {
             const matchedOrders = state.orders.filter(o => {
                 if (!selectedDate) return true;
@@ -3278,11 +3600,14 @@
             document.getElementById('cfg-upi-name').value = state.config.upiName || 'Farm Fresh Produce';
             document.getElementById('cfg-kds-pin').value = state.config.kdsPin;
             document.getElementById('cfg-rider-pin').value = state.config.riderPin;
+            document.getElementById('cfg-min-order-amount').value = state.config.minOrderAmount ?? 199;
             document.getElementById('cfg-store-label').value = state.config.storeLabel;
             document.getElementById('cfg-store-lat').value = state.config.storeLat;
             document.getElementById('cfg-store-lng').value = state.config.storeLng;
             document.getElementById('cfg-within-3km-enabled').checked = state.config.within3kmEnabled;
-            document.getElementById('cfg-within-3km-fee').value = state.config.within3kmFee;
+            document.getElementById('cfg-within-3km-fee').value = state.config.within3kmFee ?? 0;
+            document.getElementById('cfg-beyond-3km-enabled').checked = state.config.beyond3kmEnabled;
+            document.getElementById('cfg-beyond-3km-per-km').value = state.config.beyond3kmPerKmCharge ?? 15;
             setTimeout(() => initOrRefreshKdsStoreMap(), 30);
         }
 
@@ -3302,8 +3627,10 @@
         function savePortalPinsConfig() {
             state.config.kdsPin = document.getElementById('cfg-kds-pin').value.trim();
             state.config.riderPin = document.getElementById('cfg-rider-pin').value.trim();
+            state.config.minOrderAmount = Math.max(0, Number(document.getElementById('cfg-min-order-amount').value || 0));
             saveState();
-            showToast('Portal PINs saved successfully', 'success');
+            updateCartUI();
+            showToast(`PINs & Minimum Order Threshold (₹${state.config.minOrderAmount}) saved!`, 'success');
         }
 
         function saveDeliveryZoneConfig() {
@@ -3311,9 +3638,12 @@
             state.config.storeLat = Number(document.getElementById('cfg-store-lat').value);
             state.config.storeLng = Number(document.getElementById('cfg-store-lng').value);
             state.config.within3kmEnabled = document.getElementById('cfg-within-3km-enabled').checked;
-            state.config.within3kmFee = Number(document.getElementById('cfg-within-3km-fee').value);
+            state.config.within3kmFee = Math.max(0, Number(document.getElementById('cfg-within-3km-fee').value || 0));
+            state.config.beyond3kmEnabled = document.getElementById('cfg-beyond-3km-enabled').checked;
+            state.config.beyond3kmPerKmCharge = Math.max(0, Number(document.getElementById('cfg-beyond-3km-per-km').value || 0));
             saveState();
-            showToast('Store Hub settings saved', 'success');
+            updateCartUI();
+            showToast('Store Hub, Zone A & Zone B settings saved!', 'success');
         }
 
         function captureStoreHubGPS() {
@@ -3428,23 +3758,144 @@
             showToast(`Order #${orderId} updated to ${newStatus}`, 'success');
         }
 
+        // 3. FIXED PDF INVOICE GENERATOR (RENDERS IN VISIBLE ON-SCREEN OVERLAY FOR HTML2CANVAS)
+        function generateHtmlPdfBlob(htmlString, filename) {
+            const wrapper = document.createElement('div');
+            wrapper.style.position = 'fixed';
+            wrapper.style.left = '0';
+            wrapper.style.top = '0';
+            wrapper.style.width = '100vw';
+            wrapper.style.height = '100vh';
+            wrapper.style.backgroundColor = 'rgba(15, 23, 42, 0.55)';
+            wrapper.style.zIndex = '99999';
+            wrapper.style.display = 'flex';
+            wrapper.style.alignItems = 'flex-start';
+            wrapper.style.justifyContent = 'center';
+            wrapper.style.overflow = 'auto';
+            wrapper.style.padding = '24px';
+            wrapper.innerHTML = htmlString;
+            document.body.appendChild(wrapper);
+
+            const targetEl = wrapper.firstElementChild;
+            const opt = {
+                margin: [0.3, 0.3, 0.3, 0.3],
+                filename,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true, logging: false, scrollY: 0, scrollX: 0 },
+                jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+            };
+
+            setTimeout(() => {
+                html2pdf()
+                    .set(opt)
+                    .from(targetEl)
+                    .save()
+                    .then(() => {
+                        if (wrapper.parentNode) wrapper.parentNode.removeChild(wrapper);
+                        showToast('PDF downloaded!', 'success');
+                    })
+                    .catch((err) => {
+                        console.error('PDF export error:', err);
+                        if (wrapper.parentNode) wrapper.parentNode.removeChild(wrapper);
+                        showToast('Failed to generate PDF.', 'error');
+                    });
+            }, 120);
+        }
+
         function downloadOrderPDF(orderId) {
             const order = state.orders.find(o => o.id === orderId);
             if (!order) return;
             showToast('Generating PDF Invoice...', 'info');
-            const container = document.getElementById('pdf-receipt-template');
-            container.innerHTML = `
-                <div style="font-family: Arial; padding: 24px; max-width: 600px;">
-                    <h2>FARM FRESH INVOICE #${order.id}</h2>
-                    <p>Order Placed: ${order.orderDate} | Scheduled Delivery: <strong>${order.deliveryDate} (${order.deliverySlot})</strong></p>
-                    <p>Customer: ${order.customer.name} (${order.customer.phone})</p>
-                    <p>Address: ${order.customer.address}</p>
-                    <hr/>
-                    <p>Total Amount: <strong>₹${order.totals.total}</strong> (${order.paymentStatus})</p>
+
+            const itemsRows = (order.items || []).map((i, idx) => `
+                <tr style="border-bottom: 1px solid #e2e8f0;">
+                    <td style="padding: 8px; color: #334155;">${idx + 1}</td>
+                    <td style="padding: 8px; font-weight: bold; color: #0f172a;">${i.name}${i.customizationText ? ` <span style="font-weight:normal; color:#64748b;">(${i.customizationText})</span>` : ''}</td>
+                    <td style="padding: 8px; text-align: center; color: #334155;">${i.qty}</td>
+                    <td style="padding: 8px; text-align: right; color: #334155;">₹${i.unitPrice}</td>
+                    <td style="padding: 8px; text-align: right; font-weight: bold; color: #0f172a;">₹${i.unitPrice * i.qty}</td>
+                </tr>
+            `).join('');
+
+            const invoiceHtml = `
+                <div style="font-family: Arial, Helvetica, sans-serif; padding: 28px; width: 680px; background: #ffffff; color: #0f172a; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #15803d; padding-bottom: 14px; margin-bottom: 18px;">
+                        <div>
+                            <h1 style="margin: 0; font-size: 22px; color: #15803d; letter-spacing: -0.5px;">FARM FRESH PRODUCE MARKET</h1>
+                            <p style="margin: 4px 0 0 0; font-size: 11px; color: #475569;">Direct Farm-to-Doorstep Fresh Fruits & Vegetables</p>
+                            <p style="margin: 2px 0 0 0; font-size: 11px; color: #475569;">Hub: ${state.config.storeLabel}</p>
+                        </div>
+                        <div style="text-align: right;">
+                            <div style="font-size: 14px; font-weight: bold; color: #0f172a;">TAX INVOICE / RECEIPT</div>
+                            <div style="font-size: 13px; font-weight: bold; color: #15803d; margin-top: 2px;">Order #${order.id}</div>
+                            <div style="font-size: 11px; color: #64748b; margin-top: 2px;">Order Date: ${order.orderDate}</div>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; justify-content: space-between; gap: 16px; background: #f8fafc; padding: 12px 14px; border-radius: 8px; border: 1px solid #e2e8f0; margin-bottom: 18px; font-size: 12px;">
+                        <div style="flex: 1;">
+                            <div style="font-size: 10px; font-weight: bold; text-transform: uppercase; color: #64748b; margin-bottom: 4px;">Billed & Delivered To</div>
+                            <div style="font-weight: bold; color: #0f172a;">${order.customer.name}</div>
+                            <div style="color: #334155; margin-top: 2px;">Phone: ${order.customer.phone}</div>
+                            <div style="color: #334155; margin-top: 2px;">${order.customer.address}</div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div style="font-size: 10px; font-weight: bold; text-transform: uppercase; color: #64748b; margin-bottom: 4px;">Delivery & Payment Info</div>
+                            <div style="color: #0f172a;">Delivery Date: <strong>${order.deliveryDate}</strong></div>
+                            <div style="color: #15803d; font-weight: bold; margin-top: 2px;">Slot: ${order.deliverySlot}</div>
+                            <div style="color: #334155; margin-top: 2px;">Payment: ${order.paymentMethod} (${order.paymentStatus})</div>
+                            ${order.utrNumber ? `<div style="color: #64748b; font-size: 11px;">UTR: ${order.utrNumber}</div>` : ''}
+                        </div>
+                    </div>
+
+                    <table style="width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 18px;">
+                        <thead>
+                            <tr style="background: #f1f5f9; border-bottom: 2px solid #cbd5e1; color: #334155;">
+                                <th style="padding: 8px; text-align: left; width: 32px;">#</th>
+                                <th style="padding: 8px; text-align: left;">Produce Item</th>
+                                <th style="padding: 8px; text-align: center; width: 55px;">Qty</th>
+                                <th style="padding: 8px; text-align: right; width: 75px;">Rate</th>
+                                <th style="padding: 8px; text-align: right; width: 85px;">Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${itemsRows}
+                        </tbody>
+                    </table>
+
+                    <div style="display: flex; justify-content: flex-end;">
+                        <table style="width: 260px; font-size: 12px; border-collapse: collapse;">
+                            <tr>
+                                <td style="padding: 4px 0; color: #475569;">Produce Subtotal:</td>
+                                <td style="padding: 4px 0; text-align: right; font-weight: bold;">₹${order.totals.subtotal}</td>
+                            </tr>
+                            ${order.totals.discountAmount > 0 ? `
+                            <tr>
+                                <td style="padding: 4px 0; color: #15803d;">Promo Discount:</td>
+                                <td style="padding: 4px 0; text-align: right; font-weight: bold; color: #15803d;">-₹${order.totals.discountAmount}</td>
+                            </tr>` : ''}
+                            <tr>
+                                <td style="padding: 4px 0; color: #475569;">Cold-Chain & Packaging:</td>
+                                <td style="padding: 4px 0; text-align: right; font-weight: bold;">₹${order.totals.gst}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 4px 0; color: #475569;">Delivery Fee:</td>
+                                <td style="padding: 4px 0; text-align: right; font-weight: bold;">${order.totals.delivery === 0 ? 'FREE' : '₹' + order.totals.delivery}</td>
+                            </tr>
+                            <tr style="border-top: 2px solid #0f172a; font-size: 14px;">
+                                <td style="padding: 8px 0; font-weight: bold; color: #0f172a;">Grand Total:</td>
+                                <td style="padding: 8px 0; text-align: right; font-weight: bold; color: #15803d;">₹${order.totals.total}</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div style="margin-top: 22px; padding-top: 12px; border-top: 1px dashed #cbd5e1; text-align: center; font-size: 11px; color: #64748b;">
+                        Thank you for shopping with Farm Fresh! Freshly harvested & delivered to your doorstep.
+                    </div>
                 </div>
             `;
-            container.classList.remove('hidden');
-            html2pdf().set({ margin: 0.3, filename: `Receipt_${order.id}.pdf` }).from(container).save().then(() => container.classList.add('hidden'));
+
+            generateHtmlPdfBlob(invoiceHtml, `Invoice_${order.id}.pdf`);
         }
 
         function toggleAdvtMute() {
@@ -3464,10 +3915,11 @@
         function showToast(message, type = 'info') {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
-            toast.className = `bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl text-xs font-bold pointer-events-auto`;
+            const bgClass = type === 'error' ? 'bg-red-600' : type === 'warning' ? 'bg-amber-600' : type === 'success' ? 'bg-emerald-700' : 'bg-slate-900';
+            toast.className = `${bgClass} text-white px-4 py-3 rounded-xl shadow-xl text-xs font-bold pointer-events-auto`;
             toast.textContent = message;
             container.appendChild(toast);
-            setTimeout(() => toast.remove(), 3000);
+            setTimeout(() => toast.remove(), 3500);
         }
     </script>
 </body>
