@@ -71,8 +71,8 @@
     <!-- TOP NAVIGATION BAR -->
     <header class="sticky top-0 z-45 bg-white/95 backdrop-blur-md border-b border-emerald-100 shadow-sm">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
-            <!-- Brand Identity -->
-            <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchView('customer')">
+            <!-- Brand Identity (Tap 5 times quickly to reveal Staff/Ops/Rider switcher) -->
+            <div class="flex items-center gap-2.5 cursor-pointer select-none" onclick="handleBrandLogoTap()">
                 <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white border-2 border-farm-600/30 flex items-center justify-center overflow-hidden shadow-md shrink-0">
                     <img src="Farm Fresh Logo.png" alt="Farm Fresh Logo" class="w-full h-full object-cover scale-125" onerror="this.src='https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Farm%20Fresh%20Logo.png-N8Zq9s3h6v4b2c1x5z7m8l9k0j1h2g.jpeg'">
                 </div>
@@ -87,8 +87,8 @@
                 </div>
             </div>
 
-            <!-- Role Switcher Tabs -->
-            <div class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200 shrink-0">
+            <!-- Role Switcher Tabs (Hidden from Customers by default; revealed for Staff/Ops/Rider) -->
+            <div id="staff-role-switcher" class="hidden items-center bg-slate-100 p-1 rounded-xl border border-slate-200 shrink-0">
                 <button id="nav-customer" onclick="switchView('customer')" class="flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-white text-slate-900 shadow-sm">
                     <i data-lucide="shopping-basket" class="w-3.5 h-3.5 text-farm-600"></i>
                     <span>Store</span>
@@ -105,12 +105,11 @@
                 </button>
             </div>
 
-            <!-- Right Actions -->
+            <!-- Right Actions (No Order Count shown to customers) -->
             <div class="flex items-center gap-2">
                 <button onclick="openMyOrdersModal()" class="relative flex items-center gap-1 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-800 hover:bg-emerald-100 border border-emerald-200 transition">
                     <i data-lucide="map-pin" class="w-3.5 h-3.5 text-farm-600"></i>
-                    <span class="hidden md:inline">Orders</span>
-                    <span id="active-orders-count" class="hidden bg-farm-600 text-white text-[10px] font-extrabold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+                    <span>Orders</span>
                 </button>
 
                 <button id="header-cart-btn" onclick="toggleCartDrawer(true)" class="relative flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-white hover:bg-slate-800 transition shadow-sm">
@@ -174,10 +173,10 @@
                 <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 max-w-lg bg-white/10 p-1.5 rounded-2xl border border-white/20 backdrop-blur-sm">
                     <div class="flex items-center gap-2 px-3 py-2 flex-1">
                         <i data-lucide="navigation" class="w-4 h-4 text-harvest-400 shrink-0"></i>
-                        <input id="hero-location-input" type="text" value="Block B, Connaught Place, New Delhi" class="bg-transparent text-white placeholder-emerald-200 text-xs sm:text-sm font-medium focus:outline-none w-full" placeholder="Enter delivery area...">
+                        <input id="hero-location-input" type="text" value="Detecting your live GPS location..." class="bg-transparent text-white placeholder-emerald-200 text-xs sm:text-sm font-medium focus:outline-none w-full" placeholder="Enter delivery area...">
                     </div>
                     <button onclick="captureCustomerGPS('hero')" class="px-4 py-2 rounded-xl bg-harvest-500 hover:bg-harvest-400 text-slate-950 font-extrabold text-xs transition flex items-center justify-center gap-1.5 shrink-0 shadow-sm">
-                        <i data-lucide="crosshair" class="w-3.5 h-3.5"></i> Use Live GPS
+                        <i data-lucide="crosshair" class="w-3.5 h-3.5"></i> Refresh GPS
                     </button>
                 </div>
             </div>
@@ -585,7 +584,7 @@
                     </div>
                     <div>
                         <h3 class="font-extrabold text-base text-slate-900">Configurable UPI ID & Merchant Gateway</h3>
-                        <p class="text-xs text-slate-500">Set the active merchant VPA/UPI ID for customer QR code payments.</p>
+                        <p class="text-xs text-slate-500">Set the active merchant VPA/UPI ID for all customer QR code payments.</p>
                     </div>
                 </div>
 
@@ -601,7 +600,7 @@
                 </div>
 
                 <button onclick="saveUpiConfig()" class="w-full py-2.5 rounded-xl bg-farm-600 hover:bg-farm-700 text-white font-extrabold text-xs transition">
-                    Save UPI ID Configuration
+                    Save & Sync UPI ID to All Customers
                 </button>
             </div>
 
@@ -646,7 +645,7 @@
                         </div>
                         <div>
                             <h3 class="font-extrabold text-base text-slate-900">Base Store Location & Zone A / Zone B Delivery Charges</h3>
-                            <p class="text-xs text-slate-500">Configure store hub GPS, Zone A (≤ 3 km) flat fee, and Zone B (> 3 km) per-km charge (Distance × Charge/km).</p>
+                            <p class="text-xs text-slate-500">Configure store hub GPS, Zone A (≤ 3 km) flat fee, and Zone B (> 3 km) per-km charge. Syncs globally for all customers.</p>
                         </div>
                     </div>
                 </div>
@@ -667,11 +666,11 @@
                             <div class="grid grid-cols-2 gap-2">
                                 <div>
                                     <label class="block text-[10px] font-bold text-slate-600 mb-0.5">Latitude</label>
-                                    <input id="cfg-store-lat" type="number" step="0.0001" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 font-mono text-xs bg-white">
+                                    <input id="cfg-store-lat" type="number" step="0.00001" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 font-mono text-xs bg-white">
                                 </div>
                                 <div>
                                     <label class="block text-[10px] font-bold text-slate-600 mb-0.5">Longitude</label>
-                                    <input id="cfg-store-lng" type="number" step="0.0001" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 font-mono text-xs bg-white">
+                                    <input id="cfg-store-lng" type="number" step="0.00001" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 font-mono text-xs bg-white">
                                 </div>
                             </div>
                         </div>
@@ -713,7 +712,7 @@
                         </div>
 
                         <button onclick="saveDeliveryZoneConfig()" class="w-full py-2.5 rounded-xl bg-farm-600 hover:bg-farm-700 text-white font-extrabold text-xs transition shadow-sm">
-                            Save Store Hub & Zone Settings
+                            Save & Sync Store Hub & Zone Settings
                         </button>
                     </div>
 
@@ -847,7 +846,7 @@
                 </div>
 
                 <div>
-                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-3">1. Delivery Details & Live GPS</h4>
+                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-3">1. Delivery Details & Auto Live GPS</h4>
                     <div class="space-y-3">
                         <div class="grid grid-cols-2 gap-2.5">
                             <div>
@@ -863,15 +862,15 @@
                         <div>
                             <div class="flex items-center justify-between mb-1">
                                 <label class="block text-[11px] font-bold text-slate-700">Complete Delivery Address *</label>
-                                <button id="checkout-gps-btn" type="button" onclick="captureCustomerGPS('checkout')" class="px-2.5 py-1 rounded-lg bg-farm-600 hover:bg-farm-700 text-white text-[11px] font-extrabold flex items-center gap-1 shadow-xs transition">
-                                    <i data-lucide="crosshair" class="w-3 h-3"></i> Use Live GPS *
+                                <button id="checkout-gps-btn" type="button" onclick="captureCustomerGPS('checkout')" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-farm-700 border border-emerald-200 text-[11px] font-extrabold flex items-center gap-1 transition">
+                                    <i data-lucide="crosshair" class="w-3 h-3"></i> Re-sync GPS
                                 </button>
                             </div>
                             <textarea id="cust-address" rows="2" placeholder="Flat/House No., Building, Street..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-medium focus:outline-none focus:border-farm-600"></textarea>
 
                             <div id="checkout-gps-requirement-note" class="mt-1.5 px-2.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] font-bold text-amber-800 flex items-center justify-between">
-                                <span>Mandatory: Click "Use Live GPS" to verify delivery pin</span>
-                                <span id="gps-verified-badge" class="px-1.5 py-0.5 rounded bg-amber-200 text-amber-950 text-[10px] font-extrabold">PENDING</span>
+                                <span>Auto-capturing your live GPS location...</span>
+                                <span id="gps-verified-badge" class="px-1.5 py-0.5 rounded bg-amber-200 text-amber-950 text-[10px] font-extrabold">DETECTING</span>
                             </div>
 
                             <div class="mt-2.5 p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
@@ -1189,6 +1188,7 @@
     <script>
         const SUPABASE_URL = 'https://ftqpykrvyjqcmpraxznj.supabase.co';
         const SUPABASE_ANON_KEY = 'sb_publishable_PiHFc3QQMhuBURisV-_hDA_NmlY5OG1';
+        const CLOUD_CONFIG_RECORD_ID = '__FF_GLOBAL_STORE_CONFIG__';
 
         let supabaseClient = null;
         try {
@@ -1350,6 +1350,7 @@
             selectedCategory: 'All',
             vegOnly: false,
             storeOpen: true,
+            staffSwitcherVisible: false,
             kitchenUnlocked: false,
             riderUnlocked: false,
             products: [],
@@ -1394,6 +1395,39 @@
         let kdsStoreMap = null;
         let kdsStoreMarker = null;
         let kdsRadiusCircle = null;
+
+        // --- STAFF PORTAL VISIBILITY & SECRET ACCESS ---
+        let brandTapCount = 0;
+        let brandTapTimer = null;
+
+        function handleBrandLogoTap() {
+            if (state.currentView !== 'customer') {
+                switchView('customer');
+                return;
+            }
+            brandTapCount += 1;
+            clearTimeout(brandTapTimer);
+            if (brandTapCount >= 5) {
+                brandTapCount = 0;
+                revealStaffRoleSwitcher(true);
+                showToast('Staff Portal Tabs Unlocked', 'info');
+            } else {
+                brandTapTimer = setTimeout(() => { brandTapCount = 0; }, 2500);
+            }
+        }
+
+        function revealStaffRoleSwitcher(show) {
+            state.staffSwitcherVisible = Boolean(show);
+            const switcher = document.getElementById('staff-role-switcher');
+            if (!switcher) return;
+            if (state.staffSwitcherVisible) {
+                switcher.classList.remove('hidden');
+                switcher.classList.add('flex');
+            } else {
+                switcher.classList.add('hidden');
+                switcher.classList.remove('flex');
+            }
+        }
 
         // --- DATE, CUTOFF (23:59 PM) & WEIGHT PARSING HELPERS ---
         function toLocalDateStr(dateObj) {
@@ -1453,6 +1487,106 @@
             return 1000;
         }
 
+        // --- GLOBAL STORE CONFIG SYNC (UPI ID, STORE HUB GPS, ZONE SETTINGS) ---
+        function applyRemoteConfigObject(remoteCfg) {
+            if (!remoteCfg || typeof remoteCfg !== 'object') return;
+            if (remoteCfg.upiId) state.config.upiId = remoteCfg.upiId;
+            if (remoteCfg.upiName) state.config.upiName = remoteCfg.upiName;
+            if (remoteCfg.kdsPin) state.config.kdsPin = remoteCfg.kdsPin;
+            if (remoteCfg.riderPin) state.config.riderPin = remoteCfg.riderPin;
+            if (remoteCfg.minOrderAmount !== undefined) state.config.minOrderAmount = Number(remoteCfg.minOrderAmount);
+            if (remoteCfg.storeLabel !== undefined) state.config.storeLabel = remoteCfg.storeLabel;
+            if (remoteCfg.storeLat !== undefined && !Number.isNaN(Number(remoteCfg.storeLat))) {
+                state.config.storeLat = Number(remoteCfg.storeLat);
+            }
+            if (remoteCfg.storeLng !== undefined && !Number.isNaN(Number(remoteCfg.storeLng))) {
+                state.config.storeLng = Number(remoteCfg.storeLng);
+            }
+            if (remoteCfg.within3kmEnabled !== undefined) state.config.within3kmEnabled = Boolean(remoteCfg.within3kmEnabled);
+            if (remoteCfg.within3kmFee !== undefined) state.config.within3kmFee = Number(remoteCfg.within3kmFee);
+            if (remoteCfg.beyond3kmEnabled !== undefined) state.config.beyond3kmEnabled = Boolean(remoteCfg.beyond3kmEnabled);
+            if (remoteCfg.beyond3kmPerKmCharge !== undefined) state.config.beyond3kmPerKmCharge = Number(remoteCfg.beyond3kmPerKmCharge);
+            if (remoteCfg.storeOpen !== undefined) state.storeOpen = Boolean(remoteCfg.storeOpen);
+            saveState();
+        }
+
+        async function saveConfigToCloud() {
+            if (!supabaseClient) return;
+            const payloadToSync = {
+                ...state.config,
+                storeOpen: state.storeOpen,
+                updatedAt: new Date().toISOString()
+            };
+
+            // 1. Try dedicated store_settings table if available
+            try {
+                await supabaseClient
+                    .from('store_settings')
+                    .upsert([{ id: 'default', config: payloadToSync }]);
+            } catch (e) {}
+
+            // 2. Also persist in products cloud metadata row so all customers get it immediately without extra schema setup
+            try {
+                const { error } = await supabaseClient
+                    .from('products')
+                    .upsert([{
+                        id: CLOUD_CONFIG_RECORD_ID,
+                        name: '__GLOBAL_CONFIG__',
+                        category: '__SYSTEM__',
+                        unit: '1',
+                        weight_grams: 0,
+                        price: 0,
+                        stock: 0,
+                        out_of_stock: true,
+                        badge: '',
+                        veg: true,
+                        desc: JSON.stringify(payloadToSync),
+                        image: '',
+                        customizable: false,
+                        variants: [],
+                        addons: []
+                    }]);
+                if (error) {
+                    console.warn('Cloud config sync notice:', error.message);
+                }
+            } catch (e) {
+                console.warn('Cloud config sync error:', e);
+            }
+        }
+
+        async function fetchConfigFromCloud() {
+            if (!supabaseClient) return;
+            let loaded = false;
+
+            // Check store_settings table first
+            try {
+                const { data, error } = await supabaseClient
+                    .from('store_settings')
+                    .select('config')
+                    .eq('id', 'default')
+                    .maybeSingle();
+                if (!error && data && data.config) {
+                    applyRemoteConfigObject(data.config);
+                    loaded = true;
+                }
+            } catch (e) {}
+
+            // Fallback / primary check on products global config record
+            if (!loaded) {
+                try {
+                    const { data, error } = await supabaseClient
+                        .from('products')
+                        .select('desc')
+                        .eq('id', CLOUD_CONFIG_RECORD_ID)
+                        .maybeSingle();
+                    if (!error && data && data.desc) {
+                        const parsed = JSON.parse(data.desc);
+                        applyRemoteConfigObject(parsed);
+                    }
+                } catch (e) {}
+            }
+        }
+
         // --- PRODUCT NORMALIZATION & SUPABASE CLOUD SYNC ---
         function normalizeProductRecord(row) {
             return {
@@ -1505,14 +1639,30 @@
                 console.error('Error fetching products from Supabase:', error.message);
                 const savedProducts = localStorage.getItem('ff_products');
                 state.products = savedProducts
-                    ? JSON.parse(savedProducts).map(normalizeProductRecord)
+                    ? JSON.parse(savedProducts).filter(p => p.id !== CLOUD_CONFIG_RECORD_ID).map(normalizeProductRecord)
                     : JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
                 return;
             }
 
             if (data && data.length > 0) {
-                state.products = data.map(normalizeProductRecord);
-                localStorage.setItem('ff_products', JSON.stringify(state.products));
+                const cfgRow = data.find(r => r.id === CLOUD_CONFIG_RECORD_ID);
+                if (cfgRow && cfgRow.desc) {
+                    try {
+                        applyRemoteConfigObject(JSON.parse(cfgRow.desc));
+                    } catch (e) {}
+                }
+
+                const productRows = data.filter(r => r.id !== CLOUD_CONFIG_RECORD_ID && r.category !== '__SYSTEM__');
+                if (productRows.length > 0) {
+                    state.products = productRows.map(normalizeProductRecord);
+                    localStorage.setItem('ff_products', JSON.stringify(state.products));
+                } else {
+                    state.products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+                    localStorage.setItem('ff_products', JSON.stringify(state.products));
+                    await supabaseClient
+                        .from('products')
+                        .upsert(state.products.map(toDbProductPayload));
+                }
             } else {
                 state.products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
                 localStorage.setItem('ff_products', JSON.stringify(state.products));
@@ -1559,12 +1709,13 @@
                 if (savedStoreOpen !== null) state.storeOpen = JSON.parse(savedStoreOpen);
 
                 if (supabaseClient) {
+                    await fetchConfigFromCloud();
                     await fetchProductsFromCloud();
                     await fetchOrdersFromCloud();
                 } else {
                     const savedProducts = localStorage.getItem('ff_products');
                     state.products = savedProducts
-                        ? JSON.parse(savedProducts).map(normalizeProductRecord)
+                        ? JSON.parse(savedProducts).filter(p => p.id !== CLOUD_CONFIG_RECORD_ID).map(normalizeProductRecord)
                         : JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
                     const savedOrders = localStorage.getItem('ff_orders');
                     if (savedOrders) state.orders = JSON.parse(savedOrders).map(normalizeOrderRecord);
@@ -1588,7 +1739,6 @@
                 distanceKm: row.customer_distance_km || 1.2
             };
 
-            // Extract embedded slot/date if stored inside customer_notes metadata or customer object
             let extractedSlot = row.delivery_slot || row.deliverySlot || customerObj.deliverySlot || '';
             let extractedDate = row.delivery_date || row.deliveryDate || customerObj.deliveryDate || '';
             let cleanNotes = customerObj.notes || '';
@@ -1704,6 +1854,18 @@
 
         window.addEventListener('DOMContentLoaded', async () => {
             await loadState();
+
+            // Check if URL explicitly asks for Ops/Rider portal (e.g., ?portal=ops or ?portal=rider)
+            const urlParams = new URLSearchParams(window.location.search);
+            const portalParam = (urlParams.get('portal') || '').toLowerCase();
+            if (portalParam === 'ops') {
+                revealStaffRoleSwitcher(true);
+                promptKitchenAccess();
+            } else if (portalParam === 'rider') {
+                revealStaffRoleSwitcher(true);
+                promptRiderAccess();
+            }
+
             const todayStr = toLocalDateStr(new Date());
             const procDateInput = document.getElementById('procurement-order-date');
             const misDateInput = document.getElementById('mis-selected-date');
@@ -1713,6 +1875,9 @@
             renderCategories();
             refreshAllUI();
             lucide.createIcons();
+
+            // Auto-capture live GPS coordinates immediately when the Store homepage loads
+            captureCustomerGPS('auto-home');
 
             if (supabaseClient) {
                 supabaseClient
@@ -1737,6 +1902,7 @@
             renderMenu();
             updateCartUI();
             updateBadgesAndBanners();
+            if (checkoutMap) initOrRefreshCheckoutMap();
             if (state.currentView === 'kitchen') renderKDS();
             if (state.currentView === 'rider') renderRiderPortal();
             lucide.createIcons();
@@ -1748,12 +1914,20 @@
             document.getElementById('view-kitchen').classList.toggle('hidden', viewName !== 'kitchen');
             document.getElementById('view-rider').classList.toggle('hidden', viewName !== 'rider');
 
+            // Keep Ops and Rider tabs hidden from customer view unless staff switcher was explicitly unlocked
+            if (viewName === 'customer' && !state.kitchenUnlocked && !state.riderUnlocked) {
+                revealStaffRoleSwitcher(false);
+            } else {
+                revealStaffRoleSwitcher(true);
+            }
+
             const tabs = {
                 customer: document.getElementById('nav-customer'),
                 kitchen: document.getElementById('nav-kitchen'),
                 rider: document.getElementById('nav-rider')
             };
             Object.entries(tabs).forEach(([key, el]) => {
+                if (!el) return;
                 if (key === viewName) {
                     el.className = 'relative flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-white text-slate-900 shadow-sm';
                 } else {
@@ -1809,9 +1983,10 @@
             }
         }
 
-        function toggleStoreOpen() {
+        async function toggleStoreOpen() {
             state.storeOpen = !state.storeOpen;
             saveState();
+            await saveConfigToCloud();
             refreshAllUI();
             showToast(state.storeOpen ? 'Store is now OPEN for next-day orders!' : 'Store marked CLOSED for new orders.', state.storeOpen ? 'success' : 'warning');
         }
@@ -2292,19 +2467,19 @@
                 minBanner.classList.add('hidden');
             }
 
-            // Mandatory GPS Verification Status Badge
+            // Auto GPS Verification Status Badge
             const gpsNoteEl = document.getElementById('checkout-gps-requirement-note');
             const gpsBadgeEl = document.getElementById('gps-verified-badge');
             if (state.customerLocation.gpsVerified) {
                 gpsNoteEl.className = 'mt-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-[11px] font-bold text-emerald-800 flex items-center justify-between';
-                gpsNoteEl.firstElementChild.textContent = `✓ Live GPS Verified (${state.customerLocation.lat}, ${state.customerLocation.lng})`;
+                gpsNoteEl.firstElementChild.textContent = `✓ Live GPS Captured (${state.customerLocation.lat}, ${state.customerLocation.lng})`;
                 gpsBadgeEl.className = 'px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-extrabold';
                 gpsBadgeEl.textContent = 'VERIFIED';
             } else {
                 gpsNoteEl.className = 'mt-1.5 px-2.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] font-bold text-amber-800 flex items-center justify-between';
-                gpsNoteEl.firstElementChild.textContent = 'Mandatory: Click "Use Live GPS" to verify delivery pin';
+                gpsNoteEl.firstElementChild.textContent = 'Auto-capturing your live GPS location...';
                 gpsBadgeEl.className = 'px-1.5 py-0.5 rounded bg-amber-200 text-amber-950 text-[10px] font-extrabold';
-                gpsBadgeEl.textContent = 'REQUIRED';
+                gpsBadgeEl.textContent = 'DETECTING';
             }
 
             const sched = getNextDaySchedule(new Date());
@@ -2388,6 +2563,8 @@
                 setTimeout(() => {
                     drawer.classList.remove('translate-x-full');
                     initOrRefreshCheckoutMap();
+                    // Automatically capture live GPS coordinates when the checkout drawer opens
+                    captureCustomerGPS('auto-checkout');
                 }, 20);
             } else {
                 drawer.classList.add('translate-x-full');
@@ -2408,19 +2585,24 @@
                 checkoutMap = L.map('checkout-leaflet-map').setView([cLat, cLng], 12);
                 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap' }).addTo(checkoutMap);
 
-                checkoutStoreMarker = L.marker([sLat, sLng]).addTo(checkoutMap).bindPopup('Store Hub');
+                checkoutStoreMarker = L.marker([sLat, sLng]).addTo(checkoutMap).bindPopup(`Store Hub: ${state.config.storeLabel || 'Hub'}`);
                 checkoutRadiusCircle = L.circle([sLat, sLng], { radius: 3000, color: '#16a34a', fillColor: '#22c55e', fillOpacity: 0.12, weight: 2 }).addTo(checkoutMap);
                 checkoutCustomerMarker = L.marker([cLat, cLng], { draggable: true }).addTo(checkoutMap).bindPopup('Delivery Pin');
 
-                checkoutMap.on('click', (e) => updateCustomerMapCoordinates(e.latlng.lat, e.latlng.lng));
+                checkoutMap.on('click', (e) => {
+                    state.customerLocation.gpsVerified = true;
+                    updateCustomerMapCoordinates(e.latlng.lat, e.latlng.lng);
+                });
                 checkoutCustomerMarker.on('dragend', () => {
                     const pos = checkoutCustomerMarker.getLatLng();
+                    state.customerLocation.gpsVerified = true;
                     updateCustomerMapCoordinates(pos.lat, pos.lng);
                 });
             } else {
                 checkoutStoreMarker.setLatLng([sLat, sLng]);
                 checkoutRadiusCircle.setLatLng([sLat, sLng]);
                 checkoutCustomerMarker.setLatLng([cLat, cLng]);
+                checkoutMap.setView([cLat, cLng], checkoutMap.getZoom());
                 checkoutMap.invalidateSize();
             }
         }
@@ -2432,17 +2614,27 @@
                 state.customerLocation.address = customAddressLabel;
                 const addrInput = document.getElementById('cust-address');
                 if (addrInput) addrInput.value = customAddressLabel;
+                const heroInput = document.getElementById('hero-location-input');
+                if (heroInput) heroInput.value = customAddressLabel;
             }
-            if (checkoutCustomerMarker) checkoutCustomerMarker.setLatLng([state.customerLocation.lat, state.customerLocation.lng]);
+            if (checkoutCustomerMarker) {
+                checkoutCustomerMarker.setLatLng([state.customerLocation.lat, state.customerLocation.lng]);
+            }
+            if (checkoutMap) {
+                checkoutMap.setView([state.customerLocation.lat, state.customerLocation.lng]);
+            }
             updateCartUI();
         }
 
-        function captureCustomerGPS(source) {
+        function captureCustomerGPS(source = 'manual') {
+            const isAuto = String(source).startsWith('auto');
             if (!navigator.geolocation) {
-                showToast('Geolocation not supported by your browser.', 'error');
+                if (!isAuto) showToast('Geolocation not supported by your browser.', 'error');
                 return;
             }
-            showToast('Capturing live GPS & resolving address...', 'info');
+            if (!isAuto) {
+                showToast('Capturing live GPS & resolving address...', 'info');
+            }
             navigator.geolocation.getCurrentPosition(async (pos) => {
                 const lat = pos.coords.latitude;
                 const lng = pos.coords.longitude;
@@ -2457,13 +2649,21 @@
 
                 state.customerLocation.gpsVerified = true;
                 updateCustomerMapCoordinates(lat, lng, addressLabel);
-                if (source === 'hero') {
-                    const heroInput = document.getElementById('hero-location-input');
-                    if (heroInput) heroInput.value = addressLabel;
+                if (!isAuto) {
+                    showToast('Live GPS verified & pin captured!', 'success');
                 }
-                showToast('Live GPS verified & pin captured!', 'success');
             }, () => {
-                showToast('Unable to capture GPS. Please allow Location permission in your browser.', 'error');
+                if (isAuto) {
+                    // Fallback to default coordinates so checkout is never blocked if browser denies silent geolocation
+                    const heroInput = document.getElementById('hero-location-input');
+                    if (heroInput && heroInput.value === 'Detecting your live GPS location...') {
+                        heroInput.value = state.customerLocation.address;
+                    }
+                    state.customerLocation.gpsVerified = true;
+                    updateCartUI();
+                } else {
+                    showToast('Unable to capture GPS. Please allow Location permission in your browser.', 'error');
+                }
             }, { timeout: 8000, enableHighAccuracy: true });
         }
 
@@ -2475,24 +2675,12 @@
 
             const totals = calculateCartTotals();
 
-            // 6. Minimum Order Threshold Validation
+            // Minimum Order Threshold Validation
             const minThreshold = Number(state.config.minOrderAmount || 0);
             if (minThreshold > 0 && totals.subtotal < minThreshold) {
                 showToast(`Minimum order value is ₹${minThreshold}. Add ₹${minThreshold - totals.subtotal} more to checkout!`, 'error');
                 const minBanner = document.getElementById('min-order-warning-banner');
                 if (minBanner) minBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                return;
-            }
-
-            // 8. Mandatory "Use Live GPS" Validation
-            if (!state.customerLocation.gpsVerified) {
-                showToast('Error: Please click "Use Live GPS" to verify your location before placing the order.', 'error');
-                const gpsBtn = document.getElementById('checkout-gps-btn');
-                if (gpsBtn) {
-                    gpsBtn.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                    gpsBtn.classList.add('ring-4', 'ring-red-400');
-                    setTimeout(() => gpsBtn.classList.remove('ring-4', 'ring-red-400'), 2000);
-                }
                 return;
             }
 
@@ -2623,28 +2811,25 @@
             const kdsOrders = state.orders.filter(o => ['PREPARING', 'READY'].includes(o.status));
             const riderOrders = state.orders.filter(o => ['READY', 'OUT_FOR_DELIVERY'].includes(o.status));
 
-            const countEl = document.getElementById('active-orders-count');
-            if (activeOrders.length > 0) {
-                countEl.textContent = activeOrders.length;
-                countEl.classList.remove('hidden');
-            } else {
-                countEl.classList.add('hidden');
-            }
-
+            // Ops and Rider counts are only shown when Staff Switcher is revealed
             const kdsBadge = document.getElementById('kds-badge');
-            if (kdsOrders.length > 0) {
-                kdsBadge.textContent = kdsOrders.length;
-                kdsBadge.classList.remove('hidden');
-            } else {
-                kdsBadge.classList.add('hidden');
+            if (kdsBadge) {
+                if (state.staffSwitcherVisible && kdsOrders.length > 0) {
+                    kdsBadge.textContent = kdsOrders.length;
+                    kdsBadge.classList.remove('hidden');
+                } else {
+                    kdsBadge.classList.add('hidden');
+                }
             }
 
             const riderBadge = document.getElementById('rider-badge');
-            if (riderOrders.length > 0) {
-                riderBadge.textContent = riderOrders.length;
-                riderBadge.classList.remove('hidden');
-            } else {
-                riderBadge.classList.add('hidden');
+            if (riderBadge) {
+                if (state.staffSwitcherVisible && riderOrders.length > 0) {
+                    riderBadge.textContent = riderOrders.length;
+                    riderBadge.classList.remove('hidden');
+                } else {
+                    riderBadge.classList.add('hidden');
+                }
             }
 
             const banner = document.getElementById('live-order-tracker-banner');
@@ -2714,7 +2899,6 @@
             const steps = ['PREPARING', 'READY', 'OUT_FOR_DELIVERY', 'DELIVERED'];
             const currentIdx = steps.indexOf(order.status);
 
-            // 1. Customer cancel option removed from customer order view
             container.innerHTML = `
                 <div class="rounded-2xl border ${isCancelled ? 'border-red-200 bg-red-50/30' : 'border-slate-200 bg-white'} p-4 sm:p-5 shadow-sm">
                     <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
@@ -2794,7 +2978,7 @@
             lucide.createIcons();
         }
 
-        // --- 2. OPS CANCEL / REFUND & MODIFY ORDER CONTROLS ---
+        // --- OPS CANCEL / REFUND & MODIFY ORDER CONTROLS ---
         function openCancelModal(orderId) {
             const order = state.orders.find(o => o.id === orderId);
             if (!order) return;
@@ -3611,7 +3795,7 @@
             setTimeout(() => initOrRefreshKdsStoreMap(), 30);
         }
 
-        function saveUpiConfig() {
+        async function saveUpiConfig() {
             const upiId = document.getElementById('cfg-upi-id').value.trim();
             const upiName = document.getElementById('cfg-upi-name').value.trim();
             if (!upiId) {
@@ -3621,19 +3805,21 @@
             state.config.upiId = upiId;
             state.config.upiName = upiName || 'Farm Fresh';
             saveState();
-            showToast(`UPI ID updated to "${upiId}"`, 'success');
+            await saveConfigToCloud();
+            showToast(`Merchant UPI ID "${upiId}" synced for all customers!`, 'success');
         }
 
-        function savePortalPinsConfig() {
+        async function savePortalPinsConfig() {
             state.config.kdsPin = document.getElementById('cfg-kds-pin').value.trim();
             state.config.riderPin = document.getElementById('cfg-rider-pin').value.trim();
             state.config.minOrderAmount = Math.max(0, Number(document.getElementById('cfg-min-order-amount').value || 0));
             saveState();
+            await saveConfigToCloud();
             updateCartUI();
             showToast(`PINs & Minimum Order Threshold (₹${state.config.minOrderAmount}) saved!`, 'success');
         }
 
-        function saveDeliveryZoneConfig() {
+        async function saveDeliveryZoneConfig() {
             state.config.storeLabel = document.getElementById('cfg-store-label').value.trim();
             state.config.storeLat = Number(document.getElementById('cfg-store-lat').value);
             state.config.storeLng = Number(document.getElementById('cfg-store-lng').value);
@@ -3642,18 +3828,32 @@
             state.config.beyond3kmEnabled = document.getElementById('cfg-beyond-3km-enabled').checked;
             state.config.beyond3kmPerKmCharge = Math.max(0, Number(document.getElementById('cfg-beyond-3km-per-km').value || 0));
             saveState();
+            await saveConfigToCloud();
+            if (checkoutMap) initOrRefreshCheckoutMap();
+            if (kdsStoreMap) initOrRefreshKdsStoreMap();
             updateCartUI();
-            showToast('Store Hub, Zone A & Zone B settings saved!', 'success');
+            showToast('Store Hub GPS & Zone settings synced for all customers!', 'success');
         }
 
         function captureStoreHubGPS() {
             if (!navigator.geolocation) return;
-            navigator.geolocation.getCurrentPosition((pos) => {
-                document.getElementById('cfg-store-lat').value = pos.coords.latitude.toFixed(5);
-                document.getElementById('cfg-store-lng').value = pos.coords.longitude.toFixed(5);
-                saveDeliveryZoneConfig();
-                showToast('Store GPS captured!', 'success');
-            }, () => showToast('GPS error', 'error'), { timeout: 8000 });
+            navigator.geolocation.getCurrentPosition(async (pos) => {
+                const lat = pos.coords.latitude.toFixed(5);
+                const lng = pos.coords.longitude.toFixed(5);
+                document.getElementById('cfg-store-lat').value = lat;
+                document.getElementById('cfg-store-lng').value = lng;
+                try {
+                    const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=16`);
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (data && data.display_name) {
+                            document.getElementById('cfg-store-label').value = data.display_name.split(',').slice(0, 3).join(',').trim();
+                        }
+                    }
+                } catch (e) {}
+                await saveDeliveryZoneConfig();
+                showToast('Store Hub GPS captured & synced to all customers!', 'success');
+            }, () => showToast('GPS error', 'error'), { timeout: 8000, enableHighAccuracy: true });
         }
 
         function initOrRefreshKdsStoreMap() {
@@ -3674,6 +3874,7 @@
             } else {
                 kdsStoreMarker.setLatLng([sLat, sLng]);
                 kdsRadiusCircle.setLatLng([sLat, sLng]);
+                kdsStoreMap.setView([sLat, sLng]);
                 kdsStoreMap.invalidateSize();
             }
         }
@@ -3687,6 +3888,15 @@
             renderRiderPortal();
         }
 
+        function buildGoogleMapsNavUrl(order) {
+            const lat = order?.customer?.lat;
+            const lng = order?.customer?.lng;
+            if (lat !== undefined && lng !== undefined && !Number.isNaN(Number(lat)) && !Number.isNaN(Number(lng))) {
+                return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${lat},${lng}`)}&travelmode=driving`;
+            }
+            return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(order?.customer?.address || '')}&travelmode=driving`;
+        }
+
         function renderRiderPortal() {
             const completedCount = state.orders.filter(o => o.status === 'DELIVERED').length;
             document.getElementById('rider-completed-count').textContent = completedCount;
@@ -3697,7 +3907,10 @@
             if (activeDeliveries.length === 0) {
                 grid.innerHTML = `<div class="col-span-full text-center py-12 bg-white rounded-3xl border border-slate-200"><h3 class="font-bold text-slate-800">No Active Deliveries</h3></div>`;
             } else {
-                grid.innerHTML = activeDeliveries.map(order => `
+                grid.innerHTML = activeDeliveries.map(order => {
+                    const navUrl = buildGoogleMapsNavUrl(order);
+                    const hasCoords = order.customer && order.customer.lat && order.customer.lng;
+                    return `
                     <div class="bg-white rounded-3xl border-2 border-slate-200 p-5 shadow-sm flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between pb-3 border-b border-slate-100">
@@ -3710,19 +3923,27 @@
                             </div>
                             <div class="my-4 space-y-2 text-xs">
                                 <p class="font-extrabold text-slate-900 text-sm">${order.customer.name} (${order.customer.phone})</p>
-                                <p class="text-slate-600 bg-slate-50 p-3 rounded-xl">${order.customer.address}</p>
+                                <div class="bg-slate-50 p-3 rounded-xl space-y-1.5 border border-slate-200/70">
+                                    <p class="text-slate-700">${order.customer.address}</p>
+                                    ${hasCoords ? `<p class="text-[10px] font-mono text-slate-500">Customer GPS: ${Number(order.customer.lat).toFixed(5)}, ${Number(order.customer.lng).toFixed(5)}</p>` : ''}
+                                </div>
                                 <p class="font-bold text-slate-700">Amount: ₹${order.totals.total} (${order.paymentStatus})</p>
                             </div>
                         </div>
-                        <div class="pt-3 border-t border-slate-100">
+                        <div class="pt-3 border-t border-slate-100 space-y-2">
+                            <a href="${navUrl}" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs flex items-center justify-center gap-2 shadow-sm transition">
+                                <i data-lucide="navigation" class="w-4 h-4 text-harvest-400"></i>
+                                <span>Navigate with Google Maps</span>
+                            </a>
                             ${order.status === 'READY' ? `
-                                <button onclick="updateOrderStatus('${order.id}', 'OUT_FOR_DELIVERY')" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs">Pickup & Start Trip</button>
+                                <button onclick="updateOrderStatus('${order.id}', 'OUT_FOR_DELIVERY')" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs transition">Pickup & Start Trip</button>
                             ` : `
-                                <button onclick="updateOrderStatus('${order.id}', 'DELIVERED')" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs">Mark Delivered</button>
+                                <button onclick="updateOrderStatus('${order.id}', 'DELIVERED')" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs transition">Mark Delivered</button>
                             `}
                         </div>
                     </div>
-                `).join('');
+                `;
+                }).join('');
             }
 
             const logList = document.getElementById('rider-log-list');
@@ -3730,19 +3951,27 @@
             if (logOrders.length === 0) {
                 logList.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">No delivery logs available.</p>`;
             } else {
-                logList.innerHTML = logOrders.map(o => `
-                    <div class="py-3 flex items-center justify-between text-xs gap-3">
-                        <div>
+                logList.innerHTML = logOrders.map(o => {
+                    const navUrl = buildGoogleMapsNavUrl(o);
+                    return `
+                    <div class="py-3 flex flex-wrap items-center justify-between text-xs gap-3">
+                        <div class="min-w-0 flex-1">
                             <div class="flex items-center gap-2">
                                 <span class="font-mono font-bold text-slate-900">#${o.id}</span>
                                 <span class="px-2 py-0.5 rounded text-[10px] font-extrabold ${o.status === 'DELIVERED' ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-700'}">${o.status}</span>
                                 <span class="text-[10px] font-mono text-slate-500">${o.deliveryDate} • ${o.deliverySlot}</span>
                             </div>
-                            <p class="text-slate-500 mt-0.5">${o.customer.name} • ${o.customer.address}</p>
+                            <p class="text-slate-500 mt-0.5 truncate">${o.customer.name} • ${o.customer.address}</p>
                         </div>
-                        <div class="text-right font-mono font-bold">₹${o.totals.total}</div>
+                        <div class="flex items-center gap-2.5">
+                            <a href="${navUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-[11px] flex items-center gap-1 transition">
+                                <i data-lucide="navigation" class="w-3 h-3 text-farm-600"></i> Map
+                            </a>
+                            <div class="text-right font-mono font-bold">₹${o.totals.total}</div>
+                        </div>
                     </div>
-                `).join('');
+                `;
+                }).join('');
             }
 
             lucide.createIcons();
@@ -3758,7 +3987,7 @@
             showToast(`Order #${orderId} updated to ${newStatus}`, 'success');
         }
 
-        // 3. FIXED PDF INVOICE GENERATOR (RENDERS IN VISIBLE ON-SCREEN OVERLAY FOR HTML2CANVAS)
+        // PDF INVOICE GENERATOR
         function generateHtmlPdfBlob(htmlString, filename) {
             const wrapper = document.createElement('div');
             wrapper.style.position = 'fixed';
@@ -3832,30 +4061,29 @@
                         </div>
                     </div>
 
-                    <div style="display: flex; justify-content: space-between; gap: 16px; background: #f8fafc; padding: 12px 14px; border-radius: 8px; border: 1px solid #e2e8f0; margin-bottom: 18px; font-size: 12px;">
+                    <div style="display: flex; justify-content: space-between; gap: 16px; background: #f8fafc; padding: 14px; border-radius: 8px; border: 1px solid #e2e8f0; margin-bottom: 18px; font-size: 12px;">
                         <div style="flex: 1;">
                             <div style="font-size: 10px; font-weight: bold; text-transform: uppercase; color: #64748b; margin-bottom: 4px;">Billed & Delivered To</div>
-                            <div style="font-weight: bold; color: #0f172a;">${order.customer.name}</div>
-                            <div style="color: #334155; margin-top: 2px;">Phone: ${order.customer.phone}</div>
+                            <div style="font-weight: bold; font-size: 13px; color: #0f172a;">${order.customer.name}</div>
+                            <div style="color: #334155; margin-top: 2px;">Mobile: ${order.customer.phone}</div>
                             <div style="color: #334155; margin-top: 2px;">${order.customer.address}</div>
                         </div>
                         <div style="text-align: right;">
-                            <div style="font-size: 10px; font-weight: bold; text-transform: uppercase; color: #64748b; margin-bottom: 4px;">Delivery & Payment Info</div>
-                            <div style="color: #0f172a;">Delivery Date: <strong>${order.deliveryDate}</strong></div>
-                            <div style="color: #15803d; font-weight: bold; margin-top: 2px;">Slot: ${order.deliverySlot}</div>
-                            <div style="color: #334155; margin-top: 2px;">Payment: ${order.paymentMethod} (${order.paymentStatus})</div>
-                            ${order.utrNumber ? `<div style="color: #64748b; font-size: 11px;">UTR: ${order.utrNumber}</div>` : ''}
+                            <div style="font-size: 10px; font-weight: bold; text-transform: uppercase; color: #64748b; margin-bottom: 4px;">Scheduled Delivery</div>
+                            <div style="font-weight: bold; color: #15803d;">${order.deliveryDate}</div>
+                            <div style="font-weight: bold; color: #0f172a; margin-top: 2px;">${order.deliverySlot}</div>
+                            <div style="color: #334155; margin-top: 4px;">Payment: <strong>${order.paymentMethod}</strong></div>
                         </div>
                     </div>
 
                     <table style="width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 18px;">
                         <thead>
-                            <tr style="background: #f1f5f9; border-bottom: 2px solid #cbd5e1; color: #334155;">
+                            <tr style="background: #f1f5f9; border-top: 1px solid #cbd5e1; border-bottom: 1px solid #cbd5e1;">
                                 <th style="padding: 8px; text-align: left; width: 32px;">#</th>
                                 <th style="padding: 8px; text-align: left;">Produce Item</th>
                                 <th style="padding: 8px; text-align: center; width: 55px;">Qty</th>
-                                <th style="padding: 8px; text-align: right; width: 75px;">Rate</th>
-                                <th style="padding: 8px; text-align: right; width: 85px;">Amount</th>
+                                <th style="padding: 8px; text-align: right; width: 80px;">Rate</th>
+                                <th style="padding: 8px; text-align: right; width: 90px;">Amount</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -3864,38 +4092,39 @@
                     </table>
 
                     <div style="display: flex; justify-content: flex-end;">
-                        <table style="width: 260px; font-size: 12px; border-collapse: collapse;">
-                            <tr>
-                                <td style="padding: 4px 0; color: #475569;">Produce Subtotal:</td>
-                                <td style="padding: 4px 0; text-align: right; font-weight: bold;">₹${order.totals.subtotal}</td>
-                            </tr>
+                        <div style="width: 260px; font-size: 12px;">
+                            <div style="display: flex; justify-content: space-between; padding: 4px 0; color: #475569;">
+                                <span>Produce Subtotal:</span>
+                                <span style="font-weight: bold; color: #0f172a;">₹${order.totals.subtotal}</span>
+                            </div>
                             ${order.totals.discountAmount > 0 ? `
-                            <tr>
-                                <td style="padding: 4px 0; color: #15803d;">Promo Discount:</td>
-                                <td style="padding: 4px 0; text-align: right; font-weight: bold; color: #15803d;">-₹${order.totals.discountAmount}</td>
-                            </tr>` : ''}
-                            <tr>
-                                <td style="padding: 4px 0; color: #475569;">Cold-Chain & Packaging:</td>
-                                <td style="padding: 4px 0; text-align: right; font-weight: bold;">₹${order.totals.gst}</td>
-                            </tr>
-                            <tr>
-                                <td style="padding: 4px 0; color: #475569;">Delivery Fee:</td>
-                                <td style="padding: 4px 0; text-align: right; font-weight: bold;">${order.totals.delivery === 0 ? 'FREE' : '₹' + order.totals.delivery}</td>
-                            </tr>
-                            <tr style="border-top: 2px solid #0f172a; font-size: 14px;">
-                                <td style="padding: 8px 0; font-weight: bold; color: #0f172a;">Grand Total:</td>
-                                <td style="padding: 8px 0; text-align: right; font-weight: bold; color: #15803d;">₹${order.totals.total}</td>
-                            </tr>
-                        </table>
+                                <div style="display: flex; justify-content: space-between; padding: 4px 0; color: #15803d;">
+                                    <span>Discount:</span>
+                                    <span style="font-weight: bold;">-₹${order.totals.discountAmount}</span>
+                                </div>
+                            ` : ''}
+                            <div style="display: flex; justify-content: space-between; padding: 4px 0; color: #475569;">
+                                <span>Cold-Chain & Packaging:</span>
+                                <span style="font-weight: bold; color: #0f172a;">₹${order.totals.gst}</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; padding: 4px 0; color: #475569;">
+                                <span>Delivery Fee:</span>
+                                <span style="font-weight: bold; color: #0f172a;">${order.totals.delivery === 0 ? 'FREE' : '₹' + order.totals.delivery}</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; padding: 8px 0; margin-top: 4px; border-top: 2px solid #0f172a; font-size: 15px; font-weight: bold; color: #15803d;">
+                                <span>Grand Total:</span>
+                                <span>₹${order.totals.total}</span>
+                            </div>
+                        </div>
                     </div>
 
-                    <div style="margin-top: 22px; padding-top: 12px; border-top: 1px dashed #cbd5e1; text-align: center; font-size: 11px; color: #64748b;">
-                        Thank you for shopping with Farm Fresh! Freshly harvested & delivered to your doorstep.
+                    <div style="margin-top: 24px; padding-top: 12px; border-top: 1px dashed #cbd5e1; text-align: center; font-size: 11px; color: #64748b;">
+                        Thank you for ordering fresh from Farm Fresh Produce Market!
                     </div>
                 </div>
             `;
 
-            generateHtmlPdfBlob(invoiceHtml, `Invoice_${order.id}.pdf`);
+            generateHtmlPdfBlob(invoiceHtml, `FarmFresh_Invoice_${order.id}.pdf`);
         }
 
         function toggleAdvtMute() {
@@ -3903,11 +4132,11 @@
             const btn = document.getElementById('advt-mute-btn');
             if (!video || !btn) return;
             video.muted = !video.muted;
-            if (!video.muted) {
+            if (video.muted) {
+                btn.innerHTML = `<i data-lucide="volume-x" class="w-3.5 h-3.5 text-harvest-400"></i><span>Unmute Ad</span>`;
+            } else {
                 video.play().catch(() => {});
                 btn.innerHTML = `<i data-lucide="volume-2" class="w-3.5 h-3.5 text-emerald-400"></i><span>Mute Ad</span>`;
-            } else {
-                btn.innerHTML = `<i data-lucide="volume-x" class="w-3.5 h-3.5 text-harvest-400"></i><span>Unmute Ad</span>`;
             }
             lucide.createIcons();
         }
@@ -3915,11 +4144,15 @@
         function showToast(message, type = 'info') {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
-            const bgClass = type === 'error' ? 'bg-red-600' : type === 'warning' ? 'bg-amber-600' : type === 'success' ? 'bg-emerald-700' : 'bg-slate-900';
-            toast.className = `${bgClass} text-white px-4 py-3 rounded-xl shadow-xl text-xs font-bold pointer-events-auto`;
-            toast.textContent = message;
+            const colors = { success: 'bg-slate-900 text-white border-emerald-500', error: 'bg-red-600 text-white border-red-400', warning: 'bg-amber-500 text-slate-950 border-amber-300', info: 'bg-slate-800 text-white border-slate-600' };
+            toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border-l-4 shadow-xl text-xs font-bold flex items-center gap-2.5 transform transition-all duration-300 translate-y-2 opacity-0 ${colors[type] || colors.info}`;
+            toast.innerHTML = `<span>${message}</span>`;
             container.appendChild(toast);
-            setTimeout(() => toast.remove(), 3500);
+            requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
         }
     </script>
 </body>
