@@ -4675,6 +4675,14 @@
         }
 
         // --- RIDER DELIVERY PORTAL (WITH ACTIVE & COMPLETED/IN-PROCESS LOG) ---
+        function buildGoogleMapsNavUrl(order) {
+            const c = order.customer || {};
+            if (c.lat !== undefined && c.lng !== undefined && c.lat !== null && c.lng !== null && !Number.isNaN(Number(c.lat)) && !Number.isNaN(Number(c.lng))) {
+                return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${c.lat},${c.lng}`)}&travelmode=driving`;
+            }
+            return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(c.address || '')}&travelmode=driving`;
+        }
+
         function switchRiderTab(tab) {
             state.riderTab = tab;
             document.getElementById('rider-tab-active').className = tab === 'active'
@@ -4699,7 +4707,9 @@
             if (activeDeliveries.length === 0) {
                 grid.innerHTML = `<div class="col-span-full text-center py-14 bg-white rounded-3xl border border-slate-200"><h3 class="font-bold text-slate-800">No Active Deliveries Right Now</h3></div>`;
             } else {
-                grid.innerHTML = activeDeliveries.map(order => `
+                grid.innerHTML = activeDeliveries.map(order => {
+                    const mapsUrl = buildGoogleMapsNavUrl(order);
+                    return `
                     <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between pb-3 border-b border-slate-100">
@@ -4719,14 +4729,19 @@
                                 <span class="font-mono font-extrabold text-sm text-slate-900">₹${order.totals.total}</span>
                             </div>
                         </div>
-                        <div>
+                        <div class="space-y-2">
+                            <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs flex items-center justify-center gap-1.5 transition shadow-sm">
+                                <i data-lucide="navigation" class="w-3.5 h-3.5 text-harvest-400"></i>
+                                <span>Navigate with Google Maps</span>
+                            </a>
                             ${order.status === 'READY'
                                 ? `<button onclick="updateOrderStatus('${order.id}', 'OUT_FOR_DELIVERY')" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs">Start Delivery (Out for Delivery)</button>`
                                 : `<button onclick="updateOrderStatus('${order.id}', 'DELIVERED')" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs">Mark Delivered</button>`
                             }
                         </div>
                     </div>
-                `).join('');
+                `;
+                }).join('');
             }
 
             const logContainer = document.getElementById('rider-log-list');
@@ -4734,7 +4749,9 @@
             if (logOrders.length === 0) {
                 logContainer.innerHTML = `<p class="text-xs text-slate-400 py-6 text-center">No delivery log entries yet.</p>`;
             } else {
-                logContainer.innerHTML = logOrders.map(o => `
+                logContainer.innerHTML = logOrders.map(o => {
+                    const mapsUrl = buildGoogleMapsNavUrl(o);
+                    return `
                     <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
                         <div>
                             <div class="flex items-center gap-2">
@@ -4748,12 +4765,18 @@
                             <p class="text-slate-700 font-semibold mt-0.5">${o.customer.name} • ${o.customer.address}</p>
                             <p class="text-[11px] text-slate-500">Slot: ${o.deliveryDate} (${o.deliverySlot})</p>
                         </div>
-                        <div class="text-left sm:text-right">
-                            <span class="font-mono font-extrabold text-sm text-slate-900">₹${o.totals.total}</span>
-                            <span class="block text-[10px] text-slate-400">${o.paymentMethod}</span>
+                        <div class="flex items-center gap-3">
+                            <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-[11px] flex items-center gap-1 transition">
+                                <i data-lucide="map-pin" class="w-3 h-3 text-farm-600"></i> Map
+                            </a>
+                            <div class="text-left sm:text-right">
+                                <span class="font-mono font-extrabold text-sm text-slate-900">₹${o.totals.total}</span>
+                                <span class="block text-[10px] text-slate-400">${o.paymentMethod}</span>
+                            </div>
                         </div>
                     </div>
-                `).join('');
+                `;
+                }).join('');
             }
             lucide.createIcons();
         }
