@@ -4828,32 +4828,72 @@
         }
 
         function generateHtmlPdfBlob(htmlContent, filename) {
-            const container = document.getElementById('pdf-receipt-template');
-            container.innerHTML = htmlContent;
-            container.classList.remove('hidden');
+            const existingHost = document.getElementById('pdf-render-host');
+            if (existingHost) existingHost.remove();
+
+            const host = document.createElement('div');
+            host.id = 'pdf-render-host';
+            host.style.position = 'fixed';
+            host.style.top = '0';
+            host.style.left = '0';
+            host.style.width = '720px';
+            host.style.backgroundColor = '#ffffff';
+            host.style.color = '#0f172a';
+            host.style.zIndex = '99999';
+            host.style.opacity = '1';
+            host.style.pointerEvents = 'none';
+            host.style.margin = '0';
+            host.style.padding = '0';
+            host.innerHTML = htmlContent;
+            document.body.appendChild(host);
+
+            const targetEl = host.firstElementChild || host;
+            targetEl.style.width = '720px';
+            targetEl.style.backgroundColor = '#ffffff';
+            targetEl.style.color = '#0f172a';
+            targetEl.style.margin = '0';
+
+            const captureWidth = targetEl.offsetWidth || 720;
+            const captureHeight = targetEl.offsetHeight || targetEl.scrollHeight || 900;
 
             const opt = {
                 margin: 0.3,
                 filename,
                 image: { type: 'jpeg', quality: 0.98 },
-                html2canvas: { scale: 2, useCORS: true, logging: false },
+                html2canvas: {
+                    scale: 2,
+                    useCORS: true,
+                    allowTaint: true,
+                    backgroundColor: '#ffffff',
+                    logging: false,
+                    scrollX: 0,
+                    scrollY: 0,
+                    x: 0,
+                    y: 0,
+                    width: captureWidth,
+                    height: captureHeight,
+                    windowWidth: captureWidth,
+                    windowHeight: captureHeight
+                },
                 jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
             };
 
-            html2pdf().set(opt).from(container.firstElementChild).outputPdf('blob').then((pdfBlob) => {
-                const blobUrl = URL.createObjectURL(pdfBlob);
-                const link = document.createElement('a');
-                link.href = blobUrl;
-                link.download = filename;
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
-                setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
-                container.classList.add('hidden');
-                showToast(`Downloaded ${filename}`, 'success');
-            }).catch(() => {
-                container.classList.add('hidden');
-                showToast('Unable to generate PDF in this browser.', 'error');
+            requestAnimationFrame(() => {
+                html2pdf().set(opt).from(targetEl).outputPdf('blob').then((pdfBlob) => {
+                    const blobUrl = URL.createObjectURL(pdfBlob);
+                    const link = document.createElement('a');
+                    link.href = blobUrl;
+                    link.download = filename;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+                    host.remove();
+                    showToast(`Downloaded ${filename}`, 'success');
+                }).catch(() => {
+                    host.remove();
+                    showToast('Unable to generate PDF in this browser.', 'error');
+                });
             });
         }
 
