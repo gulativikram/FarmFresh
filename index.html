@@ -2282,8 +2282,26 @@
             };
         }
 
+        const DELETED_PRODUCTS_STORAGE_KEY = 'ff_deleted_product_ids';
+
+        function getDeletedProductIds() {
+            try {
+                return JSON.parse(localStorage.getItem(DELETED_PRODUCTS_STORAGE_KEY) || '[]');
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function markProductIdAsDeleted(productId) {
+            const deleted = new Set(getDeletedProductIds());
+            deleted.add(productId);
+            localStorage.setItem(DELETED_PRODUCTS_STORAGE_KEY, JSON.stringify([...deleted]));
+        }
+
         async function fetchProductsFromCloud() {
             if (!supabaseClient) return;
+            const deletedIds = new Set(getDeletedProductIds());
+
             const { data, error } = await supabaseClient
                 .from('products')
                 .select('*')
@@ -2293,8 +2311,10 @@
                 console.error('Error fetching products from Supabase:', error.message);
                 const savedProducts = localStorage.getItem('ff_products');
                 state.products = savedProducts
-                    ? JSON.parse(savedProducts).filter(p => p.id !== CLOUD_CONFIG_RECORD_ID).map(normalizeProductRecord)
-                    : JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+                    ? JSON.parse(savedProducts)
+                        .filter(p => p.id !== CLOUD_CONFIG_RECORD_ID && !deletedIds.has(p.id))
+                        .map(normalizeProductRecord)
+                    : JSON.parse(JSON.stringify(DEFAULT_PRODUCTS)).filter(p => !deletedIds.has(p.id));
                 return;
             }
 
@@ -2306,23 +2326,23 @@
                     } catch (e) {}
                 }
 
-                const productRows = data.filter(r => r.id !== CLOUD_CONFIG_RECORD_ID && r.category !== '__SYSTEM__');
-                if (productRows.length > 0) {
-                    state.products = productRows.map(normalizeProductRecord);
-                    localStorage.setItem('ff_products', JSON.stringify(state.products));
-                } else {
-                    state.products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
-                    localStorage.setItem('ff_products', JSON.stringify(state.products));
+                const productRows = data.filter(
+                    r => r.id !== CLOUD_CONFIG_RECORD_ID && r.category !== '__SYSTEM__' && !deletedIds.has(r.id)
+                );
+                state.products = productRows.map(normalizeProductRecord);
+                localStorage.setItem('ff_products', JSON.stringify(state.products));
+            } else if (!localStorage.getItem('ff_catalog_initialized')) {
+                state.products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS)).filter(p => !deletedIds.has(p.id));
+                localStorage.setItem('ff_products', JSON.stringify(state.products));
+                localStorage.setItem('ff_catalog_initialized', 'true');
+                if (state.products.length > 0) {
                     await supabaseClient
                         .from('products')
                         .upsert(state.products.map(toDbProductPayload));
                 }
             } else {
-                state.products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
-                localStorage.setItem('ff_products', JSON.stringify(state.products));
-                await supabaseClient
-                    .from('products')
-                    .upsert(state.products.map(toDbProductPayload));
+                state.products = [];
+                localStorage.setItem('ff_products', JSON.stringify([]));
             }
             refreshAllUI();
         }
@@ -2339,14 +2359,17 @@
         }
 
         async function deleteProductFromCloud(productId) {
-            if (!supabaseClient) return;
+            if (!supabaseClient) return true;
             const { error } = await supabaseClient
                 .from('products')
                 .delete()
                 .eq('id', productId);
             if (error) {
                 console.error('Error deleting product from Supabase:', error.message);
+                showToast('Cloud delete blocked by Supabase policy: ' + error.message, 'error');
+                return false;
             }
+            return true;
         }
 
         async function loadState() {
@@ -4497,11 +4520,16 @@
         async function removeCatalogProduct(itemId) {
             const item = state.products.find(m => m.id === itemId);
             if (!item) return;
+
+            const deletedInCloud = await deleteProductFromCloud(itemId);
+            if (!deletedInCloud) return;
+
+            markProductIdAsDeleted(itemId);
+            localStorage.setItem('ff_catalog_initialized', 'true');
             state.products = state.products.filter(m => m.id !== itemId);
             saveState();
-            await deleteProductFromCloud(itemId);
             refreshAllUI();
-            showToast(`Removed ${item.name} from catalog`, 'info');
+            showToast(`Removed ${item.name} permanently`, 'info');
         }
 
         // --- SETTINGS & UPI / ZONE A & B / PROMO / COD SYNC ---
