@@ -79,17 +79,14 @@
     <!-- FLYING PRE-LOAD ADVERTISING BANNER (iPHONE 18 LUCKY DRAW / CUSTOM FLYER) -->
     <div id="iphone18-lucky-draw-modal" class="fixed inset-0 z-[70] bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
         <div class="animate-fly-banner relative bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border-2 border-harvest-400 my-auto">
-            <!-- Close Button -->
             <button type="button" onclick="closeLuckyDrawBanner()" aria-label="Close Offer Banner" class="absolute top-3.5 right-3.5 z-20 w-9 h-9 rounded-full bg-black/50 hover:bg-black/75 text-white flex items-center justify-center transition">
                 <i data-lucide="x" class="w-5 h-5"></i>
             </button>
 
-            <!-- Uploaded Custom Advertising Flyer Image (Shown when OPS uploads a flyer) -->
             <div id="lead-popup-flyer-image-wrap" class="hidden w-full bg-slate-900 relative">
                 <img id="lead-popup-flyer-image" src="" alt="Promotional Flyer" class="w-full max-h-64 object-cover block">
             </div>
 
-            <!-- Top Promotional Header -->
             <div id="lead-popup-default-header" class="bg-gradient-to-br from-[#064e3b] via-[#065f46] to-[#15803d] text-white p-6 pb-5 relative overflow-hidden">
                 <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-harvest-400 text-slate-950 text-[11px] font-extrabold uppercase tracking-wider shadow-md mb-3">
                     <i data-lucide="gift" class="w-3.5 h-3.5"></i>
@@ -103,7 +100,6 @@
                 </p>
             </div>
 
-            <!-- Lead Capture Form -->
             <form id="lucky-draw-lead-form" onsubmit="handleLuckyDrawSubmit(event)" class="p-5 sm:p-6 space-y-3.5 bg-white">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
@@ -145,7 +141,6 @@
     <!-- TOP NAVIGATION BAR -->
     <header class="sticky top-0 z-45 bg-white/95 backdrop-blur-md border-b border-emerald-100 shadow-sm">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
-            <!-- Brand Identity (Tap 5 times quickly to reveal Staff/Ops/Rider switcher) -->
             <div class="flex items-center gap-2.5 cursor-pointer select-none" onclick="handleBrandLogoTap()">
                 <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white border-2 border-farm-600/30 flex items-center justify-center overflow-hidden shadow-md shrink-0">
                     <img src="Farm Fresh Logo.png" alt="Farm Fresh Logo" class="w-full h-full object-cover scale-125" onerror="this.src='https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Farm%20Fresh%20Logo.png-N8Zq9s3h6v4b2c1x5z7m8l9k0j1h2g.jpeg'">
@@ -161,7 +156,6 @@
                 </div>
             </div>
 
-            <!-- Role Switcher Tabs (Hidden from Customers by default; revealed for Staff/Ops/Rider) -->
             <div id="staff-role-switcher" class="hidden items-center bg-slate-100 p-1 rounded-xl border border-slate-200 shrink-0">
                 <button id="nav-customer" onclick="switchView('customer')" class="flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-white text-slate-900 shadow-sm">
                     <i data-lucide="shopping-basket" class="w-3.5 h-3.5 text-farm-600"></i>
@@ -179,7 +173,6 @@
                 </button>
             </div>
 
-            <!-- Right Actions -->
             <div class="flex items-center gap-2">
                 <button onclick="openMyOrdersModal()" class="relative flex items-center gap-1 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-800 hover:bg-emerald-100 border border-emerald-200 transition">
                     <i data-lucide="map-pin" class="w-3.5 h-3.5 text-farm-600"></i>
@@ -197,8 +190,6 @@
 
     <!-- VIEW 1: CUSTOMER STOREFRONT -->
     <main id="view-customer" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-28">
-        
-        <!-- Store Closed Banner -->
         <div id="store-closed-banner" class="hidden mb-6 bg-red-600 text-white rounded-2xl p-4 shadow-lg flex items-center justify-between gap-4">
             <div class="flex items-center gap-3">
                 <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center shrink-0">
@@ -211,7 +202,6 @@
             </div>
         </div>
 
-        <!-- Active Promotional Banner -->
         <div id="promo-hero-banner" class="mb-6 bg-gradient-to-r from-amber-50 via-yellow-50 to-emerald-50 border border-amber-200 rounded-2xl p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="flex items-center gap-3">
                 <div class="w-10 h-10 rounded-xl bg-harvest-400/30 text-amber-800 flex items-center justify-center shrink-0">
@@ -230,7 +220,6 @@
             </button>
         </div>
 
-        <!-- Hero Section -->
         <div class="relative rounded-3xl overflow-hidden bg-gradient-to-r from-[#064e3b] via-[#065f46] to-[#15803d] text-white p-6 sm:p-10 mb-8 shadow-xl">
             <div class="relative z-10 max-w-2xl">
                 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-harvest-400 text-xs font-bold mb-4">
@@ -265,10 +254,8 @@
             </div>
         </div>
 
-        <!-- Embedded Brand Advertisement Banner -->
         <section id="brand-advt-section" class="mb-8 rounded-3xl overflow-hidden bg-white border border-emerald-200/80 shadow-lg">
             <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
-                <!-- Left: Video Player -->
                 <div class="lg:col-span-7 relative bg-slate-950 aspect-video overflow-hidden group">
                     <video id="farm-fresh-advt-video" src="video_1.mp4" poster="Farm Fresh Logo.png" controls autoplay muted loop playsinline class="w-full h-full object-cover">
                         Your browser does not support the video tag.
@@ -284,7 +271,6 @@
                     </button>
                 </div>
 
-                <!-- Right: Logo & Mandi Wholesale Value Proposition -->
                 <div class="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between bg-gradient-to-br from-emerald-50/70 via-white to-amber-50/50 h-full">
                     <div>
                         <div class="flex items-center gap-3.5 mb-4">
@@ -325,7 +311,6 @@
             </div>
         </section>
 
-        <!-- Live Order Banner -->
         <div id="live-order-tracker-banner" class="hidden mb-8 bg-white rounded-2xl border-2 border-farm-600 p-4 sm:p-5 shadow-lg shadow-farm-600/10 cursor-pointer hover:bg-emerald-50/30 transition" onclick="openMyOrdersModal()">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div class="flex items-center gap-3.5">
@@ -349,7 +334,6 @@
             </div>
         </div>
 
-        <!-- Menu Search & Category Filter Bar -->
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
             <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
 
@@ -367,7 +351,6 @@
             </div>
         </div>
 
-        <!-- Produce Sections Container -->
         <div id="menu-sections-container" class="space-y-10"></div>
     </main>
 
@@ -415,7 +398,7 @@
             </div>
         </div>
 
-        <!-- KDS TAB 1: ORDER QUEUE (SLOT & DATE FILTERABLE) -->
+        <!-- KDS TAB 1: ORDER QUEUE -->
         <div id="kds-orders-section">
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
                 <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
@@ -436,7 +419,6 @@
                 </div>
             </div>
 
-            <!-- Slot Filter Bar -->
             <div class="bg-white p-3.5 rounded-2xl border border-slate-200 mb-5 flex flex-wrap items-center justify-between gap-3">
                 <div class="flex flex-wrap items-center gap-2">
                     <span class="text-xs font-extrabold text-slate-600 uppercase tracking-wider mr-1">Filter Slot:</span>
@@ -455,7 +437,7 @@
             <div id="kds-orders-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
         </div>
 
-        <!-- KDS TAB 2: AGGREGATE PROCUREMENT LIST (SUM OF WEIGHTS) -->
+        <!-- KDS TAB 2: AGGREGATE PROCUREMENT LIST -->
         <div id="kds-procurement-section" class="hidden space-y-6">
             <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-100">
@@ -478,10 +460,8 @@
                     </div>
                 </div>
 
-                <!-- Summary Pills -->
                 <div id="procurement-summary-bar" class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-5"></div>
 
-                <!-- Procurement Table -->
                 <div class="overflow-x-auto rounded-2xl border border-slate-200">
                     <table class="w-full text-left border-collapse">
                         <thead>
@@ -526,10 +506,8 @@
                     </div>
                 </div>
 
-                <!-- KPI Cards -->
                 <div id="mis-kpi-cards" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 my-5"></div>
 
-                <!-- Slot-wise & Payment-wise Breakdown -->
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-6">
                     <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
                         <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-3 flex items-center gap-1.5">
@@ -546,7 +524,6 @@
                     </div>
                 </div>
 
-                <!-- Detailed Daily Order Register -->
                 <div>
                     <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-3">Daily Order Register</h4>
                     <div class="overflow-x-auto rounded-2xl border border-slate-200">
@@ -616,7 +593,7 @@
                     </div>
 
                     <div>
-                        <label class="block text-[11px] font-bold text-slate-700 mb-1">Upload Product Photo</label>
+                        <label class="block text-[11px] font-bold text-slate-700 mb-1">Upload Product Photo (Auto-Compressed)</label>
                         <input id="new-prod-photo-file" type="file" accept="image/*" onchange="handleNewProductPhotoUpload(event)" class="w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-emerald-50 file:text-farm-700 hover:file:bg-emerald-100">
                     </div>
 
@@ -656,7 +633,7 @@
             </div>
         </div>
 
-        <!-- KDS TAB 5: CUSTOMER DB (LUCKY DRAW & ADVERTISING LEADS) -->
+        <!-- KDS TAB 5: CUSTOMER DB -->
         <div id="kds-customer-db-section" class="hidden space-y-6">
             <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-100">
@@ -679,7 +656,6 @@
                     </div>
                 </div>
 
-                <!-- Summary Stats -->
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 my-5">
                     <div class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200">
                         <span class="text-[11px] font-bold text-emerald-800 block">Total Interested Customers</span>
@@ -695,7 +671,6 @@
                     </div>
                 </div>
 
-                <!-- Customer Leads Table -->
                 <div class="overflow-x-auto rounded-2xl border border-slate-200">
                     <table class="w-full text-left border-collapse">
                         <thead>
@@ -716,8 +691,6 @@
 
         <!-- KDS TAB 6: SETTINGS, UPI, MIN ORDER, ZONE A/B & PROMO/COD CONTROLS -->
         <div id="kds-settings-section" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
-            
-            <!-- Configurable UPI ID & COD Toggle Box -->
             <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-4">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-xl bg-farm-100 text-farm-700 flex items-center justify-center">
@@ -739,7 +712,6 @@
                         <input id="cfg-upi-name" type="text" placeholder="e.g. Farm Fresh Produce" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold bg-white focus:outline-none focus:border-farm-600">
                     </div>
 
-                    <!-- Toggle ON/OFF Cash on Delivery on Checkout page -->
                     <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between">
                         <div>
                             <span class="font-extrabold text-xs text-slate-900 block">Cash on Delivery (COD)</span>
@@ -757,7 +729,6 @@
                 </button>
             </div>
 
-            <!-- Portal PINs, Minimum Order Threshold & Discount Coupon Controls -->
             <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-4">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center">
@@ -784,7 +755,6 @@
                     </div>
                 </div>
 
-                <!-- Discount Coupon Toggle, Code & Discount % -->
                 <div class="p-3.5 rounded-2xl bg-emerald-50/50 border border-emerald-200 space-y-3">
                     <div class="flex items-center justify-between">
                         <div>
@@ -813,7 +783,6 @@
                 </button>
             </div>
 
-            <!-- Customer Lead Pop-Up & Advertising Flyer Controls -->
             <div class="lg:col-span-2 bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div class="flex items-center gap-3">
@@ -839,7 +808,6 @@
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 pt-2">
-                    <!-- Left: Upload Flyer & Preview -->
                     <div class="lg:col-span-5 p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
                         <div class="flex items-center justify-between">
                             <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-700">Advertising Flyer Image</span>
@@ -856,7 +824,7 @@
                         </div>
 
                         <div>
-                            <label class="block text-[11px] font-bold text-slate-700 mb-1">Upload New Flyer (JPG, PNG, WebP)</label>
+                            <label class="block text-[11px] font-bold text-slate-700 mb-1">Upload New Flyer (Auto-Compressed)</label>
                             <input id="cfg-lead-flyer-file" type="file" accept="image/*" onchange="handleLeadFlyerUpload(event)" class="w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-farm-600 file:text-white hover:file:bg-farm-700">
                         </div>
 
@@ -866,7 +834,6 @@
                         </div>
                     </div>
 
-                    <!-- Right: Campaign Text & CTA Settings -->
                     <div class="lg:col-span-7 p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3 flex flex-col justify-between">
                         <div class="space-y-3">
                             <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-700 block">Pop-Up Headline &amp; Call-To-Action</span>
@@ -904,7 +871,6 @@
                 </div>
             </div>
 
-            <!-- Base Store Location, Configurable Zone A & Zone B Delivery Controls -->
             <div class="lg:col-span-2 bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-5">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div class="flex items-center gap-3">
@@ -943,7 +909,6 @@
                             </div>
                         </div>
 
-                        <!-- Zone A with Configurable Radius Limit (km) -->
                         <div class="p-4 rounded-2xl border-2 border-emerald-200 bg-emerald-50/40 space-y-2.5">
                             <div class="flex items-center justify-between">
                                 <div>
@@ -965,7 +930,6 @@
                             </div>
                         </div>
 
-                        <!-- Zone B with Toggle for Per-Km Fee vs "Area Not Serviceable" Error -->
                         <div class="p-4 rounded-2xl border-2 border-amber-200 bg-amber-50/40 space-y-2.5">
                             <div class="flex items-center justify-between">
                                 <div>
@@ -1026,7 +990,6 @@
             </div>
         </div>
 
-        <!-- Rider Module Tabs / Filter Switcher -->
         <div class="flex items-center gap-2 mb-6 bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm w-fit">
             <button id="rider-tab-active" onclick="switchRiderTab('active')" class="px-4 py-2 rounded-xl text-xs font-bold bg-amber-600 text-white transition shadow-sm">
                 Active Deliveries
@@ -1074,7 +1037,6 @@
             <div id="cart-items-container" class="space-y-3 hidden"></div>
 
             <div id="checkout-form-section" class="hidden space-y-5 pt-4 border-t border-slate-200">
-                <!-- MINIMUM ORDER THRESHOLD WARNING BANNER -->
                 <div id="min-order-warning-banner" class="hidden p-3.5 rounded-2xl bg-red-50 border border-red-200 text-xs text-red-800 flex items-start gap-2.5">
                     <i data-lucide="alert-circle" class="w-4 h-4 text-red-600 shrink-0 mt-0.5"></i>
                     <div>
@@ -1083,7 +1045,6 @@
                     </div>
                 </div>
 
-                <!-- NEXT-DAY DELIVERY SLOT & SCHEDULE BANNER -->
                 <div class="p-3.5 rounded-2xl bg-emerald-50/90 border border-emerald-200 space-y-3">
                     <div class="flex items-start gap-2.5">
                         <div class="w-8 h-8 rounded-xl bg-farm-600 text-white flex items-center justify-center shrink-0 mt-0.5">
@@ -1413,7 +1374,6 @@
                     <input id="ops-mod-notes" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-200 font-medium focus:outline-none focus:border-farm-600">
                 </div>
 
-                <!-- Option to enter Refund Amount (₹) when modifying an order -->
                 <div class="p-3 rounded-2xl bg-amber-50/70 border border-amber-200">
                     <label for="ops-mod-refund-amount" class="block text-[11px] font-extrabold text-amber-950 mb-1">Refund Amount (₹) (Optional — enter amount to issue/record refund)</label>
                     <input id="ops-mod-refund-amount" type="number" min="0" step="1" placeholder="0" class="w-full px-3 py-2 rounded-xl border border-amber-300 font-mono text-xs font-extrabold bg-white focus:outline-none focus:border-amber-600">
@@ -1497,6 +1457,33 @@
         function isProductAvailableForCustomer(item) {
             if (!item) return false;
             return !Boolean(item.outOfStock) && Number(item.stock ?? 0) > 0;
+        }
+
+        function compressImageFile(file, maxWidth = 600, quality = 0.72) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error('Failed to read image file'));
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onerror = () => resolve(e.target.result);
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        let width = img.width;
+                        let height = img.height;
+                        if (width > maxWidth) {
+                            height = Math.round((height * maxWidth) / width);
+                            width = maxWidth;
+                        }
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
         }
 
         const DEFAULT_LEAD_POPUP_CONFIG = {
@@ -1626,19 +1613,19 @@
             }
         }
 
-        function handleLeadFlyerUpload(event) {
+        async function handleLeadFlyerUpload(event) {
             const file = event.target.files[0];
             if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                const dataUrl = e.target.result;
+            try {
+                const dataUrl = await compressImageFile(file, 900, 0.78);
                 state.config.leadFlyerImage = dataUrl;
                 const urlInput = document.getElementById('cfg-lead-flyer-url');
                 if (urlInput) urlInput.value = '';
                 updateSettingsFlyerPreview(dataUrl);
-                showToast('Flyer image loaded. Click "Save & Sync Pop-Up Flyer Settings" to publish.', 'info');
-            };
-            reader.readAsDataURL(file);
+                showToast('Flyer image compressed & loaded. Click "Save & Sync Pop-Up Flyer Settings" to publish.', 'info');
+            } catch (err) {
+                showToast('Could not process flyer image.', 'error');
+            }
         }
 
         function previewLeadFlyerUrl(urlVal) {
@@ -1754,7 +1741,9 @@
                 if (savedLeads) state.customerLeads = JSON.parse(savedLeads).map(normalizeLeadRecord);
             } else if (data) {
                 state.customerLeads = data.map(normalizeLeadRecord);
-                localStorage.setItem('ff_customer_leads', JSON.stringify(state.customerLeads));
+                try {
+                    localStorage.setItem('ff_customer_leads', JSON.stringify(state.customerLeads));
+                } catch (e) {}
             }
 
             updateCustomerDbBadge();
@@ -1797,7 +1786,9 @@
                 }
             }
             state.customerLeads = state.customerLeads.filter(l => l.id !== leadId);
-            localStorage.setItem('ff_customer_leads', JSON.stringify(state.customerLeads));
+            try {
+                localStorage.setItem('ff_customer_leads', JSON.stringify(state.customerLeads));
+            } catch (e) {}
             updateCustomerDbBadge();
             renderCustomerDbTable();
             showToast('Customer lead deleted', 'warning');
@@ -1833,9 +1824,10 @@
             };
 
             state.customerLeads.unshift(leadObj);
-            localStorage.setItem('ff_customer_leads', JSON.stringify(state.customerLeads));
+            try {
+                localStorage.setItem('ff_customer_leads', JSON.stringify(state.customerLeads));
+            } catch (e) {}
 
-            // Prefill checkout fields for convenience if they shop right away
             const custNameEl = document.getElementById('cust-name');
             const custPhoneEl = document.getElementById('cust-phone');
             const custAddrEl = document.getElementById('cust-address');
@@ -2020,7 +2012,7 @@
             return 1000;
         }
 
-        // --- GLOBAL STORE CONFIG SYNC (UPI ID, STORE HUB GPS, ZONE SETTINGS, PROMO, COD, LEAD POP-UP) ---
+        // --- GLOBAL STORE CONFIG SYNC ---
         function applyRemoteConfigObject(remoteCfg) {
             if (!remoteCfg || typeof remoteCfg !== 'object') return;
             if (remoteCfg.upiId) state.config.upiId = remoteCfg.upiId;
@@ -2132,7 +2124,7 @@
             }
         }
 
-        // --- PRODUCT NORMALIZATION & SUPABASE CLOUD SYNC (OPS-DEFINED CATALOGUE ONLY) ---
+        // --- PRODUCT NORMALIZATION & SUPABASE CLOUD SYNC ---
         function normalizeCategoryName(rawCat) {
             const c = String(rawCat || '').trim().toLowerCase();
             if (c.startsWith('veg')) return 'Vegetables';
@@ -2190,22 +2182,24 @@
             let { data, error } = await supabaseClient
                 .from('products')
                 .select('*')
-                .order('created_at', { ascending: false });
+                .order('created_at', { ascending: false })
+                .limit(500);
 
             if (error) {
-                const retry = await supabaseClient.from('products').select('*');
+                const retry = await supabaseClient.from('products').select('*').limit(500);
                 data = retry.data;
                 error = retry.error;
             }
 
             if (error) {
                 console.error('Error fetching products from Supabase:', error.message);
+                showToast('Catalogue sync delayed — showing cached items', 'warning');
                 const savedProducts = localStorage.getItem('ff_products');
-                state.products = savedProducts
-                    ? JSON.parse(savedProducts)
+                if (savedProducts && state.products.length === 0) {
+                    state.products = JSON.parse(savedProducts)
                         .filter(p => p.id !== CLOUD_CONFIG_RECORD_ID && !state.deletedProductIds.has(p.id))
-                        .map(normalizeProductRecord)
-                    : [];
+                        .map(normalizeProductRecord);
+                }
                 refreshAllUI();
                 return;
             }
@@ -2224,10 +2218,7 @@
                          !state.deletedProductIds.has(r.id)
                 );
                 state.products = productRows.map(normalizeProductRecord);
-                localStorage.setItem('ff_products', JSON.stringify(state.products));
-            } else {
-                state.products = [];
-                localStorage.setItem('ff_products', JSON.stringify([]));
+                saveState();
             }
             refreshAllUI();
         }
@@ -2434,12 +2425,16 @@
             try {
                 localStorage.setItem('ff_orders', JSON.stringify(state.orders));
                 localStorage.setItem('ff_cart', JSON.stringify(state.cart));
-                localStorage.setItem('ff_products', JSON.stringify(state.products));
                 localStorage.setItem('ff_config', JSON.stringify(state.config));
                 localStorage.setItem('ff_store_open', JSON.stringify(state.storeOpen));
                 localStorage.setItem('ff_customer_leads', JSON.stringify(state.customerLeads));
             } catch (e) {
-                console.warn('State save error:', e);
+                console.warn('Core state save error:', e);
+            }
+            try {
+                localStorage.setItem('ff_products', JSON.stringify(state.products));
+            } catch (e) {
+                console.warn('Product localStorage cache skipped due to quota:', e);
             }
         }
 
@@ -2874,158 +2869,6 @@
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
                             ${otherProduce.map(renderProductCardHTML).join('')}
-                        </div>
-                    </section>
-                `;
-            }
-
-            container.innerHTML = html;
-            lucide.createIcons();
-        }
-
-        function renderProductCardHTML(item) {
-            const available = isProductAvailableForCustomer(item);
-            const cartQty = state.cart.filter(c => c.itemId === item.id).reduce((sum, c) => sum + c.qty, 0);
-
-            return `
-                <div class="bg-white rounded-3xl border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col ${!available || !state.storeOpen ? 'opacity-80' : ''}">
-                    <div class="relative h-44 sm:h-48 bg-slate-100 overflow-hidden">
-                        <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover ${!available ? 'grayscale' : ''}" onerror="this.src='https://placehold.co/600x400/15803d/ffffff?text=Farm+Fresh+Produce'">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
-                        
-                        <div class="absolute top-3 left-3 flex flex-wrap items-center gap-1.5">
-                            <span class="w-5 h-5 rounded-md bg-white/95 flex items-center justify-center shadow-sm">
-                                <span class="w-3 h-3 rounded-sm border-2 border-emerald-600 flex items-center justify-center">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
-                                </span>
-                            </span>
-                            ${item.badge ? `<span class="px-2 py-0.5 rounded-md bg-harvest-400 text-slate-950 text-[10px] font-extrabold uppercase tracking-wider shadow-sm">${item.badge}</span>` : ''}
-                        </div>
-
-                        ${!available ? `
-                            <div class="absolute inset-0 bg-slate-900/65 flex items-center justify-center">
-                                <span class="px-3 py-1.5 rounded-xl bg-red-600 text-white font-extrabold text-xs uppercase tracking-wider shadow-lg">Out of Stock</span>
-                            </div>
-                        ` : ''}
-
-                        <div class="absolute bottom-3 left-3 right-3 flex items-end justify-between text-white">
-                            <span class="text-xs font-bold bg-black/50 backdrop-blur-sm px-2 py-1 rounded-lg">${item.unit || '1 Pack'}</span>
-                            <span class="text-base sm:text-lg font-extrabold font-mono bg-farm-700/95 px-2.5 py-0.5 rounded-lg shadow">₹${item.price}</span>
-                        </div>
-                    </div>
-
-                    <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
-                        <div>
-                            <h3 class="font-extrabold text-sm sm:text-base text-slate-900 leading-snug">${item.name}</h3>
-                            <p class="text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed">${item.desc || 'Freshly harvested daily.'}</p>
-                        </div>
-
-                        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
-                            <span class="text-[11px] font-semibold ${!state.storeOpen ? 'text-red-600' : !available ? 'text-red-600' : 'text-farm-700'}">
-                                ${!state.storeOpen ? 'Store is closed' : !available ? 'Out of stock' : 'Fresh & available'}
-                            </span>
-
-                            ${!state.storeOpen ? `
-                                <button disabled class="px-3.5 py-2 rounded-xl bg-red-50 text-red-500 border border-red-200 font-bold text-xs cursor-not-allowed">Store Closed</button>
-                            ` : !available ? `
-                                <button disabled class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-400 font-bold text-xs cursor-not-allowed">Sold Out</button>
-                            ` : cartQty > 0 ? `
-                                <div class="flex items-center gap-2 bg-farm-600 text-white rounded-xl p-1 shadow-md shadow-farm-600/20">
-                                    <button onclick="decrementItemFromMenu('${item.id}')" class="w-7 h-7 rounded-lg hover:bg-black/20 flex items-center justify-center font-extrabold transition">-</button>
-                                    <span class="font-mono font-extrabold text-xs px-1.5">${cartQty}</span>
-                                    <button onclick="handleAddItemClick('${item.id}')" class="w-7 h-7 rounded-lg hover:bg-black/20 flex items-center justify-center font-extrabold transition">+</button>
-                                </div>
-                            ` : `
-                                <button onclick="handleAddItemClick('${item.id}')" class="px-4 py-2 rounded-xl bg-emerald-50 hover:bg-farm-600 text-farm-700 hover:text-white border border-emerald-200 hover:border-farm-600 font-extrabold text-xs flex items-center gap-1.5 transition">
-                                    <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add
-                                </button>
-                            `}
-                        </div>
-                    </div>
-                </div>
-            `;
-        }
-
-        function renderMenu() {
-            const search = document.getElementById('menu-search').value.toLowerCase().trim();
-            const container = document.getElementById('menu-sections-container');
-
-            if (state.products.length === 0) {
-                container.innerHTML = `
-                    <div class="text-center py-16 bg-white rounded-3xl border border-slate-200 px-4">
-                        <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-farm-600 flex items-center justify-center mx-auto mb-3">
-                            <i data-lucide="sprout" class="w-7 h-7"></i>
-                        </div>
-                        <h3 class="font-extrabold text-base text-slate-900">Fresh Harvest Catalogue Updating</h3>
-                        <p class="text-xs text-slate-500 mt-1 max-w-sm mx-auto">Our OPS team is currently updating today's fresh produce list. Please check back shortly!</p>
-                    </div>
-                `;
-                lucide.createIcons();
-                return;
-            }
-
-            const filtered = state.products.filter(item => {
-                const matchesVeg = !state.vegOnly || (item.badge && (item.badge.toLowerCase().includes('organic') || item.badge.toLowerCase().includes('farm')));
-                const matchesSearch = !search || item.name.toLowerCase().includes(search) || (item.desc && item.desc.toLowerCase().includes(search));
-                return matchesVeg && matchesSearch;
-            });
-
-            const veggies = filtered.filter(i => i.category === 'Vegetables');
-            const fruits = filtered.filter(i => i.category === 'Fruits');
-
-            if (filtered.length === 0) {
-                container.innerHTML = `
-                    <div class="text-center py-14 bg-white rounded-3xl border border-slate-200">
-                        <i data-lucide="search-x" class="w-10 h-10 text-slate-300 mx-auto mb-2"></i>
-                        <h3 class="font-bold text-slate-800">No matching produce found</h3>
-                        <p class="text-xs text-slate-500 mt-1">Try clearing your search or switching produce categories.</p>
-                    </div>
-                `;
-                lucide.createIcons();
-                return;
-            }
-
-            let html = '';
-
-            if ((state.selectedCategory === 'All' || state.selectedCategory === 'Vegetables') && veggies.length > 0) {
-                html += `
-                    <section>
-                        <div class="flex items-center justify-between mb-4 pb-2 border-b border-emerald-200/70">
-                            <div class="flex items-center gap-2.5">
-                                <div class="w-9 h-9 rounded-xl bg-emerald-100 text-farm-700 flex items-center justify-center">
-                                    <i data-lucide="carrot" class="w-5 h-5"></i>
-                                </div>
-                                <div>
-                                    <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Fresh Vegetables</h2>
-                                    <p class="text-xs text-slate-500">Crisp daily-harvested roots, greens & kitchen staples</p>
-                                </div>
-                            </div>
-                            <span class="px-3 py-1 rounded-full bg-emerald-50 text-farm-700 text-xs font-extrabold border border-emerald-200">${veggies.length} Items</span>
-                        </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-                            ${veggies.map(renderProductCardHTML).join('')}
-                        </div>
-                    </section>
-                `;
-            }
-
-            if ((state.selectedCategory === 'All' || state.selectedCategory === 'Fruits') && fruits.length > 0) {
-                html += `
-                    <section>
-                        <div class="flex items-center justify-between mb-4 pb-2 border-b border-amber-200/70">
-                            <div class="flex items-center gap-2.5">
-                                <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center">
-                                    <i data-lucide="apple" class="w-5 h-5"></i>
-                                </div>
-                                <div>
-                                    <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Orchard Fruits</h2>
-                                    <p class="text-xs text-slate-500">Naturally ripened seasonal fruits & citrus</p>
-                                </div>
-                            </div>
-                            <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-extrabold border border-amber-200">${fruits.length} Items</span>
-                        </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-                            ${fruits.map(renderProductCardHTML).join('')}
                         </div>
                     </section>
                 `;
@@ -4250,166 +4093,147 @@
             showToast(`Order #${orderId} updated to ${newStatus.replace(/_/g, ' ')}`, 'success');
         }
 
-        // --- AGGREGATE PROCUREMENT LIST (SUM OF WEIGHTS OF ITEMS ORDERED ON DATE UP TO 23:59 PM) ---
-        function computeDailyProcurementAggregation(orderDateStr) {
-            const matchingOrders = state.orders.filter(o =>
-                o.orderDate === orderDateStr && o.status !== 'CANCELLED'
-            );
+        // --- DAILY AGGREGATE PROCUREMENT LIST ---
+        function computeProcurementAggregates(selectedOrderDateStr) {
+            const matchingOrders = state.orders.filter(o => {
+                if (o.status === 'CANCELLED') return false;
+                const oDate = o.orderDate || toLocalDateStr(o.createdAt);
+                return !selectedOrderDateStr || oDate === selectedOrderDateStr;
+            });
 
-            const itemMap = new Map();
-            let grandTotalGrams = 0;
-            let totalPacksCount = 0;
+            const map = new Map();
+            let totalWeightGrams = 0;
+            let totalPacks = 0;
 
             matchingOrders.forEach(order => {
-                order.items.forEach(item => {
+                (order.items || []).forEach(item => {
+                    const key = item.name;
                     const unitWt = resolveCartItemWeightGrams(item);
-                    const qty = Number(item.qty || 1);
-                    const itemTotalGrams = unitWt * qty;
-                    grandTotalGrams += itemTotalGrams;
-                    totalPacksCount += qty;
+                    const itemTotalWt = unitWt * Number(item.qty || 1);
+                    const packLabel = item.customizationText || (unitWt >= 1000 ? `${unitWt / 1000} kg` : `${unitWt} g`);
 
-                    const key = item.name.trim().toLowerCase();
-                    if (!itemMap.has(key)) {
-                        const prod = state.products.find(p => p.id === item.itemId || p.name === item.name);
-                        itemMap.set(key, {
+                    totalWeightGrams += itemTotalWt;
+                    totalPacks += Number(item.qty || 1);
+
+                    if (!map.has(key)) {
+                        map.set(key, {
                             name: item.name,
-                            category: item.category || (prod ? prod.category : 'Produce'),
+                            category: item.category || 'Vegetables',
                             totalPacks: 0,
-                            totalGrams: 0,
+                            totalWeightGrams: 0,
                             packBreakdown: {}
                         });
                     }
-                    const entry = itemMap.get(key);
-                    entry.totalPacks += qty;
-                    entry.totalGrams += itemTotalGrams;
-                    const packLabel = formatWeightDisplay(unitWt);
-                    entry.packBreakdown[packLabel] = (entry.packBreakdown[packLabel] || 0) + qty;
+                    const entry = map.get(key);
+                    entry.totalPacks += Number(item.qty || 1);
+                    entry.totalWeightGrams += itemTotalWt;
+                    entry.packBreakdown[packLabel] = (entry.packBreakdown[packLabel] || 0) + Number(item.qty || 1);
                 });
             });
 
-            const aggregatedItems = Array.from(itemMap.values()).sort((a, b) => b.totalGrams - a.totalGrams);
+            const items = Array.from(map.values()).sort((a, b) => b.totalWeightGrams - a.totalWeightGrams);
             return {
-                orderDateStr,
-                nextDayDeliveryStr: getNextDaySchedule(orderDateStr + 'T12:00:00').deliveryDateStr,
-                ordersCount: matchingOrders.length,
-                totalPacksCount,
-                grandTotalGrams,
-                aggregatedItems
+                orderCount: matchingOrders.length,
+                totalPacks,
+                totalWeightGrams,
+                items
             };
         }
 
         function renderProcurementList() {
-            const dateInput = document.getElementById('procurement-order-date');
-            const selectedDate = dateInput?.value || toLocalDateStr(new Date());
-            const agg = computeDailyProcurementAggregation(selectedDate);
+            const dateVal = document.getElementById('procurement-order-date')?.value || toLocalDateStr(new Date());
+            const agg = computeProcurementAggregates(dateVal);
 
-            const summaryBar = document.getElementById('procurement-summary-bar');
-            summaryBar.innerHTML = `
-                <div class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200">
-                    <span class="text-[11px] font-bold text-emerald-800 block">Cutoff Orders Included</span>
-                    <span class="text-xl font-extrabold text-slate-900 mt-0.5 block">${agg.ordersCount} Orders</span>
+            document.getElementById('procurement-summary-bar').innerHTML = `
+                <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200">
+                    <span class="text-[11px] font-bold text-emerald-800 block">Qualifying Orders</span>
+                    <span class="text-xl font-extrabold text-farm-700 mt-0.5 block">${agg.orderCount}</span>
                 </div>
                 <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
-                    <span class="text-[11px] font-bold text-slate-500 block">Target Next-Day Delivery</span>
-                    <span class="text-base font-extrabold text-farm-700 mt-1 block">${agg.nextDayDeliveryStr}</span>
-                </div>
-                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
-                    <span class="text-[11px] font-bold text-slate-500 block">Unique Produce SKUs</span>
-                    <span class="text-xl font-extrabold text-slate-900 mt-0.5 block">${agg.aggregatedItems.length} Items</span>
+                    <span class="text-[11px] font-bold text-slate-500 block">Distinct Produce SKUs</span>
+                    <span class="text-xl font-extrabold text-slate-900 mt-0.5 block">${agg.items.length}</span>
                 </div>
                 <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200">
-                    <span class="text-[11px] font-bold text-amber-900 block">Aggregate Net Weight</span>
-                    <span class="text-xl font-extrabold text-amber-950 font-mono mt-0.5 block">${formatWeightDisplay(agg.grandTotalGrams)}</span>
+                    <span class="text-[11px] font-bold text-amber-800 block">Total Packs to Procure</span>
+                    <span class="text-xl font-extrabold text-amber-900 mt-0.5 block">${agg.totalPacks}</span>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-farm-700 text-white">
+                    <span class="text-[11px] font-bold text-emerald-100 block">Total Aggregate Weight</span>
+                    <span class="text-xl font-extrabold mt-0.5 block font-mono">${formatWeightDisplay(agg.totalWeightGrams)}</span>
                 </div>
             `;
 
             const tbody = document.getElementById('procurement-table-body');
-            if (agg.aggregatedItems.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="5" class="py-10 text-center text-slate-400 font-semibold">No non-cancelled orders found for ${selectedDate} (up to 23:59 PM).</td></tr>`;
+            if (agg.items.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="py-10 text-center text-slate-400 font-semibold">No active orders found for ${dateVal} to aggregate procurement.</td></tr>`;
                 return;
             }
 
-            tbody.innerHTML = agg.aggregatedItems.map(row => {
-                const breakdownStr = Object.entries(row.packBreakdown)
-                    .map(([wt, cnt]) => `${cnt} × ${wt}`)
+            tbody.innerHTML = agg.items.map(item => {
+                const breakdownStr = Object.entries(item.packBreakdown)
+                    .map(([label, count]) => `${count}× (${label})`)
                     .join(', ');
                 return `
                     <tr class="hover:bg-emerald-50/30 transition">
-                        <td class="py-3.5 px-4 font-extrabold text-slate-900">${row.name}</td>
+                        <td class="py-3.5 px-4 font-extrabold text-slate-900">${item.name}</td>
                         <td class="py-3.5 px-4">
-                            <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase ${row.category === 'Fruits' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-farm-800'}">${row.category}</span>
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold ${item.category === 'Fruits' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-farm-800'}">${item.category}</span>
                         </td>
-                        <td class="py-3.5 px-4 text-slate-600 font-mono text-[11px]">${breakdownStr}</td>
-                        <td class="py-3.5 px-4 text-right font-mono font-bold text-slate-800">${row.totalPacks}</td>
-                        <td class="py-3.5 px-4 text-right font-mono font-extrabold text-sm text-farm-700">${formatWeightDisplay(row.totalGrams)}</td>
+                        <td class="py-3.5 px-4 text-slate-600">${breakdownStr}</td>
+                        <td class="py-3.5 px-4 text-right font-mono font-extrabold text-slate-900">${item.totalPacks}</td>
+                        <td class="py-3.5 px-4 text-right font-mono font-extrabold text-farm-700 text-sm">${formatWeightDisplay(item.totalWeightGrams)}</td>
                     </tr>
                 `;
-            }).join('') + `
-                <tr class="bg-slate-900 text-white font-extrabold">
-                    <td colspan="3" class="py-3.5 px-4">TOTAL MANDI / FARM PROCUREMENT (${agg.orderDateStr} CUTOFF 23:59 PM)</td>
-                    <td class="py-3.5 px-4 text-right font-mono">${agg.totalPacksCount} Packs</td>
-                    <td class="py-3.5 px-4 text-right font-mono text-harvest-400 text-sm">${formatWeightDisplay(agg.grandTotalGrams)}</td>
-                </tr>
-            `;
+            }).join('');
         }
 
         function exportProcurementCSV() {
-            const selectedDate = document.getElementById('procurement-order-date')?.value || toLocalDateStr(new Date());
-            const agg = computeDailyProcurementAggregation(selectedDate);
-            if (agg.aggregatedItems.length === 0) {
-                showToast('No items to export for selected date.', 'warning');
+            const dateVal = document.getElementById('procurement-order-date')?.value || toLocalDateStr(new Date());
+            const agg = computeProcurementAggregates(dateVal);
+            if (agg.items.length === 0) {
+                showToast('No procurement items to export for selected date.', 'warning');
                 return;
             }
-            const rows = [
-                ['Order Date (Cutoff 23:59 PM)', 'Next-Day Delivery Date', 'Produce Item', 'Category', 'Pack Breakdown', 'Total Packs', 'Total Weight (Grams)', 'Aggregate Weight']
-            ];
-            agg.aggregatedItems.forEach(r => {
-                const breakdown = Object.entries(r.packBreakdown).map(([w, c]) => `${c}x${w}`).join(' | ');
-                rows.push([agg.orderDateStr, agg.nextDayDeliveryStr, `"${r.name}"`, r.category, `"${breakdown}"`, r.totalPacks, r.totalGrams, formatWeightDisplay(r.totalGrams)]);
+            const rows = [['Order Date', 'Produce Name', 'Category', 'Pack Breakdown', 'Total Packs', 'Total Weight (g)', 'Formatted Weight']];
+            agg.items.forEach(item => {
+                const breakdownStr = Object.entries(item.packBreakdown).map(([l, c]) => `${c}x (${l})`).join(' | ');
+                rows.push([dateVal, `"${item.name}"`, item.category, `"${breakdownStr}"`, item.totalPacks, item.totalWeightGrams, `"${formatWeightDisplay(item.totalWeightGrams)}"`]);
             });
-            downloadCSVFile(rows, `FarmFresh_Procurement_${selectedDate}.csv`);
-            showToast('Procurement CSV downloaded!', 'success');
+            downloadCSVFile(rows, `FarmFresh_Procurement_${dateVal}.csv`);
+            showToast('Procurement CSV exported!', 'success');
         }
 
         function downloadProcurementPDF() {
-            const selectedDate = document.getElementById('procurement-order-date')?.value || toLocalDateStr(new Date());
-            const agg = computeDailyProcurementAggregation(selectedDate);
-            if (agg.aggregatedItems.length === 0) {
-                showToast('No items to print for selected date.', 'warning');
+            const dateVal = document.getElementById('procurement-order-date')?.value || toLocalDateStr(new Date());
+            const agg = computeProcurementAggregates(dateVal);
+            if (agg.items.length === 0) {
+                showToast('No procurement items for selected date.', 'warning');
                 return;
             }
             const template = document.getElementById('pdf-receipt-template');
             template.classList.remove('hidden');
             template.innerHTML = `
-                <div style="padding: 28px; font-family: 'Plus Jakarta Sans', sans-serif; color: #0f172a; max-width: 720px; margin: auto; background: #fff;">
-                    <div style="border-bottom: 3px solid #16a34a; padding-bottom: 12px; margin-bottom: 18px; display: flex; justify-content: space-between;">
-                        <div>
-                            <h1 style="margin: 0; font-size: 20px; font-weight: 800; color: #064e3b;">FARM FRESH — DAILY PROCUREMENT SHEET</h1>
-                            <p style="margin: 4px 0 0; font-size: 11px; color: #475569;">Orders Placed Date: <strong>${agg.orderDateStr}</strong> (Cutoff 23:59 PM) • For Delivery: <strong>${agg.nextDayDeliveryStr}</strong></p>
-                        </div>
-                        <div style="text-align: right; font-size: 12px;">
-                            <strong>Total Net Weight:</strong><br/>
-                            <span style="font-size: 18px; font-weight: 800; color: #15803d;">${formatWeightDisplay(agg.grandTotalGrams)}</span>
-                        </div>
-                    </div>
+                <div style="padding: 28px; font-family: 'Plus Jakarta Sans', sans-serif; color: #0f172a; background: #fff;">
+                    <h1 style="margin: 0; font-size: 20px; font-weight: 800; color: #064e3b;">FARM FRESH — DAILY MANDI PROCUREMENT LIST</h1>
+                    <p style="margin: 4px 0 16px; font-size: 12px; color: #475569;">Orders Placed Date: <strong>${dateVal}</strong> • Orders Count: <strong>${agg.orderCount}</strong> • Total Weight: <strong>${formatWeightDisplay(agg.totalWeightGrams)}</strong></p>
                     <table style="width: 100%; border-collapse: collapse; font-size: 12px;">
                         <thead>
                             <tr style="background: #f1f5f9; text-align: left;">
-                                <th style="padding: 9px; border-bottom: 1px solid #cbd5e1;">Produce Item</th>
-                                <th style="padding: 9px; border-bottom: 1px solid #cbd5e1;">Category</th>
-                                <th style="padding: 9px; border-bottom: 1px solid #cbd5e1;">Pack Breakdown</th>
-                                <th style="padding: 9px; border-bottom: 1px solid #cbd5e1; text-align: right;">Packs</th>
-                                <th style="padding: 9px; border-bottom: 1px solid #cbd5e1; text-align: right;">Aggregate Weight</th>
+                                <th style="padding: 8px; border-bottom: 1px solid #cbd5e1;">Produce</th>
+                                <th style="padding: 8px; border-bottom: 1px solid #cbd5e1;">Category</th>
+                                <th style="padding: 8px; border-bottom: 1px solid #cbd5e1;">Pack Breakdown</th>
+                                <th style="padding: 8px; border-bottom: 1px solid #cbd5e1; text-align: right;">Packs</th>
+                                <th style="padding: 8px; border-bottom: 1px solid #cbd5e1; text-align: right;">Aggregate Weight</th>
                             </tr>
                         </thead>
                         <tbody>
-                            ${agg.aggregatedItems.map(r => `
+                            ${agg.items.map(i => `
                                 <tr>
-                                    <td style="padding: 9px; border-bottom: 1px solid #e2e8f0; font-weight: 700;">${r.name}</td>
-                                    <td style="padding: 9px; border-bottom: 1px solid #e2e8f0;">${r.category}</td>
-                                    <td style="padding: 9px; border-bottom: 1px solid #e2e8f0;">${Object.entries(r.packBreakdown).map(([w, c]) => `${c} × ${w}`).join(', ')}</td>
-                                    <td style="padding: 9px; border-bottom: 1px solid #e2e8f0; text-align: right;">${r.totalPacks}</td>
-                                    <td style="padding: 9px; border-bottom: 1px solid #e2e8f0; text-align: right; font-weight: 800; color: #15803d;">${formatWeightDisplay(r.totalGrams)}</td>
+                                    <td style="padding: 8px; border-bottom: 1px solid #e2e8f0; font-weight: 700;">${i.name}</td>
+                                    <td style="padding: 8px; border-bottom: 1px solid #e2e8f0;">${i.category}</td>
+                                    <td style="padding: 8px; border-bottom: 1px solid #e2e8f0;">${Object.entries(i.packBreakdown).map(([l, c]) => `${c}x (${l})`).join(', ')}</td>
+                                    <td style="padding: 8px; border-bottom: 1px solid #e2e8f0; text-align: right;">${i.totalPacks}</td>
+                                    <td style="padding: 8px; border-bottom: 1px solid #e2e8f0; text-align: right; font-weight: 800;">${formatWeightDisplay(i.totalWeightGrams)}</td>
                                 </tr>
                             `).join('')}
                         </tbody>
@@ -4418,7 +4242,7 @@
             `;
             html2pdf().set({
                 margin: 10,
-                filename: `FarmFresh_Procurement_${selectedDate}.pdf`,
+                filename: `FarmFresh_Procurement_${dateVal}.pdf`,
                 image: { type: 'jpeg', quality: 0.98 },
                 html2canvas: { scale: 2 },
                 jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
@@ -4429,101 +4253,87 @@
         }
 
         // --- DAILY MIS REPORT ---
-        function renderDailyMIS() {
+        function getFilteredMisOrders() {
             const mode = document.getElementById('mis-date-mode')?.value || 'ORDER_DATE';
-            const dateVal = document.getElementById('mis-selected-date')?.value || toLocalDateStr(new Date());
+            const dateStr = document.getElementById('mis-selected-date')?.value || toLocalDateStr(new Date());
+            return state.orders.filter(o => {
+                const compareDate = mode === 'DELIVERY_DATE'
+                    ? (o.deliveryDate || getNextDaySchedule(o.createdAt).deliveryDateStr)
+                    : (o.orderDate || toLocalDateStr(o.createdAt));
+                return !dateStr || compareDate === dateStr;
+            });
+        }
 
-            const orders = state.orders.filter(o =>
-                mode === 'ORDER_DATE' ? o.orderDate === dateVal : o.deliveryDate === dateVal
-            );
-
+        function renderDailyMIS() {
+            const orders = getFilteredMisOrders();
             const activeOrders = orders.filter(o => o.status !== 'CANCELLED');
             const cancelledOrders = orders.filter(o => o.status === 'CANCELLED');
             const deliveredOrders = orders.filter(o => o.status === 'DELIVERED');
-            const grossRevenue = activeOrders.reduce((s, o) => s + Number(o.totals.total || 0), 0);
-            const totalWeightGrams = activeOrders.reduce((s, o) =>
-                s + o.items.reduce((is, item) => is + (resolveCartItemWeightGrams(item) * item.qty), 0), 0
-            );
-            const avgOrderVal = activeOrders.length ? Math.round(grossRevenue / activeOrders.length) : 0;
+            const grossVal = activeOrders.reduce((s, o) => s + Number(o.totals.total || 0), 0);
+            const totalWtGrams = activeOrders.reduce((s, o) => s + o.items.reduce((is, i) => is + (resolveCartItemWeightGrams(i) * i.qty), 0), 0);
+            const avgTicket = activeOrders.length > 0 ? Math.round(grossVal / activeOrders.length) : 0;
 
             document.getElementById('mis-kpi-cards').innerHTML = `
-                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+                <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
                     <span class="text-[10px] font-bold text-slate-500 uppercase block">Total Orders</span>
                     <span class="text-xl font-extrabold text-slate-900 mt-0.5 block">${orders.length}</span>
                 </div>
-                <div class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200">
-                    <span class="text-[10px] font-bold text-emerald-800 uppercase block">Active / Valid</span>
+                <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200">
+                    <span class="text-[10px] font-bold text-emerald-700 uppercase block">Active Orders</span>
                     <span class="text-xl font-extrabold text-farm-700 mt-0.5 block">${activeOrders.length}</span>
                 </div>
-                <div class="p-3.5 rounded-2xl bg-blue-50/70 border border-blue-200">
-                    <span class="text-[10px] font-bold text-blue-800 uppercase block">Delivered</span>
-                    <span class="text-xl font-extrabold text-blue-700 mt-0.5 block">${deliveredOrders.length}</span>
+                <div class="p-3 rounded-2xl bg-blue-50 border border-blue-200">
+                    <span class="text-[10px] font-bold text-blue-700 uppercase block">Delivered</span>
+                    <span class="text-xl font-extrabold text-blue-800 mt-0.5 block">${deliveredOrders.length}</span>
                 </div>
-                <div class="p-3.5 rounded-2xl bg-red-50/70 border border-red-200">
+                <div class="p-3 rounded-2xl bg-red-50 border border-red-200">
                     <span class="text-[10px] font-bold text-red-700 uppercase block">Cancelled</span>
-                    <span class="text-xl font-extrabold text-red-600 mt-0.5 block">${cancelledOrders.length}</span>
+                    <span class="text-xl font-extrabold text-red-700 mt-0.5 block">${cancelledOrders.length}</span>
                 </div>
-                <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200">
-                    <span class="text-[10px] font-bold text-amber-900 uppercase block">Total Produce Wt</span>
-                    <span class="text-lg font-extrabold text-amber-950 font-mono mt-0.5 block">${formatWeightDisplay(totalWeightGrams)}</span>
+                <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200">
+                    <span class="text-[10px] font-bold text-amber-800 uppercase block">Net Produce Wt</span>
+                    <span class="text-lg font-extrabold text-amber-950 mt-0.5 block font-mono">${formatWeightDisplay(totalWtGrams)}</span>
                 </div>
-                <div class="p-3.5 rounded-2xl bg-slate-900 text-white">
-                    <span class="text-[10px] font-bold text-slate-400 uppercase block">Net Revenue (AOV ₹${avgOrderVal})</span>
-                    <span class="text-xl font-extrabold text-harvest-400 font-mono mt-0.5 block">₹${grossRevenue}</span>
+                <div class="p-3 rounded-2xl bg-farm-700 text-white">
+                    <span class="text-[10px] font-bold text-emerald-100 uppercase block">Gross Sales (Avg ₹${avgTicket})</span>
+                    <span class="text-xl font-extrabold mt-0.5 block font-mono">₹${grossVal}</span>
                 </div>
             `;
 
-            const slotHTML = DELIVERY_SLOTS.map(slot => {
+            document.getElementById('mis-slot-breakdown').innerHTML = DELIVERY_SLOTS.map(slot => {
                 const slotOrders = activeOrders.filter(o => o.deliverySlot === slot);
-                const slotRev = slotOrders.reduce((s, o) => s + Number(o.totals.total || 0), 0);
-                const slotWt = slotOrders.reduce((s, o) => s + o.items.reduce((is, item) => is + (resolveCartItemWeightGrams(item) * item.qty), 0), 0);
-                const pct = activeOrders.length ? Math.round((slotOrders.length / activeOrders.length) * 100) : 0;
+                const slotAmt = slotOrders.reduce((s, o) => s + Number(o.totals.total || 0), 0);
                 return `
-                    <div class="p-3 rounded-xl bg-white border border-slate-200">
-                        <div class="flex items-center justify-between font-bold mb-1">
-                            <span class="text-slate-900">${slot}</span>
-                            <span class="font-mono text-farm-700">${slotOrders.length} orders • ${formatWeightDisplay(slotWt)} • ₹${slotRev}</span>
-                        </div>
-                        <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
-                            <div class="h-full bg-farm-600 rounded-full" style="width: ${pct}%"></div>
+                    <div class="flex items-center justify-between p-2.5 rounded-xl bg-white border border-slate-200">
+                        <span class="font-mono font-bold text-slate-800">${slot}</span>
+                        <div class="flex items-center gap-3">
+                            <span class="px-2 py-0.5 rounded bg-emerald-50 text-farm-700 font-extrabold">${slotOrders.length} orders</span>
+                            <span class="font-mono font-extrabold text-slate-900">₹${slotAmt}</span>
                         </div>
                     </div>
                 `;
             }).join('');
-            document.getElementById('mis-slot-breakdown').innerHTML = slotHTML;
 
-            const upiOrders = activeOrders.filter(o => o.paymentMethod === 'UPI');
-            const codOrders = activeOrders.filter(o => o.paymentMethod === 'COD');
-            const upiRev = upiOrders.reduce((s, o) => s + Number(o.totals.total || 0), 0);
-            const codRev = codOrders.reduce((s, o) => s + Number(o.totals.total || 0), 0);
+            const upiCount = activeOrders.filter(o => o.paymentMethod === 'UPI').length;
+            const codCount = activeOrders.filter(o => o.paymentMethod === 'COD').length;
+            const prepCount = orders.filter(o => o.status === 'PREPARING').length;
+            const readyCount = orders.filter(o => o.status === 'READY').length;
+            const outCount = orders.filter(o => o.status === 'OUT_FOR_DELIVERY').length;
 
             document.getElementById('mis-payment-status-breakdown').innerHTML = `
-                <div class="p-3 rounded-xl bg-white border border-slate-200 flex items-center justify-between">
-                    <div>
-                        <span class="font-extrabold text-slate-900 block">Prepaid UPI Orders</span>
-                        <span class="text-[11px] text-slate-500">${upiOrders.length} orders settled via UPI</span>
-                    </div>
-                    <span class="font-mono font-extrabold text-sm text-farm-700">₹${upiRev}</span>
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-white border border-slate-200">
+                    <span class="font-bold text-slate-700">Payments Split</span>
+                    <span class="font-mono font-extrabold text-slate-900">UPI: ${upiCount} • COD: ${codCount}</span>
                 </div>
-                <div class="p-3 rounded-xl bg-white border border-slate-200 flex items-center justify-between">
-                    <div>
-                        <span class="font-extrabold text-slate-900 block">Cash on Delivery (COD)</span>
-                        <span class="text-[11px] text-slate-500">${codOrders.length} orders payable at doorstep</span>
-                    </div>
-                    <span class="font-mono font-extrabold text-sm text-amber-700">₹${codRev}</span>
-                </div>
-                <div class="p-3 rounded-xl bg-white border border-slate-200 flex items-center justify-between">
-                    <div>
-                        <span class="font-extrabold text-slate-900 block">Scheduled / Packed / Out</span>
-                        <span class="text-[11px] text-slate-500">Pending completion across slots</span>
-                    </div>
-                    <span class="font-mono font-extrabold text-sm text-blue-700">${activeOrders.length - deliveredOrders.length} Orders</span>
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-white border border-slate-200">
+                    <span class="font-bold text-slate-700">Fulfillment Pipeline</span>
+                    <span class="font-mono font-extrabold text-farm-700">Sched: ${prepCount} • Packed: ${readyCount} • En Route: ${outCount} • Del: ${deliveredOrders.length}</span>
                 </div>
             `;
 
             const tbody = document.getElementById('mis-orders-table-body');
             if (orders.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-slate-400 font-semibold">No orders recorded for ${dateVal} (${mode === 'ORDER_DATE' ? 'Order Date' : 'Delivery Date'}).</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-slate-400 font-semibold">No orders recorded for this date filter.</td></tr>`;
                 return;
             }
 
@@ -4531,15 +4341,19 @@
                 const wt = o.items.reduce((s, i) => s + (resolveCartItemWeightGrams(i) * i.qty), 0);
                 return `
                     <tr class="hover:bg-slate-50">
-                        <td class="py-3 px-3 font-mono font-extrabold text-slate-900">#${o.id}</td>
-                        <td class="py-3 px-3 text-slate-600">${new Date(o.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</td>
-                        <td class="py-3 px-3 font-bold text-farm-700">${o.deliveryDate} <span class="text-[10px] text-slate-500 block">${o.deliverySlot}</span></td>
-                        <td class="py-3 px-3"><strong>${o.customer.name}</strong><span class="block text-[10px] text-slate-500">${o.customer.phone}</span></td>
-                        <td class="py-3 px-3 text-right font-mono font-bold">${formatWeightDisplay(wt)}</td>
-                        <td class="py-3 px-3 font-bold">${o.paymentMethod}</td>
-                        <td class="py-3 px-3 text-right font-mono font-extrabold">₹${o.totals.total}</td>
-                        <td class="py-3 px-3">
-                            <span class="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase ${o.status === 'CANCELLED' ? 'bg-red-100 text-red-700' : o.status === 'DELIVERED' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}">${o.status}</span>
+                        <td class="py-2.5 px-3 font-mono font-extrabold text-slate-900">#${o.id}</td>
+                        <td class="py-2.5 px-3 text-slate-600">${new Date(o.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</td>
+                        <td class="py-2.5 px-3 font-semibold text-slate-800">${o.deliveryDate} <span class="text-[10px] text-farm-700 block font-mono">${o.deliverySlot}</span></td>
+                        <td class="py-2.5 px-3 text-slate-700">${o.customer.name} <span class="text-[10px] text-slate-400 block">${o.customer.phone}</span></td>
+                        <td class="py-2.5 px-3 text-right font-mono font-bold text-slate-700">${formatWeightDisplay(wt)}</td>
+                        <td class="py-2.5 px-3 font-bold text-slate-700">${o.paymentMethod}</td>
+                        <td class="py-2.5 px-3 text-right font-mono font-extrabold text-slate-900">₹${o.totals.total}</td>
+                        <td class="py-2.5 px-3">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-extrabold ${
+                                o.status === 'CANCELLED' ? 'bg-red-100 text-red-700' :
+                                o.status === 'DELIVERED' ? 'bg-emerald-100 text-emerald-700' :
+                                'bg-amber-100 text-amber-800'
+                            }">${o.status.replace(/_/g, ' ')}</span>
                         </td>
                     </tr>
                 `;
@@ -4547,553 +4361,561 @@
         }
 
         function exportMisCSV() {
-            const mode = document.getElementById('mis-date-mode')?.value || 'ORDER_DATE';
-            const dateVal = document.getElementById('mis-selected-date')?.value || toLocalDateStr(new Date());
-            const orders = state.orders.filter(o =>
-                mode === 'ORDER_DATE' ? o.orderDate === dateVal : o.deliveryDate === dateVal
-            );
+            const orders = getFilteredMisOrders();
+            const dateStr = document.getElementById('mis-selected-date')?.value || toLocalDateStr(new Date());
             if (orders.length === 0) {
-                showToast('No MIS rows to export for selected date.', 'warning');
+                showToast('No MIS orders to export.', 'warning');
                 return;
             }
-            const rows = [
-                ['Order ID', 'Order Date', 'Order Time', 'Delivery Date', 'Delivery Slot', 'Customer Name', 'Phone', 'Address', 'Net Weight', 'Payment Method', 'Amount (INR)', 'Status']
-            ];
+            const rows = [['Order ID', 'Created At', 'Order Date', 'Delivery Date', 'Delivery Slot', 'Customer Name', 'Phone', 'Weight (g)', 'Payment Method', 'Amount (INR)', 'Status']];
             orders.forEach(o => {
                 const wt = o.items.reduce((s, i) => s + (resolveCartItemWeightGrams(i) * i.qty), 0);
-                rows.push([
-                    o.id,
-                    o.orderDate,
-                    new Date(o.createdAt).toLocaleTimeString(),
-                    o.deliveryDate,
-                    o.deliverySlot,
-                    `"${o.customer.name}"`,
-                    o.customer.phone,
-                    `"${o.customer.address.replace(/"/g, '""')}"`,
-                    formatWeightDisplay(wt),
-                    o.paymentMethod,
-                    o.totals.total,
-                    o.status
-                ]);
+                rows.push([o.id, o.createdAt, o.orderDate, o.deliveryDate, `"${o.deliverySlot}"`, `"${o.customer.name}"`, o.customer.phone, wt, o.paymentMethod, o.totals.total, o.status]);
             });
-            downloadCSVFile(rows, `FarmFresh_Daily_MIS_${dateVal}.csv`);
-            showToast('Daily MIS CSV downloaded!', 'success');
+            downloadCSVFile(rows, `FarmFresh_Daily_MIS_${dateStr}.csv`);
+            showToast('Daily MIS CSV exported!', 'success');
         }
 
         function downloadCSVFile(rows, filename) {
-            const csvContent = 'data:text/csv;charset=utf-8,' + rows.map(r => r.join(',')).join('\n');
-            const encodedUri = encodeURI(csvContent);
-            const link = document.createElement('a');
-            link.setAttribute('href', encodedUri);
-            link.setAttribute('download', filename);
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
+            const csvContent = rows.map(r => r.join(',')).join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
         }
 
-        // --- RIDER PORTAL (INCLUDING COMPLETED & IN-PROCESS LOGS) ---
-        function switchRiderTab(tab) {
-            state.riderTab = tab;
-            const activeSection = document.getElementById('rider-active-section');
-            const logSection = document.getElementById('rider-log-section');
-            const tabActive = document.getElementById('rider-tab-active');
-            const tabLog = document.getElementById('rider-tab-log');
-
-            if (activeSection) activeSection.classList.toggle('hidden', tab !== 'active');
-            if (logSection) logSection.classList.toggle('hidden', tab !== 'log');
-
-            if (tabActive) {
-                tabActive.className = tab === 'active'
-                    ? 'px-4 py-2 rounded-xl text-xs font-bold bg-amber-600 text-white transition shadow-sm'
-                    : 'px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition';
-            }
-            if (tabLog) {
-                tabLog.className = tab === 'log'
-                    ? 'px-4 py-2 rounded-xl text-xs font-bold bg-amber-600 text-white transition shadow-sm'
-                    : 'px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition';
-            }
-            renderRiderPortal();
-        }
-
-        function renderRiderPortal() {
-            const completed = state.orders.filter(o => o.status === 'DELIVERED').length;
-            document.getElementById('rider-completed-count').textContent = completed;
-
-            const activeDeliveries = state.orders.filter(o => ['READY', 'OUT_FOR_DELIVERY'].includes(o.status));
-            const grid = document.getElementById('rider-orders-grid');
-
-            if (activeDeliveries.length === 0) {
-                grid.innerHTML = `<div class="col-span-full text-center py-14 bg-white rounded-3xl border border-slate-200 text-slate-500 font-bold text-sm">No active dispatches right now.</div>`;
-            } else {
-                grid.innerHTML = activeDeliveries.map(order => `
-                    <div class="bg-white rounded-3xl border-2 ${order.status === 'OUT_FOR_DELIVERY' ? 'border-blue-500 shadow-lg' : 'border-amber-400'} p-5 space-y-4">
-                        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                            <div>
-                                <span class="font-mono font-extrabold text-base text-slate-900">#${order.id}</span>
-                                <span class="text-xs font-bold text-farm-700 block">Slot: ${order.deliveryDate} (${order.deliverySlot})</span>
-                            </div>
-                            <span class="px-3 py-1 rounded-full text-xs font-extrabold ${order.status === 'READY' ? 'bg-amber-100 text-amber-800' : 'bg-blue-100 text-blue-700'}">
-                                ${order.status === 'READY' ? 'Packed at Store' : 'En Route'}
-                            </span>
-                        </div>
-
-                        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1 text-xs">
-                            <div class="font-extrabold text-slate-900 text-sm">${order.customer.name}</div>
-                            <div class="text-slate-600">${order.customer.address}</div>
-                            <a href="tel:${order.customer.phone}" class="inline-flex items-center gap-1.5 text-farm-700 font-bold mt-1 hover:underline">
-                                <i data-lucide="phone" class="w-3.5 h-3.5"></i> ${order.customer.phone}
-                            </a>
-                        </div>
-
-                        <div class="flex items-center justify-between text-xs bg-emerald-50/70 p-3 rounded-xl border border-emerald-200/70">
-                            <span class="font-bold text-slate-700">Payment Mode:</span>
-                            <span class="font-extrabold ${order.paymentMethod === 'COD' ? 'text-amber-700' : 'text-emerald-700'}">
-                                ${order.paymentMethod === 'COD' ? `Collect Cash ₹${order.totals.total}` : `Prepaid Online (₹${order.totals.total})`}
-                            </span>
-                        </div>
-
-                        ${order.status === 'READY' ? `
-                            <button onclick="updateOrderStatus('${order.id}', 'OUT_FOR_DELIVERY')" class="w-full py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs flex items-center justify-center gap-2 transition">
-                                <i data-lucide="navigation" class="w-4 h-4"></i> Pick Up Crate & Start Delivery
-                            </button>
-                        ` : `
-                            <button onclick="updateOrderStatus('${order.id}', 'DELIVERED')" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs flex items-center justify-center gap-2 transition shadow-lg shadow-emerald-600/20">
-                                <i data-lucide="check-circle-2" class="w-4 h-4"></i> Confirm Delivered to Customer
-                            </button>
-                        `}
-                    </div>
-                `).join('');
-            }
-
-            // Render Rider Log (Completed & In-Process)
-            const logList = document.getElementById('rider-log-list');
-            if (logList) {
-                const logOrders = state.orders.filter(o => ['PREPARING', 'READY', 'OUT_FOR_DELIVERY', 'DELIVERED'].includes(o.status));
-                if (logOrders.length === 0) {
-                    logList.innerHTML = `<div class="py-10 text-center text-slate-400 text-xs font-semibold">No completed or in-process deliveries found.</div>`;
-                } else {
-                    logList.innerHTML = logOrders.map(order => {
-                        const isDelivered = order.status === 'DELIVERED';
-                        const isEnRoute = order.status === 'OUT_FOR_DELIVERY';
-                        return `
-                            <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-                                <div>
-                                    <div class="flex items-center gap-2">
-                                        <span class="font-mono font-extrabold text-slate-900">#${order.id}</span>
-                                        <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase ${
-                                            isDelivered ? 'bg-emerald-100 text-emerald-700' :
-                                            isEnRoute ? 'bg-blue-100 text-blue-700' :
-                                            'bg-amber-100 text-amber-800'
-                                        }">${isDelivered ? 'Completed' : order.status.replace(/_/g, ' ')}</span>
-                                    </div>
-                                    <span class="font-bold text-slate-800 block mt-1">${order.customer.name} • ${order.customer.phone}</span>
-                                    <span class="text-slate-500 block">${order.customer.address}</span>
-                                </div>
-                                <div class="sm:text-right">
-                                    <span class="font-extrabold text-farm-700 block">${order.deliveryDate} (${order.deliverySlot})</span>
-                                    <span class="font-mono font-extrabold text-slate-900 block mt-0.5">${order.paymentMethod} • ₹${order.totals.total}</span>
-                                </div>
-                            </div>
-                        `;
-                    }).join('');
-                }
-            }
-            lucide.createIcons();
-        }
-
-        // --- OPS CATALOG & STOCK MANAGER ---
-        function handleNewProductPhotoUpload(event) {
+        // --- CATALOG & INVENTORY MANAGEMENT (RATE, STOCK QTY, PKG WEIGHT & DELETE) ---
+        async function handleNewProductPhotoUpload(event) {
             const file = event.target.files[0];
             if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                state.newProductPhotoBase64 = e.target.result;
-                document.getElementById('new-prod-preview').src = e.target.result;
-            };
-            reader.readAsDataURL(file);
+            try {
+                const compressedDataUrl = await compressImageFile(file, 600, 0.72);
+                state.newProductPhotoBase64 = compressedDataUrl;
+                document.getElementById('new-prod-preview').src = compressedDataUrl;
+            } catch (err) {
+                showToast('Could not process image. Try a smaller file or image URL.', 'error');
+            }
         }
 
         async function handleAddNewProduct(event) {
             event.preventDefault();
+            const submitBtn = document.getElementById('add-product-submit-btn');
             const name = document.getElementById('new-prod-name').value.trim();
-            const category = document.getElementById('new-prod-category').value;
-            const unit = document.getElementById('new-prod-unit').value.trim();
+            const category = normalizeCategoryName(document.getElementById('new-prod-category').value);
+            const unit = document.getElementById('new-prod-unit').value.trim() || '1 kg';
             const price = Number(document.getElementById('new-prod-price').value);
             const stock = Number(document.getElementById('new-prod-stock').value);
             const badge = document.getElementById('new-prod-badge').value.trim();
-            const desc = document.getElementById('new-prod-desc').value.trim() || `Freshly harvested ${name.toLowerCase()} delivered directly from local farms.`;
-            const urlImg = document.getElementById('new-prod-image-url').value.trim();
+            const desc = document.getElementById('new-prod-desc').value.trim();
+            const imageUrl = document.getElementById('new-prod-image-url').value.trim();
 
-            if (!name || !unit || price <= 0) {
-                showToast('Please enter valid name, unit, and price.', 'error');
+            if (!name || price <= 0 || stock < 0) {
+                showToast('Please enter valid product name, rate, and stock quantity.', 'error');
                 return;
             }
 
-            const submitBtn = document.getElementById('add-product-submit-btn');
             if (submitBtn) {
                 submitBtn.disabled = true;
-                submitBtn.innerHTML = `<span>Saving to DB...</span>`;
+                submitBtn.innerHTML = `<span>Saving...</span>`;
             }
 
-            const finalImage = state.newProductPhotoBase64 || urlImg || 'https://placehold.co/600x400/15803d/ffffff?text=Farm+Fresh+Produce';
-            const parsedWeight = parseWeightGramsFromText(unit) || 1000;
+            const finalImage = state.newProductPhotoBase64 || imageUrl || 'https://placehold.co/600x400/15803d/ffffff?text=Farm+Fresh+Produce';
+            const parsedGrams = parseWeightGramsFromText(unit) || 1000;
+            const newId = 'prod-' + Date.now();
 
-            const newProd = {
-                id: 'ff-' + Date.now(),
-                createdAt: new Date().toISOString(),
+            const newProduct = normalizeProductRecord({
+                id: newId,
+                created_at: new Date().toISOString(),
                 name,
                 category,
                 unit,
-                weightGrams: parsedWeight,
+                weightGrams: parsedGrams,
                 price,
                 stock,
-                outOfStock: stock <= 0,
+                outOfStock: stock === 0,
                 badge,
                 veg: true,
                 desc,
                 image: finalImage,
-                customizable: false
-            };
+                customizable: false,
+                variants: [],
+                addons: []
+            });
 
-            const synced = await saveProductToCloud(newProd);
+            const savedToDb = await saveProductToCloud(newProduct);
+
             if (submitBtn) {
                 submitBtn.disabled = false;
-                submitBtn.innerHTML = `<i data-lucide="plus-circle" class="w-4 h-4"></i> Add Product`;
+                submitBtn.innerHTML = `<i data-lucide="plus-circle" class="w-4 h-4"></i><span>Add Product</span>`;
             }
 
-            if (!synced) return;
-
-            state.products.unshift(newProd);
-            state.newProductPhotoBase64 = '';
-            document.getElementById('add-product-form').reset();
-            document.getElementById('new-prod-preview').src = 'https://placehold.co/100x100/15803d/ffffff?text=Preview';
-            saveState();
-            refreshAllUI();
-            showToast(`${name} added to storefront & saved to Supabase!`, 'success');
-        }
-
-        function renderKdsStockList() {
-            const list = document.getElementById('kds-stock-list');
-            document.getElementById('kds-catalog-count').textContent = `${state.products.length} Items`;
-
-            if (state.products.length === 0) {
-                list.innerHTML = `<div class="py-10 text-center text-slate-400 text-xs font-semibold">No produce articles in catalog yet. Add your first item above!</div>`;
+            if (!savedToDb) {
                 return;
             }
 
-            list.innerHTML = state.products.map(item => {
-                const isOOS = !isProductAvailableForCustomer(item);
+            state.deletedProductIds.delete(newId);
+            state.products.unshift(newProduct);
+            saveState();
+
+            document.getElementById('add-product-form').reset();
+            document.getElementById('new-prod-stock').value = '25';
+            document.getElementById('new-prod-preview').src = 'https://placehold.co/100x100/15803d/ffffff?text=Preview';
+            state.newProductPhotoBase64 = '';
+
+            refreshAllUI();
+            showToast(`"${name}" (${unit}, ₹${price}, Stock: ${stock}) added & synced to DB!`, 'success');
+        }
+
+        function renderKdsStockList() {
+            const container = document.getElementById('kds-stock-list');
+            const countEl = document.getElementById('kds-catalog-count');
+            if (countEl) {
+                countEl.textContent = `${state.products.length} ${state.products.length === 1 ? 'Item' : 'Items'}`;
+            }
+
+            if (state.products.length === 0) {
+                container.innerHTML = `<div class="py-10 text-center text-slate-400 font-semibold text-xs">No products in catalog. Use the form above to add fruits or vegetables.</div>`;
+                return;
+            }
+
+            container.innerHTML = state.products.map(item => {
+                const isSoldOut = !isProductAvailableForCustomer(item);
                 return `
                     <div class="py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                         <div class="flex items-center gap-3 min-w-0">
-                            <img src="${item.image}" class="w-11 h-11 rounded-xl object-cover border border-slate-200 shrink-0 ${isOOS ? 'grayscale opacity-60' : ''}" alt="${item.name}" onerror="this.src='https://placehold.co/100x100/15803d/ffffff?text=Produce'">
+                            <img src="${item.image}" alt="${item.name}" class="w-12 h-12 rounded-xl object-cover bg-slate-100 shrink-0" onerror="this.src='https://placehold.co/100x100/15803d/ffffff?text=Produce'">
                             <div class="min-w-0">
-                                <div class="flex items-center gap-2">
-                                    <span class="font-bold text-sm text-slate-900 truncate">${item.name}</span>
-                                    <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase ${item.category === 'Fruits' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-farm-800'}">${item.category}</span>
-                                    ${isOOS ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase bg-red-100 text-red-700">Out of Stock</span>` : ''}
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <h4 class="font-bold text-sm text-slate-900 truncate">${item.name}</h4>
+                                    <span class="px-2 py-0.5 rounded text-[10px] font-bold ${item.category === 'Fruits' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-farm-800'}">${item.category}</span>
+                                    ${isSoldOut ? `<span class="px-2 py-0.5 rounded bg-red-100 text-red-700 text-[10px] font-extrabold">OUT OF STOCK</span>` : ''}
                                 </div>
-                                <span class="text-[11px] text-slate-500 block">Unit: ${item.unit} • Weight: ${item.weightGrams || 1000} g • Current Rate: ₹${item.price}</span>
+                                <p class="text-[11px] text-slate-500">Pkg Wt: <strong>${item.unit}</strong> • Rate: <strong>₹${item.price}</strong> • Stock: <strong>${item.stock}</strong></p>
                             </div>
                         </div>
 
-                        <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 self-end lg:self-center">
+                        <div class="flex flex-wrap items-center gap-2 shrink-0">
                             <div class="flex items-center gap-1 bg-slate-50 px-2 py-1 rounded-xl border border-slate-200">
-                                <label class="text-[10px] font-bold text-slate-500">Rate ₹:</label>
-                                <input type="number" min="1" value="${item.price}" onchange="updateProductPrice('${item.id}', this.value)" class="w-16 px-1.5 py-1 rounded-lg border border-slate-300 font-mono text-xs font-extrabold text-right bg-white focus:outline-none focus:border-farm-600">
+                                <span class="text-[10px] font-bold text-slate-500">Pkg Wt:</span>
+                                <input id="pkg-wt-${item.id}" type="text" value="${item.unit}" class="w-20 px-1.5 py-0.5 rounded border border-slate-200 text-xs font-bold bg-white">
                             </div>
 
                             <div class="flex items-center gap-1 bg-slate-50 px-2 py-1 rounded-xl border border-slate-200">
-                                <label class="text-[10px] font-bold text-slate-500">Stock:</label>
-                                <input type="number" min="0" value="${item.stock}" onchange="updateProductStockQty('${item.id}', this.value)" class="w-14 px-1.5 py-1 rounded-lg border border-slate-300 font-mono text-xs font-extrabold text-right bg-white focus:outline-none focus:border-farm-600">
+                                <span class="text-[10px] font-bold text-slate-500">Rate ₹:</span>
+                                <input id="rate-input-${item.id}" type="number" min="1" value="${item.price}" class="w-16 px-1.5 py-0.5 rounded border border-slate-200 font-mono text-xs font-bold text-right bg-white">
                             </div>
 
                             <div class="flex items-center gap-1 bg-slate-50 px-2 py-1 rounded-xl border border-slate-200">
-                                <label class="text-[10px] font-bold text-slate-500">Pkg Wt (g):</label>
-                                <input type="number" min="1" step="1" value="${item.weightGrams || parseWeightGramsFromText(item.unit) || 1000}" onchange="updateProductWeightGrams('${item.id}', this.value)" class="w-16 px-1.5 py-1 rounded-lg border border-slate-300 font-mono text-xs font-extrabold text-right bg-white focus:outline-none focus:border-farm-600">
+                                <span class="text-[10px] font-bold text-slate-500">Stock:</span>
+                                <input id="stock-input-${item.id}" type="number" min="0" value="${item.stock}" class="w-16 px-1.5 py-0.5 rounded border border-slate-200 font-mono text-xs font-bold text-right bg-white">
                             </div>
 
-                            <button onclick="toggleProductOutOfStock('${item.id}')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border transition ${
-                                isOOS
-                                ? 'bg-red-600 text-white border-red-600 hover:bg-red-700'
-                                : 'bg-emerald-50 text-farm-700 border-emerald-200 hover:bg-emerald-100'
-                            }">
-                                ${isOOS ? 'Out of Stock (Tap to Restock)' : 'In Stock (Mark OOS)'}
+                            <button type="button" onclick="saveItemRateStockAndWeight('${item.id}')" class="px-3 py-1.5 rounded-xl bg-farm-600 hover:bg-farm-700 text-white font-bold text-xs transition">
+                                Save
                             </button>
 
-                            <button onclick="deleteProductFromOps('${item.id}')" title="Delete Product from Catalog" class="p-2 rounded-xl text-slate-400 hover:text-red-600 hover:bg-red-50 border border-transparent hover:border-red-200 transition">
-                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            <button type="button" onclick="toggleItemOutOfStock('${item.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${
+                                isSoldOut
+                                ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                                : 'bg-amber-100 hover:bg-amber-200 text-amber-900'
+                            }">
+                                ${isSoldOut ? 'Restock' : 'Out of Stock'}
+                            </button>
+
+                            <button type="button" onclick="deleteCatalogProduct('${item.id}')" class="px-2.5 py-1.5 rounded-xl bg-red-50 hover:bg-red-600 text-red-600 hover:text-white border border-red-200 font-bold text-xs transition" title="Delete Product">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                             </button>
                         </div>
                     </div>
                 `;
             }).join('');
+            lucide.createIcons();
         }
 
-        async function updateProductPrice(itemId, newPriceVal) {
+        async function saveItemRateStockAndWeight(itemId) {
             const item = state.products.find(m => m.id === itemId);
-            const parsed = Number(newPriceVal);
-            if (!item || parsed <= 0) return;
-            item.price = parsed;
+            if (!item) return;
+
+            const newPkgWt = (document.getElementById(`pkg-wt-${itemId}`)?.value || item.unit).trim() || item.unit;
+            const newRate = Number(document.getElementById(`rate-input-${itemId}`)?.value);
+            const newStock = Number(document.getElementById(`stock-input-${itemId}`)?.value);
+
+            if (Number.isNaN(newRate) || newRate <= 0 || Number.isNaN(newStock) || newStock < 0) {
+                showToast('Please enter valid rate (> 0) and stock (>= 0).', 'error');
+                return;
+            }
+
+            item.unit = newPkgWt;
+            item.weightGrams = parseWeightGramsFromText(newPkgWt) || item.weightGrams || 1000;
+            item.price = newRate;
+            item.stock = newStock;
+            item.outOfStock = newStock === 0 ? true : false;
+
             saveState();
             await saveProductToCloud(item);
             refreshAllUI();
-            showToast(`${item.name} rate updated to ₹${parsed}`, 'success');
+            showToast(`${item.name} updated (${item.unit}, ₹${item.price}, Stock: ${item.stock})`, 'success');
         }
 
-        async function updateProductStockQty(itemId, newStockVal) {
+        async function toggleItemOutOfStock(itemId) {
             const item = state.products.find(m => m.id === itemId);
-            const parsed = Math.max(0, Number(newStockVal));
             if (!item) return;
-            item.stock = parsed;
-            item.outOfStock = parsed === 0;
-            saveState();
-            await saveProductToCloud(item);
-            refreshAllUI();
-            showToast(`${item.name} stock updated to ${parsed} packs`, 'success');
-        }
 
-        async function updateProductWeightGrams(itemId, newWeightVal) {
-            const item = state.products.find(m => m.id === itemId);
-            const parsed = Math.max(1, Math.round(Number(newWeightVal)));
-            if (!item) return;
-            item.weightGrams = parsed;
-            item.unit = formatWeightDisplay(parsed);
-            saveState();
-            await saveProductToCloud(item);
-            refreshAllUI();
-            showToast(`${item.name} pkg weight updated to ${parsed} g (${item.unit})`, 'success');
-        }
-
-        async function toggleProductOutOfStock(itemId) {
-            const item = state.products.find(m => m.id === itemId);
-            if (!item) return;
             const currentlyAvailable = isProductAvailableForCustomer(item);
             if (currentlyAvailable) {
                 item.outOfStock = true;
             } else {
                 item.outOfStock = false;
-                if (Number(item.stock) <= 0) item.stock = 20;
+                if (Number(item.stock) <= 0) {
+                    item.stock = 10;
+                }
             }
+
             saveState();
             await saveProductToCloud(item);
             refreshAllUI();
-            showToast(item.outOfStock ? `${item.name} marked Out of Stock` : `${item.name} is back In Stock`, 'info');
+            showToast(
+                isProductAvailableForCustomer(item)
+                    ? `${item.name} is back in stock (${item.stock} packs)`
+                    : `${item.name} marked Out of Stock`,
+                isProductAvailableForCustomer(item) ? 'success' : 'warning'
+            );
         }
 
-        async function deleteProductFromOps(itemId) {
+        async function deleteCatalogProduct(itemId) {
             const item = state.products.find(m => m.id === itemId);
             if (!item) return;
 
             state.deletedProductIds.add(itemId);
-            const res = await deleteProductFromCloud(itemId);
-            if (!res.ok) {
-                state.deletedProductIds.delete(itemId);
-                showToast(`Failed to delete ${item.name} from Supabase: ${res.error}`, 'error');
-                return;
-            }
-
             state.products = state.products.filter(m => m.id !== itemId);
-            state.cart = state.cart.filter(c => c.itemId !== itemId);
             saveState();
+
+            const dbResult = await deleteProductFromCloud(itemId);
             refreshAllUI();
-            showToast(`${item.name} permanently deleted from catalog & database`, 'warning');
+            if (dbResult && dbResult.ok) {
+                showToast(`"${item.name}" deleted from catalog & database`, 'warning');
+            } else {
+                showToast(`"${item.name}" removed from catalog view`, 'warning');
+            }
         }
 
-        // --- SETTINGS TAB (UPI, COD, PINS, MIN ORDER, PROMO COUPON, LEAD POP-UP, ZONE A & ZONE B) ---
+        // --- SETTINGS & ZONE A / ZONE B / PROMO / COD / LEAD POP-UP ---
         function populateSettingsTab() {
-            document.getElementById('cfg-upi-id').value = state.config.upiId || 'farmfresh@upi';
-            document.getElementById('cfg-upi-name').value = state.config.upiName || 'Farm Fresh Produce';
-            const codToggle = document.getElementById('cfg-cod-enabled');
-            if (codToggle) codToggle.checked = state.config.codEnabled !== false;
-
+            document.getElementById('cfg-upi-id').value = state.config.upiId || '';
+            document.getElementById('cfg-upi-name').value = state.config.upiName || '';
+            document.getElementById('cfg-cod-enabled').checked = state.config.codEnabled !== false;
             document.getElementById('cfg-kds-pin').value = state.config.kdsPin || '1234';
             document.getElementById('cfg-rider-pin').value = state.config.riderPin || '5678';
-            document.getElementById('cfg-min-order-amount').value = Number(state.config.minOrderAmount ?? 199);
-
-            const promoToggle = document.getElementById('cfg-promo-enabled');
-            if (promoToggle) promoToggle.checked = Boolean(state.config.promoEnabled);
+            document.getElementById('cfg-min-order-amount').value = state.config.minOrderAmount ?? 199;
+            document.getElementById('cfg-promo-enabled').checked = Boolean(state.config.promoEnabled);
             document.getElementById('cfg-promo-code').value = state.config.promoCode || 'FRESH15';
-            document.getElementById('cfg-promo-percent').value = Number(state.config.promoPercent ?? 15);
+            document.getElementById('cfg-promo-percent').value = state.config.promoPercent ?? 15;
 
-            // Lead Pop-Up & Advertising Flyer fields
-            const leadToggle = document.getElementById('cfg-lead-popup-enabled');
             const leadEnabled = state.config.leadPopupEnabled !== false;
-            if (leadToggle) leadToggle.checked = leadEnabled;
+            const leadEnabledEl = document.getElementById('cfg-lead-popup-enabled');
             const leadStatusLabel = document.getElementById('cfg-lead-popup-status-label');
+            if (leadEnabledEl) leadEnabledEl.checked = leadEnabled;
             if (leadStatusLabel) {
                 leadStatusLabel.textContent = leadEnabled ? 'ENABLED (Shows on storefront)' : 'DISABLED (Hidden from storefront)';
                 leadStatusLabel.className = leadEnabled ? 'text-[10px] font-bold text-emerald-700' : 'text-[10px] font-bold text-red-600';
             }
-            const flyerVal = state.config.leadFlyerImage || '';
+            const flyerImg = state.config.leadFlyerImage || '';
             const flyerUrlInput = document.getElementById('cfg-lead-flyer-url');
-            if (flyerUrlInput) flyerUrlInput.value = flyerVal.startsWith('data:') ? '' : flyerVal;
-            updateSettingsFlyerPreview(flyerVal);
-
-            const badgeInput = document.getElementById('cfg-lead-badge');
-            const titleInput = document.getElementById('cfg-lead-title');
-            const subtitleInput = document.getElementById('cfg-lead-subtitle');
-            const ctaInput = document.getElementById('cfg-lead-cta');
-            if (badgeInput) badgeInput.value = state.config.leadBadgeText || DEFAULT_LEAD_POPUP_CONFIG.leadBadgeText;
-            if (titleInput) titleInput.value = state.config.leadTitleText || DEFAULT_LEAD_POPUP_CONFIG.leadTitleText;
-            if (subtitleInput) subtitleInput.value = state.config.leadSubtitleText || DEFAULT_LEAD_POPUP_CONFIG.leadSubtitleText;
-            if (ctaInput) ctaInput.value = state.config.leadCtaText || DEFAULT_LEAD_POPUP_CONFIG.leadCtaText;
+            if (flyerUrlInput) flyerUrlInput.value = flyerImg.startsWith('http') ? flyerImg : '';
+            updateSettingsFlyerPreview(flyerImg);
+            if (document.getElementById('cfg-lead-badge')) document.getElementById('cfg-lead-badge').value = state.config.leadBadgeText || DEFAULT_LEAD_POPUP_CONFIG.leadBadgeText;
+            if (document.getElementById('cfg-lead-title')) document.getElementById('cfg-lead-title').value = state.config.leadTitleText || DEFAULT_LEAD_POPUP_CONFIG.leadTitleText;
+            if (document.getElementById('cfg-lead-subtitle')) document.getElementById('cfg-lead-subtitle').value = state.config.leadSubtitleText || DEFAULT_LEAD_POPUP_CONFIG.leadSubtitleText;
+            if (document.getElementById('cfg-lead-cta')) document.getElementById('cfg-lead-cta').value = state.config.leadCtaText || DEFAULT_LEAD_POPUP_CONFIG.leadCtaText;
 
             document.getElementById('cfg-store-label').value = state.config.storeLabel || '';
             document.getElementById('cfg-store-lat').value = state.config.storeLat;
             document.getElementById('cfg-store-lng').value = state.config.storeLng;
-            document.getElementById('cfg-zone-a-limit-km').value = Number(state.config.zoneALimitKm ?? 3.0);
+            if (document.getElementById('cfg-zone-a-limit-km')) document.getElementById('cfg-zone-a-limit-km').value = state.config.zoneALimitKm ?? 3.0;
             document.getElementById('cfg-within-3km-enabled').checked = Boolean(state.config.within3kmEnabled);
-            document.getElementById('cfg-within-3km-fee').value = Number(state.config.within3kmFee ?? 0);
+            document.getElementById('cfg-within-3km-fee').value = state.config.within3kmFee;
             document.getElementById('cfg-beyond-3km-enabled').checked = Boolean(state.config.beyond3kmEnabled);
-            const zoneBCalcToggle = document.getElementById('cfg-zone-b-calc-fee');
-            if (zoneBCalcToggle) zoneBCalcToggle.checked = state.config.zoneBCalcFee !== false;
-            document.getElementById('cfg-beyond-3km-per-km').value = Number(state.config.beyond3kmPerKmCharge ?? 15);
-            setTimeout(() => initOrRefreshKdsStoreMap(), 60);
-        }
+            if (document.getElementById('cfg-zone-b-calc-fee')) document.getElementById('cfg-zone-b-calc-fee').checked = state.config.zoneBCalcFee !== false;
+            document.getElementById('cfg-beyond-3km-per-km').value = state.config.beyond3kmPerKmCharge;
 
-        async function saveUpiConfig() {
-            const upiId = document.getElementById('cfg-upi-id').value.trim();
-            const upiName = document.getElementById('cfg-upi-name').value.trim();
-            const codToggle = document.getElementById('cfg-cod-enabled');
-            if (!upiId || !upiId.includes('@')) {
-                showToast('Please enter a valid UPI ID containing @ (e.g. farmfresh@oksbi)', 'error');
-                return;
-            }
-            state.config.upiId = upiId;
-            state.config.upiName = upiName || 'Farm Fresh Produce';
-            if (codToggle) state.config.codEnabled = codToggle.checked;
-            saveState();
-            await saveConfigToCloud();
-            updateCodAvailabilityUI();
-            showToast(`UPI (${upiId}) & COD (${state.config.codEnabled ? 'ON' : 'OFF'}) saved & synced!`, 'success');
-        }
-
-        async function savePortalPinsConfig() {
-            const kdsPin = document.getElementById('cfg-kds-pin').value.trim();
-            const riderPin = document.getElementById('cfg-rider-pin').value.trim();
-            const minOrderAmt = Math.max(0, Number(document.getElementById('cfg-min-order-amount').value || 0));
-            const promoEnabled = document.getElementById('cfg-promo-enabled').checked;
-            const promoCode = (document.getElementById('cfg-promo-code').value.trim() || 'FRESH15').toUpperCase();
-            const promoPercent = Math.min(100, Math.max(0, Number(document.getElementById('cfg-promo-percent').value ?? 15)));
-
-            if (!/^\d{4}$/.test(kdsPin) || !/^\d{4}$/.test(riderPin)) {
-                showToast('Both Store Ops PIN and Rider PIN must be exactly 4 digits.', 'error');
-                return;
-            }
-            state.config.kdsPin = kdsPin;
-            state.config.riderPin = riderPin;
-            state.config.minOrderAmount = minOrderAmt;
-            state.config.promoEnabled = promoEnabled;
-            state.config.promoCode = promoCode;
-            state.config.promoPercent = promoPercent;
-            saveState();
-            await saveConfigToCloud();
-            refreshAllUI();
-            showToast(`PINs, Min Order (₹${minOrderAmt}) & Coupon (${promoEnabled ? promoCode + ' ' + promoPercent + '%' : 'OFF'}) saved!`, 'success');
+            setTimeout(initOrRefreshKdsStoreMap, 60);
         }
 
         function initOrRefreshKdsStoreMap() {
             const mapEl = document.getElementById('kds-store-map');
             if (!mapEl) return;
-            const sLat = Number(state.config.storeLat);
-            const sLng = Number(state.config.storeLng);
-            const radiusMeters = (Number(state.config.zoneALimitKm ?? 3.0) || 3.0) * 1000;
+
+            const lat = Number(document.getElementById('cfg-store-lat')?.value || state.config.storeLat);
+            const lng = Number(document.getElementById('cfg-store-lng')?.value || state.config.storeLng);
+            const zoneALimitKm = Number(document.getElementById('cfg-zone-a-limit-km')?.value || state.config.zoneALimitKm || 3.0);
+            const radiusMeters = (zoneALimitKm > 0 ? zoneALimitKm : 3.0) * 1000;
 
             if (!kdsStoreMap) {
-                kdsStoreMap = L.map('kds-store-map').setView([sLat, sLng], 13);
+                kdsStoreMap = L.map('kds-store-map').setView([lat, lng], 13);
                 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap' }).addTo(kdsStoreMap);
-                kdsStoreMarker = L.marker([sLat, sLng], { draggable: true }).addTo(kdsStoreMap).bindPopup('Base Store Hub');
-                kdsRadiusCircle = L.circle([sLat, sLng], { radius: radiusMeters, color: '#16a34a', fillColor: '#22c55e', fillOpacity: 0.14, weight: 2 }).addTo(kdsStoreMap);
+
+                kdsStoreMarker = L.marker([lat, lng], { draggable: true }).addTo(kdsStoreMap).bindPopup('Store Hub (Drag to reposition)');
+                kdsRadiusCircle = L.circle([lat, lng], { radius: radiusMeters, color: '#16a34a', fillColor: '#22c55e', fillOpacity: 0.14, weight: 2 }).addTo(kdsStoreMap);
 
                 kdsStoreMap.on('click', (e) => {
-                    document.getElementById('cfg-store-lat').value = e.latlng.lat.toFixed(5);
-                    document.getElementById('cfg-store-lng').value = e.latlng.lng.toFixed(5);
-                    saveDeliveryZoneConfig();
+                    syncKdsStoreCoords(e.latlng.lat, e.latlng.lng);
                 });
                 kdsStoreMarker.on('dragend', () => {
-                    const pos = kdsStoreMarker.getLatLng();
-                    document.getElementById('cfg-store-lat').value = pos.lat.toFixed(5);
-                    document.getElementById('cfg-store-lng').value = pos.lng.toFixed(5);
-                    saveDeliveryZoneConfig();
+                    const p = kdsStoreMarker.getLatLng();
+                    syncKdsStoreCoords(p.lat, p.lng);
                 });
             } else {
-                kdsStoreMarker.setLatLng([sLat, sLng]);
-                kdsRadiusCircle.setLatLng([sLat, sLng]).setRadius(radiusMeters);
-                kdsStoreMap.setView([sLat, sLng]);
+                kdsStoreMarker.setLatLng([lat, lng]);
+                kdsRadiusCircle.setLatLng([lat, lng]).setRadius(radiusMeters);
+                kdsStoreMap.setView([lat, lng], kdsStoreMap.getZoom());
                 kdsStoreMap.invalidateSize();
             }
         }
 
+        function syncKdsStoreCoords(lat, lng) {
+            const rLat = Number(lat.toFixed(5));
+            const rLng = Number(lng.toFixed(5));
+            document.getElementById('cfg-store-lat').value = rLat;
+            document.getElementById('cfg-store-lng').value = rLng;
+            if (kdsStoreMarker) kdsStoreMarker.setLatLng([rLat, rLng]);
+            if (kdsRadiusCircle) kdsRadiusCircle.setLatLng([rLat, rLng]);
+            if (kdsStoreMap) kdsStoreMap.panTo([rLat, rLng]);
+        }
+
         function captureStoreHubGPS() {
-            if (!navigator.geolocation) return;
-            navigator.geolocation.getCurrentPosition((pos) => {
-                document.getElementById('cfg-store-lat').value = pos.coords.latitude.toFixed(5);
-                document.getElementById('cfg-store-lng').value = pos.coords.longitude.toFixed(5);
-                saveDeliveryZoneConfig();
-            });
+            if (!navigator.geolocation) {
+                showToast('Geolocation not supported by your browser.', 'error');
+                return;
+            }
+            showToast('Capturing live Store Hub GPS...', 'info');
+            navigator.geolocation.getCurrentPosition(async (pos) => {
+                const lat = pos.coords.latitude;
+                const lng = pos.coords.longitude;
+                syncKdsStoreCoords(lat, lng);
+                try {
+                    const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=16`);
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (data && data.display_name) {
+                            document.getElementById('cfg-store-label').value = data.display_name.split(',').slice(0, 3).join(',').trim();
+                        }
+                    }
+                } catch (e) {}
+                showToast('Store Hub GPS captured!', 'success');
+            }, () => {
+                showToast('Unable to fetch GPS. Please allow Location access.', 'error');
+            }, { enableHighAccuracy: true, timeout: 8000 });
+        }
+
+        async function saveUpiConfig() {
+            const upiId = document.getElementById('cfg-upi-id').value.trim();
+            const upiName = document.getElementById('cfg-upi-name').value.trim();
+            const codEnabled = document.getElementById('cfg-cod-enabled')?.checked ?? true;
+            if (!upiId || !upiId.includes('@')) {
+                showToast('Please enter a valid UPI ID (e.g. name@bank)', 'error');
+                return;
+            }
+            state.config.upiId = upiId;
+            state.config.upiName = upiName || 'Farm Fresh Produce';
+            state.config.codEnabled = codEnabled;
+            saveState();
+            await saveConfigToCloud();
+            updateCodAvailabilityUI();
+            showToast('UPI & COD settings saved and synced!', 'success');
+        }
+
+        async function savePortalPinsConfig() {
+            const kdsPin = document.getElementById('cfg-kds-pin').value.trim();
+            const riderPin = document.getElementById('cfg-rider-pin').value.trim();
+            const minOrderAmount = Math.max(0, Number(document.getElementById('cfg-min-order-amount')?.value ?? 199));
+            const promoEnabled = document.getElementById('cfg-promo-enabled')?.checked ?? true;
+            const promoCode = (document.getElementById('cfg-promo-code')?.value || 'FRESH15').trim().toUpperCase();
+            const promoPercent = Math.min(100, Math.max(0, Number(document.getElementById('cfg-promo-percent')?.value ?? 15)));
+
+            if (!/^\d{4}$/.test(kdsPin) || !/^\d{4}$/.test(riderPin)) {
+                showToast('Both Store Ops PIN and Rider PIN must be exact 4 digits.', 'error');
+                return;
+            }
+            state.config.kdsPin = kdsPin;
+            state.config.riderPin = riderPin;
+            state.config.minOrderAmount = minOrderAmount;
+            state.config.promoEnabled = promoEnabled;
+            state.config.promoCode = promoCode || 'FRESH15';
+            state.config.promoPercent = promoPercent;
+            if (!promoEnabled) state.appliedPromoCode = '';
+
+            saveState();
+            await saveConfigToCloud();
+            refreshAllUI();
+            showToast('PINs, Minimum Order & Coupon settings saved and synced!', 'success');
         }
 
         async function saveDeliveryZoneConfig() {
-            const label = document.getElementById('cfg-store-label').value.trim();
             const lat = Number(document.getElementById('cfg-store-lat').value);
             const lng = Number(document.getElementById('cfg-store-lng').value);
-            const zoneALimitKm = Math.max(0.1, Number(document.getElementById('cfg-zone-a-limit-km').value || 3.0));
+            const label = document.getElementById('cfg-store-label').value.trim();
+            const zoneALimitKm = Math.max(0.1, Number(document.getElementById('cfg-zone-a-limit-km')?.value ?? 3.0) || 3.0);
             const withinEnabled = document.getElementById('cfg-within-3km-enabled').checked;
             const withinFee = Math.max(0, Number(document.getElementById('cfg-within-3km-fee').value || 0));
             const beyondEnabled = document.getElementById('cfg-beyond-3km-enabled').checked;
-            const zoneBCalcFee = document.getElementById('cfg-zone-b-calc-fee').checked;
-            const beyondPerKm = Math.max(0, Number(document.getElementById('cfg-beyond-3km-per-km').value || 0));
+            const zoneBCalcFee = document.getElementById('cfg-zone-b-calc-fee')?.checked ?? true;
+            const perKmCharge = Math.max(0, Number(document.getElementById('cfg-beyond-3km-per-km').value || 0));
 
-            if (!Number.isNaN(lat) && !Number.isNaN(lng)) {
-                state.config.storeLat = lat;
-                state.config.storeLng = lng;
+            if (Number.isNaN(lat) || Number.isNaN(lng)) {
+                showToast('Please enter valid store latitude and longitude.', 'error');
+                return;
             }
-            if (label) state.config.storeLabel = label;
+
+            state.config.storeLat = lat;
+            state.config.storeLng = lng;
+            state.config.storeLabel = label || `${lat}, ${lng}`;
             state.config.zoneALimitKm = zoneALimitKm;
             state.config.within3kmEnabled = withinEnabled;
             state.config.within3kmFee = withinFee;
             state.config.beyond3kmEnabled = beyondEnabled;
             state.config.zoneBCalcFee = zoneBCalcFee;
-            state.config.beyond3kmPerKmCharge = beyondPerKm;
+            state.config.beyond3kmPerKmCharge = perKmCharge;
 
             saveState();
             await saveConfigToCloud();
             initOrRefreshKdsStoreMap();
             refreshAllUI();
-            showToast(`Zone A (≤ ${zoneALimitKm} km) & Zone B (${zoneBCalcFee ? 'Per-Km Fee' : 'Area Not Serviceable'}) synced!`, 'success');
+            showToast('Store Hub GPS & Zone A / Zone B rules saved and synced!', 'success');
+        }
+
+        // --- RIDER PORTAL LOGIC ---
+        function switchRiderTab(tab) {
+            state.riderTab = tab;
+            document.getElementById('rider-tab-active').className = tab === 'active'
+                ? 'px-4 py-2 rounded-xl text-xs font-bold bg-amber-600 text-white transition shadow-sm'
+                : 'px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+            document.getElementById('rider-tab-log').className = tab === 'log'
+                ? 'px-4 py-2 rounded-xl text-xs font-bold bg-amber-600 text-white transition shadow-sm'
+                : 'px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+            document.getElementById('rider-active-section').classList.toggle('hidden', tab !== 'active');
+            document.getElementById('rider-log-section').classList.toggle('hidden', tab !== 'log');
+            renderRiderPortal();
+        }
+
+        function renderRiderPortal() {
+            const deliveredOrders = state.orders.filter(o => o.status === 'DELIVERED');
+            document.getElementById('rider-completed-count').textContent = deliveredOrders.length;
+
+            const activeDeliveries = state.orders.filter(o => ['READY', 'OUT_FOR_DELIVERY'].includes(o.status));
+            const grid = document.getElementById('rider-orders-grid');
+
+            if (activeDeliveries.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 bg-white rounded-3xl border border-slate-200 text-slate-500 font-bold text-sm">No active deliveries assigned right now.</div>`;
+            } else {
+                grid.innerHTML = activeDeliveries.map(order => `
+                    <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                                <div>
+                                    <span class="font-mono font-extrabold text-base text-slate-900">#${order.id}</span>
+                                    <span class="text-[11px] font-bold text-farm-700 block">${order.deliveryDate} • ${order.deliverySlot}</span>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold ${order.status === 'OUT_FOR_DELIVERY' ? 'bg-blue-100 text-blue-700' : 'bg-amber-100 text-amber-800'}">
+                                    ${order.status.replace(/_/g, ' ')}
+                                </span>
+                            </div>
+
+                            <div class="mt-3 space-y-1.5 text-xs">
+                                <p class="font-extrabold text-slate-900">${order.customer.name} • <a href="tel:${order.customer.phone}" class="text-farm-700 underline">${order.customer.phone}</a></p>
+                                <p class="text-slate-600 flex items-start gap-1.5">
+                                    <i data-lucide="map-pin" class="w-4 h-4 text-red-500 shrink-0 mt-0.5"></i>
+                                    <span>${order.customer.address} (${order.customer.distanceKm} km)</span>
+                                </p>
+                            </div>
+
+                            <div class="mt-3 p-3 rounded-xl bg-slate-50 border border-slate-200/70 text-xs flex items-center justify-between">
+                                <span class="font-bold text-slate-700">Collect / Paid: <strong class="text-slate-900">₹${order.totals.total}</strong></span>
+                                <span class="px-2 py-0.5 rounded font-extrabold text-[10px] ${order.paymentMethod === 'COD' ? 'bg-amber-100 text-amber-900' : 'bg-emerald-100 text-emerald-800'}">
+                                    ${order.paymentMethod === 'COD' ? 'COLLECT CASH' : 'PAID ONLINE'}
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex gap-2">
+                            ${order.status === 'READY' ? `
+                                <button onclick="updateOrderStatus('${order.id}', 'OUT_FOR_DELIVERY')" class="flex-1 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs transition">
+                                    Pick Up Crate & Start Delivery
+                                </button>
+                            ` : `
+                                <button onclick="updateOrderStatus('${order.id}', 'DELIVERED')" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs transition">
+                                    Mark Delivered
+                                </button>
+                            `}
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            const logList = document.getElementById('rider-log-list');
+            const logOrders = state.orders.filter(o => ['DELIVERED', 'OUT_FOR_DELIVERY', 'READY', 'CANCELLED'].includes(o.status));
+            if (logOrders.length === 0) {
+                logList.innerHTML = `<div class="py-8 text-center text-slate-400 text-xs font-semibold">No delivery records in log yet.</div>`;
+            } else {
+                logList.innerHTML = logOrders.map(o => `
+                    <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="font-mono font-extrabold text-slate-900">#${o.id}</span>
+                                <span class="px-2 py-0.5 rounded text-[10px] font-extrabold ${
+                                    o.status === 'DELIVERED' ? 'bg-emerald-100 text-emerald-700' :
+                                    o.status === 'CANCELLED' ? 'bg-red-100 text-red-700' :
+                                    'bg-amber-100 text-amber-800'
+                                }">${o.status.replace(/_/g, ' ')}</span>
+                                <span class="text-[11px] font-mono text-farm-700 font-bold">${o.deliveryDate} (${o.deliverySlot})</span>
+                            </div>
+                            <p class="text-slate-600 mt-0.5"><strong>${o.customer.name}</strong> • ${o.customer.address}</p>
+                        </div>
+                        <div class="flex items-center gap-3 self-end sm:self-center">
+                            <span class="font-mono font-extrabold text-slate-900">₹${o.totals.total}</span>
+                            <button onclick="downloadOrderPDF('${o.id}')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-[11px]">PDF</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            lucide.createIcons();
+        }
+
+        function toggleAdvtMute() {
+            const vid = document.getElementById('farm-fresh-advt-video');
+            const btn = document.getElementById('advt-mute-btn');
+            if (!vid || !btn) return;
+            vid.muted = !vid.muted;
+            if (vid.muted) {
+                btn.innerHTML = `<i data-lucide="volume-x" class="w-3.5 h-3.5 text-harvest-400"></i><span>Unmute Ad</span>`;
+            } else {
+                vid.play().catch(() => {});
+                btn.innerHTML = `<i data-lucide="volume-2" class="w-3.5 h-3.5 text-emerald-400"></i><span>Mute Ad</span>`;
+            }
+            lucide.createIcons();
         }
 
         function showToast(message, type = 'info') {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
-            const colors = {
-                success: 'bg-emerald-600 text-white',
-                error: 'bg-red-600 text-white',
-                warning: 'bg-amber-500 text-slate-950',
-                info: 'bg-slate-900 text-white'
+            const styles = {
+                success: 'bg-emerald-900 text-white border-emerald-700',
+                error: 'bg-red-900 text-white border-red-700',
+                warning: 'bg-amber-900 text-white border-amber-700',
+                info: 'bg-slate-900 text-white border-slate-700'
             };
-            toast.className = `${colors[type] || colors.info} px-4 py-3 rounded-2xl shadow-xl text-xs font-extrabold flex items-center gap-2 pointer-events-auto`;
+            toast.className = `px-4 py-3 rounded-2xl border shadow-xl text-xs font-bold flex items-center gap-2 pointer-events-auto transition-all duration-300 ${styles[type] || styles.info}`;
             toast.innerHTML = `<span>${message}</span>`;
             container.appendChild(toast);
             setTimeout(() => {
                 toast.style.opacity = '0';
-                toast.style.transition = 'opacity 0.3s';
+                toast.style.transform = 'translateY(10px)';
                 setTimeout(() => toast.remove(), 300);
-            }, 3000);
-        }
-
-        function toggleAdvtMute() {
-            const video = document.getElementById('farm-fresh-advt-video');
-            const btn = document.getElementById('advt-mute-btn');
-            if (!video || !btn) return;
-            video.muted = !video.muted;
-            if (video.muted) {
-                btn.innerHTML = `<i data-lucide="volume-x" class="w-3.5 h-3.5 text-harvest-400"></i><span>Unmute Ad</span>`;
-            } else {
-                btn.innerHTML = `<i data-lucide="volume-2" class="w-3.5 h-3.5 text-emerald-400"></i><span>Mute Ad</span>`;
-            }
-            lucide.createIcons();
+            }, 3200);
         }
     </script>
 </body>
