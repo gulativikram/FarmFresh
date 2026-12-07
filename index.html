@@ -179,7 +179,7 @@
                 </button>
             </div>
 
-            <!-- Right Actions (No Order Count shown to customers) -->
+            <!-- Right Actions -->
             <div class="flex items-center gap-2">
                 <button onclick="openMyOrdersModal()" class="relative flex items-center gap-1 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-800 hover:bg-emerald-100 border border-emerald-200 transition">
                     <i data-lucide="map-pin" class="w-3.5 h-3.5 text-farm-600"></i>
@@ -265,7 +265,7 @@
             </div>
         </div>
 
-        <!-- Embedded Brand Advertisement Banner (Mandi Wholesale Rates Video + Logo) -->
+        <!-- Embedded Brand Advertisement Banner -->
         <section id="brand-advt-section" class="mb-8 rounded-3xl overflow-hidden bg-white border border-emerald-200/80 shadow-lg">
             <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
                 <!-- Left: Video Player -->
@@ -643,7 +643,7 @@
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
                     <div>
                         <h3 class="font-extrabold text-lg text-slate-900">Manage Catalog Rates, Stock Quantities, Pkg Weight & Out-of-Stock Status</h3>
-                        <p class="text-xs text-slate-500">Edit rate (₹), stock count, and package weight directly, or toggle items Out of Stock. Changes sync to Supabase.</p>
+                        <p class="text-xs text-slate-500">Edit rate (₹), stock count, and package weight directly, toggle Out of Stock, or delete articles permanently from Supabase.</p>
                     </div>
                     <span id="kds-catalog-count" class="px-3 py-1 rounded-full bg-emerald-50 text-farm-700 font-extrabold text-xs border border-emerald-200 self-start">0 Items</span>
                 </div>
@@ -1489,727 +1489,6 @@
             '03:00 PM - 06:00 PM'
         ];
 
-        const DEFAULT_PRODUCTS = [
-            {
-                id: 'ff-1',
-                name: 'Devgad Alphonso Mangoes',
-                category: 'Fruits',
-                unit: '1 kg (4–5 pcs)',
-                weightGrams: 1000,
-                price: 299,
-                stock: 24,
-                outOfStock: false,
-                badge: 'Farm Pick',
-                veg: true,
-                desc: 'Naturally carbide-free ripened Ratnagiri & Devgad Hapus mangoes. Sweet, aromatic, and fiberless.',
-                image: 'https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=600&q=80',
-                customizable: true,
-                variants: [
-                    { name: '1 kg Pack (4–5 pcs)', weightGrams: 1000, priceAdd: 0 },
-                    { name: '2 kg Family Crate (8–10 pcs)', weightGrams: 2000, priceAdd: 280 }
-                ],
-                addons: [
-                    { name: 'Ready-to-Eat Ripe Selection', price: 0 },
-                    { name: 'Semi-Ripe (Ripens in 2 days)', price: 0 }
-                ]
-            },
-            {
-                id: 'ff-2',
-                name: 'Organic Red Onions',
-                category: 'Vegetables',
-                unit: '1 kg Mesh Bag',
-                weightGrams: 1000,
-                price: 48,
-                stock: 60,
-                outOfStock: false,
-                badge: 'Organic',
-                veg: true,
-                desc: 'Crisp, pungent Nashik red onions sorted for uniform medium-large size with zero moisture damage.',
-                image: 'https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?auto=format&fit=crop&w=600&q=80',
-                customizable: true,
-                variants: [
-                    { name: '1 kg Mesh Bag', weightGrams: 1000, priceAdd: 0 },
-                    { name: '2 kg Value Pack', weightGrams: 2000, priceAdd: 42 }
-                ],
-                addons: [
-                    { name: 'Whole & Unpeeled (Standard)', price: 0 },
-                    { name: 'Peeled & Vacuum Sealed', price: 25 }
-                ]
-            },
-            {
-                id: 'ff-3',
-                name: 'Farm Fresh Hybrid Tomatoes',
-                category: 'Vegetables',
-                unit: '1 kg Pack',
-                weightGrams: 1000,
-                price: 42,
-                stock: 45,
-                outOfStock: false,
-                badge: 'Farm Pick',
-                veg: true,
-                desc: 'Firm, juicy, vine-ripened red tomatoes ideal for curries, gravies, and fresh salads.',
-                image: 'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=600&q=80',
-                customizable: true,
-                variants: [
-                    { name: '500 g Pack', weightGrams: 500, priceAdd: -18 },
-                    { name: '1 kg Standard Pack', weightGrams: 1000, priceAdd: 0 },
-                    { name: '2 kg Bulk Pack', weightGrams: 2000, priceAdd: 38 }
-                ],
-                addons: [
-                    { name: 'Ozone-Washed & Air Dried', price: 10 }
-                ]
-            },
-            {
-                id: 'ff-4',
-                name: 'Himachal Royal Apples',
-                category: 'Fruits',
-                unit: '1 kg (5–6 pcs)',
-                weightGrams: 1000,
-                price: 189,
-                stock: 30,
-                outOfStock: false,
-                badge: 'Orchard Fresh',
-                veg: true,
-                desc: 'Crunchy, sweet orchard-fresh Kinnaur & Shimla Royal Gala apples with natural wax-free skin.',
-                image: 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=600&q=80',
-                customizable: true,
-                variants: [
-                    { name: '1 kg Pack (5–6 pcs)', weightGrams: 1000, priceAdd: 0 },
-                    { name: '2 kg Gift Box', weightGrams: 2000, priceAdd: 175 }
-                ],
-                addons: [
-                    { name: 'Ozone-Washed & Ready to Bite', price: 15 }
-                ]
-            },
-            {
-                id: 'ff-5',
-                name: 'Fresh Baby Spinach (Palak)',
-                category: 'Vegetables',
-                unit: '250 g Bunch',
-                weightGrams: 250,
-                price: 35,
-                stock: 18,
-                outOfStock: false,
-                badge: 'Organic',
-                veg: true,
-                desc: 'Tender, dark-green morning-harvested palak leaves, root-trimmed and packed in breathable pouches.',
-                image: 'https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=600&q=80',
-                customizable: true,
-                variants: [
-                    { name: '250 g Bunch', weightGrams: 250, priceAdd: 0 },
-                    { name: '500 g Family Pack', weightGrams: 500, priceAdd: 30 }
-                ],
-                addons: [
-                    { name: 'Triple-Washed & Chopped', price: 20 }
-                ]
-            },
-            {
-                id: 'ff-6',
-                name: 'Nagpur Mandarin Oranges',
-                category: 'Fruits',
-                unit: '1 kg Pack',
-                weightGrams: 1000,
-                price: 110,
-                stock: 35,
-                outOfStock: false,
-                badge: 'Seasonal',
-                veg: true,
-                desc: 'Easy-to-peel, tangy-sweet Nagpur santra bursting with Vitamin C and fresh citrus juice.',
-                image: 'https://images.unsplash.com/photo-1582979512210-99b6a53386f9?auto=format&fit=crop&w=600&q=80',
-                customizable: false
-            },
-            {
-                id: 'ff-7',
-                name: 'Fresh Potatoes (Aloo)',
-                category: 'Vegetables',
-                unit: '1 kg Pack',
-                weightGrams: 1000,
-                price: 36,
-                stock: 80,
-                outOfStock: false,
-                badge: 'Farm Pick',
-                veg: true,
-                desc: 'All-purpose firm table potatoes with thin skin, ideal for curries, roasting, and parathas.',
-                image: 'https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=600&q=80',
-                customizable: true,
-                variants: [
-                    { name: '1 kg Pack', weightGrams: 1000, priceAdd: 0 },
-                    { name: '2 kg Family Pack', weightGrams: 2000, priceAdd: 34 }
-                ],
-                addons: [{ name: 'Brushed & Soil-Cleaned', price: 10 }]
-            },
-            {
-                id: 'ff-8',
-                name: 'Fresh Ginger (Adrak)',
-                category: 'Vegetables',
-                unit: '250 g Pack',
-                weightGrams: 250,
-                price: 38,
-                stock: 40,
-                outOfStock: false,
-                badge: 'Farm Pick',
-                veg: true,
-                desc: 'Aromatic, spicy fresh ginger roots great for masala chai, ginger-garlic paste, and stir-fries.',
-                image: 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=600&q=80',
-                customizable: false
-            },
-            {
-                id: 'ff-9',
-                name: 'Desi Garlic (Lahsun)',
-                category: 'Vegetables',
-                unit: '250 g Pack',
-                weightGrams: 250,
-                price: 55,
-                stock: 40,
-                outOfStock: false,
-                badge: 'Organic',
-                veg: true,
-                desc: 'Tightly packed, high-flavor desi garlic bulbs with strong aroma and long shelf life.',
-                image: 'https://images.unsplash.com/photo-1540148426945-6cf22a6b2383?auto=format&fit=crop&w=600&q=80',
-                customizable: false
-            },
-            {
-                id: 'ff-10',
-                name: 'Green Chillies (Hari Mirch)',
-                category: 'Vegetables',
-                unit: '100 g Pack',
-                weightGrams: 100,
-                price: 18,
-                stock: 50,
-                outOfStock: false,
-                badge: 'Farm Pick',
-                veg: true,
-                desc: 'Crisp, medium-hot green chillies picked fresh for tadka, chutneys, and everyday cooking.',
-                image: 'https://images.unsplash.com/photo-1588252303782-cb80119abd6d?auto=format&fit=crop&w=600&q=80',
-                customizable: false
-            },
-            {
-                id: 'ff-11',
-                name: 'Fresh Lemons (Nimbu)',
-                category: 'Vegetables',
-                unit: '250 g (6–8 pcs)',
-                weightGrams: 250,
-                price: 28,
-                stock: 50,
-                outOfStock: false,
-                badge: 'Farm Pick',
-                veg: true,
-                desc: 'Juicy, thin-skinned fresh lemons ideal for nimbu pani, dressings, and marinades.',
-                image: 'https://images.unsplash.com/photo-1590502593747-42a996133562?auto=format&fit=crop&w=600&q=80',
-                customizable: false
-            },
-            {
-                id: 'ff-12',
-                name: 'Green Cucumber (Kheera)',
-                category: 'Vegetables',
-                unit: '500 g Pack',
-                weightGrams: 500,
-                price: 30,
-                stock: 40,
-                outOfStock: false,
-                badge: 'Fresh',
-                veg: true,
-                desc: 'Hydrating, crisp, non-bitter cucumbers perfect for fresh salads, raita, and snacking.',
-                image: 'https://images.unsplash.com/photo-1449300079323-02e209d9d3a6?auto=format&fit=crop&w=600&q=80',
-                customizable: false
-            },
-            {
-                id: 'ff-13',
-                name: 'Green Capsicum (Shimla Mirch)',
-                category: 'Vegetables',
-                unit: '500 g Pack',
-                weightGrams: 500,
-                price: 44,
-                stock: 35,
-                outOfStock: false,
-                badge: 'Farm Pick',
-                veg: true,
-                desc: 'Glossy, crunchy green bell peppers great for stir-fries, pizzas, gravies, and stuffed sabzi.',
-                image: 'https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?auto=format&fit=crop&w=600&q=80',
-                customizable: false
-            },
-            {
-                id: 'ff-14',
-                name: 'Red & Yellow Bell Peppers',
-                category: 'Vegetables',
-                unit: '300 g (2 pcs)',
-                weightGrams: 300,
-                price: 85,
-                stock: 25,
-                outOfStock: false,
-                badge: 'Exotic',
-                veg: true,
-                desc: 'Sweet, crisp red and yellow capsicum peppers ideal for gourmet salads, bowls, and grilling.',
-                image: 'https://images.unsplash.com/photo-1525607551316-4a8e16d1f9ba?auto=format&fit=crop&w=600&q=80',
-                customizable: false
-            },
-            {
-                id: 'ff-15',
-                name: 'Fresh Carrots (Gajar)',
-                category: 'Vegetables',
-                unit: '500 g Pack',
-                weightGrams: 500,
-                price: 34,
-                stock: 45,
-                outOfStock: false,
-                badge: 'Farm Pick',
-                veg: true,
-                desc: 'Sweet, crunchy carrots rich in beta-carotene for salads, soups, sabzi, and gajar halwa.',
-                image: 'https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?auto=format&fit=crop&w=600&q=80',
-                customizable: false
-            },
-            {
-                id: 'ff-16',
-                name: 'White Radish (Mooli)',
-                category: 'Vegetables',
-                unit: '500 g Pack',
-                weightGrams: 500,
-                price: 25,
-                stock: 30,
-                outOfStock: false,
-                badge: 'Fresh',
-                veg: true,
-                desc: 'Crisp white radish roots ideal for mooli paratha, crunchy salads, and pickles.',
-                image: 'https://images.unsplash.com/photo-1590868309235-ea34bed7bd7f?auto=format&fit=crop&w=600&q=80',
-                customizable: false
-            },
-            {
-                id: 'ff-17',
-                name: 'Fresh Beetroot (Chukandar)',
-                category: 'Vegetables',
-                unit: '500 g Pack',
-                weightGrams: 500,
-                price: 32,
-                stock: 35,
-                outOfStock: false,
-                badge: 'Organic',
-                veg: true,
-                desc: 'Deep crimson, earthy beetroots great for fresh juices, salads, cutlets, and roasting.',
-                image: 'https://images.unsplash.com/photo-1593105544559-ecb03bf76f82?auto=format&fit=crop&w=600&q=80',
-                customizable: false
-            },
-            {
-                id: 'ff-18',
-                name: 'Fresh Cauliflower (Phool Gobhi)',
-                category: 'Vegetables',
-                unit: '1 pc (~500–700 g)',
-                weightGrams: 600,
-                price: 38,
-                stock: 30,
-                outOfStock: false,
-                badge: 'Farm Pick',
-                veg: true,
-                desc: 'Compact, snow-white cauliflower florets ideal for aloo-gobi, manchurian, and roasting.',
-                image: 'https://images.unsplash.com/photo-1568584711271-6c92927bfb9e?auto=format&fit=crop&w=600&q=80',
-                customizable: false
-            },
-            {
-                id: 'ff-19',
-                name: 'Green Cabbage (Patta Gobhi)',
-                category: 'Vegetables',
-                unit: '1 pc (~600–800 g)',
-                weightGrams: 700,
-                price: 32,
-                stock: 35,
-                outOfStock: false,
-                badge: 'Fresh',
-                veg: true,
-                desc: 'Tightly layered, crisp green cabbage heads for stir-fries, slaws, momos, and curries.',
-                image: 'https://images.unsplash.com/photo-1594282486552-05b4d80fbb9f?auto=format&fit=crop&w=600&q=80',
-                customizable: false
-            },
-            {
-                id: 'ff-20',
-                name: 'Brinjal / Eggplant (Baingan)',
-                category: 'Vegetables',
-                unit: '500 g Pack',
-                weightGrams: 500,
-                price: 36,
-                stock: 30,
-                outOfStock: false,
-                badge: 'Farm Pick',
-                veg: true,
-                desc: 'Glossy, tender purple brinjals suited for bhartha, bharwan baingan, and curries.',
-                image: 'https://images.unsplash.com/photo-1615484477778-ca3b77940c25?auto=format&fit=crop&w=600&q=80',
-                customizable: false
-            },
-            {
-                id: 'ff-21',
-                name: 'Ladyfinger / Okra (Bhindi)',
-                category: 'Vegetables',
-                unit: '500 g Pack',
-                weightGrams: 500,
-                price: 42,
-                stock: 35,
-                outOfStock: false,
-                badge: 'Farm Pick',
-                veg: true,
-                desc: 'Tender, non-fibrous green bhindi pods picked young for kurkuri bhindi and masala sabzi.',
-                image: 'https://images.unsplash.com/photo-1425543103986-22abb7d7e8d2?auto=format&fit=crop&w=600&q=80',
-                customizable: false
-            },
-            {
-                id: 'ff-22',
-                name: 'Bottle Gourd (Lauki / Ghia)',
-                category: 'Vegetables',
-                unit: '1 pc (~600–800 g)',
-                weightGrams: 700,
-                price: 34,
-                stock: 25,
-                outOfStock: false,
-                badge: 'Farm Pick',
-                veg: true,
-                desc: 'Light, tender, easily digestible bottle gourd ideal for lauki chana dal, kofta, and juice.',
-                image: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=600&q=80',
-                customizable: false
-            },
-            {
-                id: 'ff-23',
-                name: 'Bitter Gourd (Karela)',
-                category: 'Vegetables',
-                unit: '500 g Pack',
-                weightGrams: 500,
-                price: 40,
-                stock: 25,
-                outOfStock: false,
-                badge: 'Organic',
-                veg: true,
-                desc: 'Fresh, green ridged karela pods packed with nutrients for traditional sabzi and stir-fry.',
-                image: 'https://images.unsplash.com/photo-1518843875459-f738682238a6?auto=format&fit=crop&w=600&q=80',
-                customizable: false
-            },
-            {
-                id: 'ff-24',
-                name: 'Ridge Gourd (Turai / Tori)',
-                category: 'Vegetables',
-                unit: '500 g Pack',
-                weightGrams: 500,
-                price: 38,
-                stock: 25,
-                outOfStock: false,
-                badge: 'Fresh',
-                veg: true,
-                desc: 'Tender, mild-flavored ridge gourd ideal for light homestyle curries and dal combinations.',
-                image: 'https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=600&q=80',
-                customizable: false
-            },
-            {
-                id: 'ff-25',
-                name: 'Drumstick / Moringa (Sahjan)',
-                category: 'Vegetables',
-                unit: '250 g Pack',
-                weightGrams: 250,
-                price: 36,
-                stock: 25,
-                outOfStock: false,
-                badge: 'Farm Pick',
-                veg: true,
-                desc: 'Fresh, meaty moringa drumsticks essential for sambar, kadhi, and homestyle vegetable curries.',
-                image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=80',
-                customizable: false
-            },
-            {
-                id: 'ff-26',
-                name: 'Fresh Coriander Leaves (Dhaniya)',
-                category: 'Vegetables',
-                unit: '100 g Bunch',
-                weightGrams: 100,
-                price: 15,
-                stock: 60,
-                outOfStock: false,
-                badge: 'Farm Pick',
-                veg: true,
-                desc: 'Fragrant, crisp green coriander leaves for garnishing, chutneys, and daily cooking.',
-                image: 'https://images.unsplash.com/photo-1588964895597-cfccd6e2dbf9?auto=format&fit=crop&w=600&q=80',
-                customizable: false
-            },
-            {
-                id: 'ff-27',
-                name: 'Fresh Mint Leaves (Pudina)',
-                category: 'Vegetables',
-                unit: '100 g Bunch',
-                weightGrams: 100,
-                price: 16,
-                stock: 50,
-                outOfStock: false,
-                badge: 'Fresh',
-                veg: true,
-                desc: 'Refreshing, aromatic mint leaves great for mint chutney, raita, chaas, and beverages.',
-                image: 'https://images.unsplash.com/photo-1628556270448-4d4e4148e1b1?auto=format&fit=crop&w=600&q=80',
-                customizable: false
-            },
-            {
-                id: 'ff-28',
-                name: 'Fresh Curry Leaves (Kadi Patta)',
-                category: 'Vegetables',
-                unit: '50 g Pack',
-                weightGrams: 50,
-                price: 12,
-                stock: 60,
-                outOfStock: false,
-                badge: 'Farm Pick',
-                veg: true,
-                desc: 'Glossy, aromatic curry leaves picked fresh for South Indian tadka, poha, and dals.',
-                image: 'https://images.unsplash.com/photo-1509358271058-acd22cc93ec9?auto=format&fit=crop&w=600&q=80',
-                customizable: false
-            },
-            {
-                id: 'ff-29',
-                name: 'Fresh Green Peas (Matar)',
-                category: 'Vegetables',
-                unit: '500 g Pack',
-                weightGrams: 500,
-                price: 58,
-                stock: 35,
-                outOfStock: false,
-                badge: 'Seasonal',
-                veg: true,
-                desc: 'Sweet, plump green peas in pods for matar paneer, pulao, and winter delicacies.',
-                image: 'https://images.unsplash.com/photo-1587735243615-c03c25a3c067?auto=format&fit=crop&w=600&q=80',
-                customizable: false
-            },
-            {
-                id: 'ff-30',
-                name: 'Sweet Corn Cobs (Bhutta)',
-                category: 'Vegetables',
-                unit: '2 pcs Pack',
-                weightGrams: 450,
-                price: 40,
-                stock: 35,
-                outOfStock: false,
-                badge: 'Fresh',
-                veg: true,
-                desc: 'Juicy, sweet corn cobs ideal for boiling, roasting with lemon & masala, or corn chaat.',
-                image: 'https://images.unsplash.com/photo-1551754655-cd27e38d2076?auto=format&fit=crop&w=600&q=80',
-                customizable: false
-            },
-            {
-                id: 'ff-31',
-                name: 'Button Mushrooms',
-                category: 'Vegetables',
-                unit: '200 g Punnet',
-                weightGrams: 200,
-                price: 52,
-                stock: 30,
-                outOfStock: false,
-                badge: 'Farm Pick',
-                veg: true,
-                desc: 'Firm, clean white button mushrooms packed in ventilated punnets for curries and stir-fries.',
-                image: 'https://images.unsplash.com/photo-1504545102780-26774c1bb073?auto=format&fit=crop&w=600&q=80',
-                customizable: false
-            },
-            {
-                id: 'ff-32',
-                name: 'French Beans (Farash Bean)',
-                category: 'Vegetables',
-                unit: '250 g Pack',
-                weightGrams: 250,
-                price: 34,
-                stock: 30,
-                outOfStock: false,
-                badge: 'Fresh',
-                veg: true,
-                desc: 'Tender, crisp green French beans great for stir-fries, mixed veg, and salads.',
-                image: 'https://images.unsplash.com/photo-1567375698348-5d9d5ae99de0?auto=format&fit=crop&w=600&q=80',
-                customizable: false
-            },
-            {
-                id: 'ff-33',
-                name: 'Robusta Bananas',
-                category: 'Fruits',
-                unit: '1 kg (~6–7 pcs)',
-                weightGrams: 1000,
-                price: 54,
-                stock: 50,
-                outOfStock: false,
-                badge: 'Farm Pick',
-                veg: true,
-                desc: 'Naturally ripened, sweet and filling Robusta bananas for breakfast, smoothies, and snacks.',
-                image: 'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=600&q=80',
-                customizable: false
-            },
-            {
-                id: 'ff-34',
-                name: 'Yelakki Baby Bananas',
-                category: 'Fruits',
-                unit: '500 g (~10–12 pcs)',
-                weightGrams: 500,
-                price: 68,
-                stock: 35,
-                outOfStock: false,
-                badge: 'Orchard Fresh',
-                veg: true,
-                desc: 'Aromatic, extra-sweet mini Yelakki bananas prized for rich taste and firm texture.',
-                image: 'https://images.unsplash.com/photo-1603833665858-e61d17a86224?auto=format&fit=crop&w=600&q=80',
-                customizable: false
-            },
-            {
-                id: 'ff-35',
-                name: 'Pomegranate (Anar)',
-                category: 'Fruits',
-                unit: '500 g (~2–3 pcs)',
-                weightGrams: 500,
-                price: 115,
-                stock: 30,
-                outOfStock: false,
-                badge: 'Farm Pick',
-                veg: true,
-                desc: 'Ruby-red, juicy pomegranate arils packed with antioxidants for snacking, bowls, and juice.',
-                image: 'https://images.unsplash.com/photo-1615485500704-8e990f9900f7?auto=format&fit=crop&w=600&q=80',
-                customizable: false
-            },
-            {
-                id: 'ff-36',
-                name: 'Fresh Papaya (Papita)',
-                category: 'Fruits',
-                unit: '1 pc (~800 g–1 kg)',
-                weightGrams: 900,
-                price: 58,
-                stock: 25,
-                outOfStock: false,
-                badge: 'Seasonal',
-                veg: true,
-                desc: 'Sweet, soft, orange-fleshed ripe papaya great for morning fruit bowls and digestion.',
-                image: 'https://images.unsplash.com/photo-1517282009859-f000ec3b26fe?auto=format&fit=crop&w=600&q=80',
-                customizable: false
-            },
-            {
-                id: 'ff-37',
-                name: 'Kiran Watermelon (Tarbooz)',
-                category: 'Fruits',
-                unit: '1 pc (~2–2.5 kg)',
-                weightGrams: 2200,
-                price: 75,
-                stock: 20,
-                outOfStock: false,
-                badge: 'Seasonal',
-                veg: true,
-                desc: 'Crisp, juicy, deep-red watermelon bursting with natural hydration and sweetness.',
-                image: 'https://images.unsplash.com/photo-1563114773-84221bd62daa?auto=format&fit=crop&w=600&q=80',
-                customizable: false
-            },
-            {
-                id: 'ff-38',
-                name: 'Musk Melon (Kharbooja)',
-                category: 'Fruits',
-                unit: '1 pc (~800 g–1 kg)',
-                weightGrams: 900,
-                price: 62,
-                stock: 20,
-                outOfStock: false,
-                badge: 'Seasonal',
-                veg: true,
-                desc: 'Fragrant, sweet musk melon with tender flesh ideal for chilled fruit platters and shakes.',
-                image: 'https://images.unsplash.com/photo-1571575173700-afb949250a50?auto=format&fit=crop&w=600&q=80',
-                customizable: false
-            },
-            {
-                id: 'ff-39',
-                name: 'Green Kiwi',
-                category: 'Fruits',
-                unit: '3 pcs Punnet',
-                weightGrams: 300,
-                price: 95,
-                stock: 30,
-                outOfStock: false,
-                badge: 'Imported',
-                veg: true,
-                desc: 'Tangy-sweet emerald green kiwi rich in Vitamin C and dietary fiber.',
-                image: 'https://images.unsplash.com/photo-1585059895524-72359e06133a?auto=format&fit=crop&w=600&q=80',
-                customizable: false
-            },
-            {
-                id: 'ff-40',
-                name: 'Allahabadi Guava (Amrood)',
-                category: 'Fruits',
-                unit: '500 g (~3–4 pcs)',
-                weightGrams: 500,
-                price: 55,
-                stock: 30,
-                outOfStock: false,
-                badge: 'Farm Pick',
-                veg: true,
-                desc: 'Aromatic, crunchy guavas with sweet-tart flavor—great plain or with chaat masala.',
-                image: 'https://images.unsplash.com/photo-1536511132770-e5058c7e8c46?auto=format&fit=crop&w=600&q=80',
-                customizable: false
-            },
-            {
-                id: 'ff-41',
-                name: 'Fresh Pineapple',
-                category: 'Fruits',
-                unit: '1 pc (~750–900 g)',
-                weightGrams: 800,
-                price: 78,
-                stock: 25,
-                outOfStock: false,
-                badge: 'Orchard Fresh',
-                veg: true,
-                desc: 'Golden-yellow, juicy pineapple with balanced sweet-tangy tropical flavor.',
-                image: 'https://images.unsplash.com/photo-1550258987-190a2d41a8ba?auto=format&fit=crop&w=600&q=80',
-                customizable: false
-            },
-            {
-                id: 'ff-42',
-                name: 'Green Seedless Grapes',
-                category: 'Fruits',
-                unit: '500 g Punnet',
-                weightGrams: 500,
-                price: 85,
-                stock: 30,
-                outOfStock: false,
-                badge: 'Fresh',
-                veg: true,
-                desc: 'Crisp, sweet seedless green grapes packed in convenient punnets for healthy snacking.',
-                image: 'https://images.unsplash.com/photo-1537640538966-79f369143f8f?auto=format&fit=crop&w=600&q=80',
-                customizable: false
-            },
-            {
-                id: 'ff-43',
-                name: 'Sweet Lime (Mosambi)',
-                category: 'Fruits',
-                unit: '1 kg (~5–6 pcs)',
-                weightGrams: 1000,
-                price: 92,
-                stock: 35,
-                outOfStock: false,
-                badge: 'Fresh',
-                veg: true,
-                desc: 'Mild, juice-rich mosambi sweet limes ideal for fresh morning juice and hydration.',
-                image: 'https://images.unsplash.com/photo-1582979512210-99b6a53386f9?auto=format&fit=crop&w=600&q=80',
-                customizable: false
-            },
-            {
-                id: 'ff-44',
-                name: 'Tender Coconut (Nariyal Pani)',
-                category: 'Fruits',
-                unit: '1 pc',
-                weightGrams: 850,
-                price: 65,
-                stock: 35,
-                outOfStock: false,
-                badge: 'Farm Pick',
-                veg: true,
-                desc: 'Naturally refreshing tender coconut filled with sweet electrolyte-rich water and soft malai.',
-                image: 'https://images.unsplash.com/photo-1581006852262-e4307cf6283a?auto=format&fit=crop&w=600&q=80',
-                customizable: false
-            },
-            {
-                id: 'ff-45',
-                name: 'Hass Avocado',
-                category: 'Fruits',
-                unit: '1 pc (~180–220 g)',
-                weightGrams: 200,
-                price: 110,
-                stock: 20,
-                outOfStock: false,
-                badge: 'Exotic',
-                veg: true,
-                desc: 'Creamy, buttery Hass avocado ideal for guacamole, avocado toast, and smoothie bowls.',
-                image: 'https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?auto=format&fit=crop&w=600&q=80',
-                customizable: false
-            }
-        ];
-
         function isProductAvailableForCustomer(item) {
             if (!item) return false;
             return !Boolean(item.outOfStock) && Number(item.stock ?? 0) > 0;
@@ -2236,6 +1515,7 @@
             kitchenUnlocked: false,
             riderUnlocked: false,
             products: [],
+            deletedProductIds: new Set(),
             cart: [],
             orders: [],
             customerLeads: [],
@@ -2846,7 +2126,7 @@
             }
         }
 
-        // --- PRODUCT NORMALIZATION & SUPABASE CLOUD SYNC ---
+        // --- PRODUCT NORMALIZATION & SUPABASE CLOUD SYNC (OPS-DEFINED CATALOGUE ONLY) ---
         function normalizeProductRecord(row) {
             return {
                 id: row.id,
@@ -2898,12 +2178,14 @@
                 console.error('Error fetching products from Supabase:', error.message);
                 const savedProducts = localStorage.getItem('ff_products');
                 state.products = savedProducts
-                    ? JSON.parse(savedProducts).filter(p => p.id !== CLOUD_CONFIG_RECORD_ID).map(normalizeProductRecord)
-                    : JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+                    ? JSON.parse(savedProducts)
+                        .filter(p => p.id !== CLOUD_CONFIG_RECORD_ID && !state.deletedProductIds.has(p.id))
+                        .map(normalizeProductRecord)
+                    : [];
                 return;
             }
 
-            if (data && data.length > 0) {
+            if (Array.isArray(data)) {
                 const cfgRow = data.find(r => r.id === CLOUD_CONFIG_RECORD_ID);
                 if (cfgRow && cfgRow.desc) {
                     try {
@@ -2911,47 +2193,44 @@
                     } catch (e) {}
                 }
 
-                const productRows = data.filter(r => r.id !== CLOUD_CONFIG_RECORD_ID && r.category !== '__SYSTEM__');
-                if (productRows.length > 0) {
-                    state.products = productRows.map(normalizeProductRecord);
-                    localStorage.setItem('ff_products', JSON.stringify(state.products));
-                } else {
-                    state.products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
-                    localStorage.setItem('ff_products', JSON.stringify(state.products));
-                    await supabaseClient
-                        .from('products')
-                        .upsert(state.products.map(toDbProductPayload));
-                }
-            } else {
-                state.products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+                const productRows = data.filter(
+                    r => r.id !== CLOUD_CONFIG_RECORD_ID &&
+                         r.category !== '__SYSTEM__' &&
+                         !state.deletedProductIds.has(r.id)
+                );
+                state.products = productRows.map(normalizeProductRecord);
                 localStorage.setItem('ff_products', JSON.stringify(state.products));
-                await supabaseClient
-                    .from('products')
-                    .upsert(state.products.map(toDbProductPayload));
+            } else {
+                state.products = [];
+                localStorage.setItem('ff_products', JSON.stringify([]));
             }
             refreshAllUI();
         }
 
         async function saveProductToCloud(productObj) {
-            if (!supabaseClient) return;
+            if (!supabaseClient) return false;
             const { error } = await supabaseClient
                 .from('products')
                 .upsert([toDbProductPayload(productObj)]);
             if (error) {
                 console.error('Error saving product to Supabase:', error.message);
                 showToast('Cloud sync failed for product update', 'error');
+                return false;
             }
+            return true;
         }
 
         async function deleteProductFromCloud(productId) {
-            if (!supabaseClient) return;
+            if (!supabaseClient) return { ok: true };
             const { error } = await supabaseClient
                 .from('products')
                 .delete()
                 .eq('id', productId);
             if (error) {
                 console.error('Error deleting product from Supabase:', error.message);
+                return { ok: false, error: error.message };
             }
+            return { ok: true };
         }
 
         async function loadState() {
@@ -2980,13 +2259,13 @@
                     const savedProducts = localStorage.getItem('ff_products');
                     state.products = savedProducts
                         ? JSON.parse(savedProducts).filter(p => p.id !== CLOUD_CONFIG_RECORD_ID).map(normalizeProductRecord)
-                        : JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+                        : [];
                     const savedOrders = localStorage.getItem('ff_orders');
                     if (savedOrders) state.orders = JSON.parse(savedOrders).map(normalizeOrderRecord);
                 }
             } catch (e) {
                 console.warn('State load error:', e);
-                state.products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+                state.products = [];
             }
         }
 
@@ -3467,6 +2746,20 @@
         function renderMenu() {
             const search = document.getElementById('menu-search').value.toLowerCase().trim();
             const container = document.getElementById('menu-sections-container');
+
+            if (state.products.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-16 bg-white rounded-3xl border border-slate-200 px-4">
+                        <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-farm-600 flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="sprout" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="font-extrabold text-base text-slate-900">Fresh Harvest Catalogue Updating</h3>
+                        <p class="text-xs text-slate-500 mt-1 max-w-sm mx-auto">Our OPS team is currently updating today's fresh produce list. Please check back shortly!</p>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
 
             const filtered = state.products.filter(item => {
                 const matchesVeg = !state.vegOnly || (item.badge && (item.badge.toLowerCase().includes('organic') || item.badge.toLowerCase().includes('farm')));
@@ -4788,107 +4081,117 @@
                 });
             });
 
-            const rows = Array.from(itemMap.values()).sort((a, b) => b.totalGrams - a.totalGrams);
+            const aggregatedItems = Array.from(itemMap.values()).sort((a, b) => b.totalGrams - a.totalGrams);
             return {
                 orderDateStr,
                 nextDayDeliveryStr: getNextDaySchedule(orderDateStr + 'T12:00:00').deliveryDateStr,
-                orderCount: matchingOrders.length,
+                ordersCount: matchingOrders.length,
                 totalPacksCount,
                 grandTotalGrams,
-                rows
+                aggregatedItems
             };
         }
 
         function renderProcurementList() {
             const dateInput = document.getElementById('procurement-order-date');
-            const selectedOrderDate = (dateInput && dateInput.value) ? dateInput.value : toLocalDateStr(new Date());
-            const agg = computeDailyProcurementAggregation(selectedOrderDate);
+            const selectedDate = dateInput?.value || toLocalDateStr(new Date());
+            const report = computeDailyProcurementAggregation(selectedDate);
 
             const summaryBar = document.getElementById('procurement-summary-bar');
             summaryBar.innerHTML = `
                 <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200">
                     <span class="text-[11px] font-bold text-emerald-800 block">Orders Cutoff Window</span>
-                    <span class="text-sm font-extrabold text-slate-900 mt-0.5 block">${agg.orderDateStr} (till 23:59 PM)</span>
-                </div>
-                <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200">
-                    <span class="text-[11px] font-bold text-amber-800 block">Target Delivery Date</span>
-                    <span class="text-sm font-extrabold text-slate-900 mt-0.5 block">${agg.nextDayDeliveryStr}</span>
+                    <span class="text-sm font-extrabold text-slate-900 mt-0.5 block">${report.orderDateStr} (till 23:59)</span>
+                    <span class="text-[10px] font-semibold text-farm-700">For Delivery: ${report.nextDayDeliveryStr}</span>
                 </div>
                 <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
-                    <span class="text-[11px] font-bold text-slate-500 block">Active Orders / Total Packs</span>
-                    <span class="text-sm font-extrabold text-slate-900 mt-0.5 block">${agg.orderCount} Orders • ${agg.totalPacksCount} Packs</span>
+                    <span class="text-[11px] font-bold text-slate-500 block">Valid Orders Aggregated</span>
+                    <span class="text-xl font-extrabold text-slate-900 mt-0.5 block">${report.ordersCount} Orders</span>
                 </div>
-                <div class="p-3.5 rounded-2xl bg-slate-900 text-white">
-                    <span class="text-[11px] font-bold text-emerald-400 block">Total Aggregate Weight</span>
-                    <span class="text-lg font-mono font-extrabold text-white mt-0.5 block">${formatWeightDisplay(agg.grandTotalGrams)}</span>
+                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+                    <span class="text-[11px] font-bold text-slate-500 block">Distinct SKUs & Packs</span>
+                    <span class="text-xl font-extrabold text-slate-900 mt-0.5 block">${report.aggregatedItems.length} SKUs / ${report.totalPacksCount} Packs</span>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200">
+                    <span class="text-[11px] font-bold text-amber-800 block">Total Net Sourcing Weight</span>
+                    <span class="text-xl font-extrabold text-amber-950 font-mono mt-0.5 block">${formatWeightDisplay(report.grandTotalGrams)}</span>
                 </div>
             `;
 
             const tbody = document.getElementById('procurement-table-body');
-            if (agg.rows.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="5" class="py-10 text-center text-slate-400 font-semibold">No active orders recorded for ${selectedOrderDate}.</td></tr>`;
+            if (report.aggregatedItems.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="py-10 text-center text-slate-400 font-semibold">No orders placed on ${selectedDate} to aggregate for procurement.</td></tr>`;
                 return;
             }
 
-            tbody.innerHTML = agg.rows.map(r => {
-                const breakdownStr = Object.entries(r.packBreakdown)
-                    .map(([pack, cnt]) => `${cnt} × ${pack}`)
-                    .join(', ');
+            tbody.innerHTML = report.aggregatedItems.map(row => {
+                const breakdownBadges = Object.entries(row.packBreakdown)
+                    .map(([wt, count]) => `<span class="inline-block px-2 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-[11px] font-bold text-slate-700 mr-1">${count} × ${wt}</span>`)
+                    .join('');
+
                 return `
                     <tr class="hover:bg-emerald-50/40 transition">
-                        <td class="py-3.5 px-4 font-extrabold text-slate-900">${r.name}</td>
+                        <td class="py-3.5 px-4 font-extrabold text-slate-900">${row.name}</td>
                         <td class="py-3.5 px-4">
-                            <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold ${r.category === 'Fruits' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-farm-800'}">${r.category}</span>
+                            <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase ${row.category === 'Fruits' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-farm-700'}">${row.category}</span>
                         </td>
-                        <td class="py-3.5 px-4 text-slate-600 font-medium">${breakdownStr}</td>
-                        <td class="py-3.5 px-4 text-right font-mono font-bold text-slate-800">${r.totalPacks}</td>
-                        <td class="py-3.5 px-4 text-right font-mono font-extrabold text-sm text-farm-700">${formatWeightDisplay(r.totalGrams)}</td>
+                        <td class="py-3.5 px-4">${breakdownBadges}</td>
+                        <td class="py-3.5 px-4 text-right font-mono font-bold text-slate-800">${row.totalPacks}</td>
+                        <td class="py-3.5 px-4 text-right font-mono font-extrabold text-sm text-farm-700">${formatWeightDisplay(row.totalGrams)}</td>
                     </tr>
                 `;
             }).join('');
         }
 
         function exportProcurementCSV() {
-            const selectedOrderDate = document.getElementById('procurement-order-date')?.value || toLocalDateStr(new Date());
-            const agg = computeDailyProcurementAggregation(selectedOrderDate);
+            const selectedDate = document.getElementById('procurement-order-date')?.value || toLocalDateStr(new Date());
+            const report = computeDailyProcurementAggregation(selectedDate);
+            if (report.aggregatedItems.length === 0) {
+                showToast('No procurement items to export for selected date.', 'warning');
+                return;
+            }
 
-            const csvRows = [
-                ['Order Date (Cutoff 23:59 PM)', 'Delivery Date', 'Produce Item', 'Category', 'Pack Breakdown', 'Total Packs', 'Aggregate Weight (Grams)', 'Aggregate Weight (Display)']
+            const rows = [
+                ['Order Date (Cutoff 23:59)', 'Next-Day Delivery Date', 'Produce Item', 'Category', 'Pack Breakdown', 'Total Packs', 'Total Weight (Grams)', 'Aggregate Weight (Formatted)']
             ];
-            agg.rows.forEach(r => {
-                const breakdownStr = Object.entries(r.packBreakdown).map(([p, c]) => `${c} x ${p}`).join(' | ');
-                csvRows.push([
-                    agg.orderDateStr,
-                    agg.nextDayDeliveryStr,
-                    `"${r.name.replace(/"/g, '""')}"`,
-                    r.category,
+            report.aggregatedItems.forEach(item => {
+                const breakdownStr = Object.entries(item.packBreakdown).map(([w, c]) => `${c}x${w}`).join(' | ');
+                rows.push([
+                    report.orderDateStr,
+                    report.nextDayDeliveryStr,
+                    `"${item.name.replace(/"/g, '""')}"`,
+                    item.category,
                     `"${breakdownStr}"`,
-                    r.totalPacks,
-                    r.totalGrams,
-                    formatWeightDisplay(r.totalGrams)
+                    item.totalPacks,
+                    item.totalGrams,
+                    formatWeightDisplay(item.totalGrams)
                 ]);
             });
 
-            downloadCSVFile(csvRows, `FarmFresh_Procurement_${agg.orderDateStr}.csv`);
+            downloadCSVFile(rows, `FarmFresh_Procurement_${selectedDate}.csv`);
             showToast('Procurement CSV downloaded!', 'success');
         }
 
         function downloadProcurementPDF() {
-            const selectedOrderDate = document.getElementById('procurement-order-date')?.value || toLocalDateStr(new Date());
-            const agg = computeDailyProcurementAggregation(selectedOrderDate);
+            const selectedDate = document.getElementById('procurement-order-date')?.value || toLocalDateStr(new Date());
+            const report = computeDailyProcurementAggregation(selectedDate);
+            if (report.aggregatedItems.length === 0) {
+                showToast('No procurement items to print for selected date.', 'warning');
+                return;
+            }
 
             const template = document.getElementById('pdf-receipt-template');
             template.classList.remove('hidden');
             template.innerHTML = `
                 <div style="padding: 28px; font-family: 'Plus Jakarta Sans', sans-serif; color: #0f172a; max-width: 720px; margin: auto; background: #fff;">
-                    <div style="border-bottom: 3px solid #16a34a; padding-bottom: 14px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center;">
+                    <div style="border-bottom: 3px solid #16a34a; padding-bottom: 14px; margin-bottom: 18px; display: flex; justify-content: space-between;">
                         <div>
-                            <h1 style="margin: 0; font-size: 20px; font-weight: 800; color: #064e3b;">DAILY MANDI & FARM PROCUREMENT SHEET</h1>
-                            <p style="margin: 4px 0 0; font-size: 12px; color: #64748b;">Orders Placed on ${agg.orderDateStr} (Cutoff 23:59 PM) • Delivery Date: ${agg.nextDayDeliveryStr}</p>
+                            <h1 style="margin: 0; font-size: 20px; font-weight: 800; color: #064e3b;">DAILY AGGREGATE PROCUREMENT SHEET</h1>
+                            <p style="margin: 4px 0 0; font-size: 11px; color: #64748b;">Orders Placed: ${report.orderDateStr} (Cutoff 23:59 PM) • Next-Day Dispatch: ${report.nextDayDeliveryStr}</p>
                         </div>
                         <div style="text-align: right; font-size: 12px;">
-                            <strong>Total Orders: ${agg.orderCount}</strong><br/>
-                            <strong style="color: #15803d; font-size: 14px;">Total Weight: ${formatWeightDisplay(agg.grandTotalGrams)}</strong>
+                            <strong>Total Net Weight: ${formatWeightDisplay(report.grandTotalGrams)}</strong><br/>
+                            <span>Valid Orders: ${report.ordersCount}</span>
                         </div>
                     </div>
                     <table style="width: 100%; border-collapse: collapse; font-size: 12px;">
@@ -4898,15 +4201,15 @@
                                 <th style="padding: 9px; border-bottom: 1px solid #cbd5e1;">Category</th>
                                 <th style="padding: 9px; border-bottom: 1px solid #cbd5e1;">Pack Breakdown</th>
                                 <th style="padding: 9px; border-bottom: 1px solid #cbd5e1; text-align: right;">Packs</th>
-                                <th style="padding: 9px; border-bottom: 1px solid #cbd5e1; text-align: right;">Net Weight</th>
+                                <th style="padding: 9px; border-bottom: 1px solid #cbd5e1; text-align: right;">Aggregate Weight</th>
                             </tr>
                         </thead>
                         <tbody>
-                            ${agg.rows.map(r => `
+                            ${report.aggregatedItems.map(r => `
                                 <tr>
                                     <td style="padding: 9px; border-bottom: 1px solid #e2e8f0; font-weight: 700;">${r.name}</td>
                                     <td style="padding: 9px; border-bottom: 1px solid #e2e8f0;">${r.category}</td>
-                                    <td style="padding: 9px; border-bottom: 1px solid #e2e8f0;">${Object.entries(r.packBreakdown).map(([p, c]) => `${c} × ${p}`).join(', ')}</td>
+                                    <td style="padding: 9px; border-bottom: 1px solid #e2e8f0;">${Object.entries(r.packBreakdown).map(([w, c]) => `${c} × ${w}`).join(', ')}</td>
                                     <td style="padding: 9px; border-bottom: 1px solid #e2e8f0; text-align: right;">${r.totalPacks}</td>
                                     <td style="padding: 9px; border-bottom: 1px solid #e2e8f0; text-align: right; font-weight: 800; color: #15803d;">${formatWeightDisplay(r.totalGrams)}</td>
                                 </tr>
@@ -4918,7 +4221,7 @@
 
             html2pdf().set({
                 margin: 10,
-                filename: `FarmFresh_Procurement_${agg.orderDateStr}.pdf`,
+                filename: `FarmFresh_Procurement_${selectedDate}.pdf`,
                 image: { type: 'jpeg', quality: 0.98 },
                 html2canvas: { scale: 2 },
                 jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
@@ -4929,178 +4232,193 @@
         }
 
         // --- DAILY MIS REPORT ---
-        function getMisFilteredOrders() {
-            const mode = document.getElementById('mis-date-mode')?.value || 'ORDER_DATE';
-            const dateVal = document.getElementById('mis-selected-date')?.value || toLocalDateStr(new Date());
-            return {
-                mode,
-                dateVal,
-                orders: state.orders.filter(o => mode === 'DELIVERY_DATE' ? o.deliveryDate === dateVal : o.orderDate === dateVal)
-            };
-        }
-
         function renderDailyMIS() {
-            const { orders } = getMisFilteredOrders();
-            const activeOrders = orders.filter(o => o.status !== 'CANCELLED');
-            const cancelledOrders = orders.filter(o => o.status === 'CANCELLED');
-            const deliveredOrders = orders.filter(o => o.status === 'DELIVERED');
+            const mode = document.getElementById('mis-date-mode')?.value || 'ORDER_DATE';
+            const selectedDate = document.getElementById('mis-selected-date')?.value || toLocalDateStr(new Date());
 
-            const grossSales = activeOrders.reduce((s, o) => s + Number(o.totals.total || 0), 0);
-            const totalDiscounts = activeOrders.reduce((s, o) => s + Number(o.totals.discountAmount || 0), 0);
-            const avgOrderValue = activeOrders.length > 0 ? Math.round(grossSales / activeOrders.length) : 0;
-            const totalGrams = activeOrders.reduce((s, o) => s + o.items.reduce((is, i) => is + (resolveCartItemWeightGrams(i) * i.qty), 0), 0);
+            const ordersForDay = state.orders.filter(o =>
+                mode === 'ORDER_DATE' ? o.orderDate === selectedDate : o.deliveryDate === selectedDate
+            );
+
+            const validOrders = ordersForDay.filter(o => o.status !== 'CANCELLED');
+            const cancelledOrders = ordersForDay.filter(o => o.status === 'CANCELLED');
+            const deliveredOrders = ordersForDay.filter(o => o.status === 'DELIVERED');
+
+            const grossSales = validOrders.reduce((s, o) => s + Number(o.totals.total || 0), 0);
+            const totalDiscount = validOrders.reduce((s, o) => s + Number(o.totals.discountAmount || 0), 0);
+            const totalDeliveryFees = validOrders.reduce((s, o) => s + Number(o.totals.delivery || 0), 0);
+            const avgOrderValue = validOrders.length > 0 ? Math.round(grossSales / validOrders.length) : 0;
+            const totalNetWeightGrams = validOrders.reduce((s, o) =>
+                s + o.items.reduce((is, it) => is + (resolveCartItemWeightGrams(it) * it.qty), 0), 0
+            );
 
             document.getElementById('mis-kpi-cards').innerHTML = `
                 <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
-                    <span class="text-[10px] font-bold uppercase text-slate-500 block">Total Orders</span>
-                    <span class="text-xl font-extrabold text-slate-900 mt-0.5 block">${orders.length}</span>
+                    <span class="text-[10px] font-bold text-slate-500 uppercase block">Total Orders</span>
+                    <span class="text-xl font-extrabold text-slate-900 mt-1 block">${ordersForDay.length}</span>
+                    <span class="text-[10px] text-emerald-700 font-bold">${validOrders.length} Valid • ${cancelledOrders.length} Cancelled</span>
                 </div>
                 <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200">
-                    <span class="text-[10px] font-bold uppercase text-emerald-700 block">Active Orders</span>
-                    <span class="text-xl font-extrabold text-farm-700 mt-0.5 block">${activeOrders.length}</span>
+                    <span class="text-[10px] font-bold text-emerald-800 uppercase block">Net Revenue</span>
+                    <span class="text-xl font-extrabold text-farm-700 font-mono mt-1 block">₹${grossSales}</span>
+                    <span class="text-[10px] text-emerald-700 font-semibold">Incl. ₹${totalDeliveryFees} delivery</span>
                 </div>
-                <div class="p-3.5 rounded-2xl bg-blue-50 border border-blue-200">
-                    <span class="text-[10px] font-bold uppercase text-blue-700 block">Delivered</span>
-                    <span class="text-xl font-extrabold text-blue-700 mt-0.5 block">${deliveredOrders.length}</span>
-                </div>
-                <div class="p-3.5 rounded-2xl bg-red-50 border border-red-200">
-                    <span class="text-[10px] font-bold uppercase text-red-700 block">Cancelled</span>
-                    <span class="text-xl font-extrabold text-red-600 mt-0.5 block">${cancelledOrders.length}</span>
+                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+                    <span class="text-[10px] font-bold text-slate-500 uppercase block">Avg Basket Size</span>
+                    <span class="text-xl font-extrabold text-slate-900 font-mono mt-1 block">₹${avgOrderValue}</span>
                 </div>
                 <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200">
-                    <span class="text-[10px] font-bold uppercase text-amber-800 block">Avg Order Value</span>
-                    <span class="text-xl font-mono font-extrabold text-amber-900 mt-0.5 block">₹${avgOrderValue}</span>
+                    <span class="text-[10px] font-bold text-amber-800 uppercase block">Total Volume</span>
+                    <span class="text-xl font-extrabold text-amber-950 font-mono mt-1 block">${formatWeightDisplay(totalNetWeightGrams)}</span>
                 </div>
-                <div class="p-3.5 rounded-2xl bg-slate-900 text-white">
-                    <span class="text-[10px] font-bold uppercase text-emerald-400 block">Net Revenue / Wt</span>
-                    <span class="text-lg font-mono font-extrabold text-white mt-0.5 block">₹${grossSales}</span>
-                    <span class="text-[10px] text-slate-300">${formatWeightDisplay(totalGrams)}</span>
+                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+                    <span class="text-[10px] font-bold text-slate-500 uppercase block">Promo Discounts</span>
+                    <span class="text-xl font-extrabold text-slate-900 font-mono mt-1 block">₹${totalDiscount}</span>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-blue-50 border border-blue-200">
+                    <span class="text-[10px] font-bold text-blue-800 uppercase block">Delivered Rate</span>
+                    <span class="text-xl font-extrabold text-blue-900 mt-1 block">${deliveredOrders.length} / ${validOrders.length}</span>
                 </div>
             `;
 
-            const slotContainer = document.getElementById('mis-slot-breakdown');
-            slotContainer.innerHTML = DELIVERY_SLOTS.map(slot => {
-                const slotOrders = activeOrders.filter(o => o.deliverySlot === slot);
+            const slotHtml = DELIVERY_SLOTS.map(slot => {
+                const slotOrders = validOrders.filter(o => o.deliverySlot === slot);
                 const slotRev = slotOrders.reduce((s, o) => s + o.totals.total, 0);
-                const slotWt = slotOrders.reduce((s, o) => s + o.items.reduce((is, i) => is + (resolveCartItemWeightGrams(i) * i.qty), 0), 0);
-                const pct = activeOrders.length > 0 ? Math.round((slotOrders.length / activeOrders.length) * 100) : 0;
+                const slotWt = slotOrders.reduce((s, o) => s + o.items.reduce((is, it) => is + (resolveCartItemWeightGrams(it) * it.qty), 0), 0);
+                const pct = validOrders.length > 0 ? Math.round((slotOrders.length / validOrders.length) * 100) : 0;
 
                 return `
                     <div class="bg-white p-3 rounded-xl border border-slate-200">
                         <div class="flex items-center justify-between font-bold text-slate-800 mb-1">
                             <span>${slot}</span>
-                            <span>${slotOrders.length} Orders (${pct}%) • ₹${slotRev} • ${formatWeightDisplay(slotWt)}</span>
+                            <span>${slotOrders.length} Orders (${pct}%) • ₹${slotRev}</span>
                         </div>
-                        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-1">
                             <div class="h-full bg-farm-600 rounded-full" style="width: ${pct}%"></div>
                         </div>
+                        <span class="text-[10px] text-slate-500 font-mono">Slot Load Weight: ${formatWeightDisplay(slotWt)}</span>
                     </div>
                 `;
             }).join('');
+            document.getElementById('mis-slot-breakdown').innerHTML = slotHtml;
 
-            const upiOrders = activeOrders.filter(o => o.paymentMethod === 'UPI');
-            const codOrders = activeOrders.filter(o => o.paymentMethod === 'COD');
-            const upiTotal = upiOrders.reduce((s, o) => s + o.totals.total, 0);
-            const codTotal = codOrders.reduce((s, o) => s + o.totals.total, 0);
+            const upiOrders = validOrders.filter(o => o.paymentMethod === 'UPI');
+            const codOrders = validOrders.filter(o => o.paymentMethod === 'COD');
+            const upiSum = upiOrders.reduce((s, o) => s + o.totals.total, 0);
+            const codSum = codOrders.reduce((s, o) => s + o.totals.total, 0);
+
+            const statusCounts = ['PREPARING', 'READY', 'OUT_FOR_DELIVERY', 'DELIVERED', 'CANCELLED'].map(st => ({
+                status: st,
+                count: ordersForDay.filter(o => o.status === st).length
+            }));
 
             document.getElementById('mis-payment-status-breakdown').innerHTML = `
-                <div class="bg-white p-3 rounded-xl border border-slate-200 flex items-center justify-between">
-                    <div>
-                        <span class="font-extrabold text-slate-900 block">Prepaid UPI Orders</span>
-                        <span class="text-[11px] text-slate-500">${upiOrders.length} orders settled digitally</span>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div class="bg-white p-3 rounded-xl border border-slate-200">
+                        <span class="text-[10px] font-extrabold uppercase text-farm-700 block">Prepaid UPI</span>
+                        <span class="text-base font-extrabold text-slate-900 font-mono">₹${upiSum}</span>
+                        <span class="text-[10px] text-slate-500 block">${upiOrders.length} Orders</span>
                     </div>
-                    <span class="font-mono font-extrabold text-sm text-farm-700">₹${upiTotal}</span>
+                    <div class="bg-white p-3 rounded-xl border border-slate-200">
+                        <span class="text-[10px] font-extrabold uppercase text-amber-700 block">Cash on Delivery</span>
+                        <span class="text-base font-extrabold text-slate-900 font-mono">₹${codSum}</span>
+                        <span class="text-[10px] text-slate-500 block">${codOrders.length} Orders</span>
+                    </div>
                 </div>
-                <div class="bg-white p-3 rounded-xl border border-slate-200 flex items-center justify-between">
-                    <div>
-                        <span class="font-extrabold text-slate-900 block">Cash on Delivery (COD)</span>
-                        <span class="text-[11px] text-slate-500">${codOrders.length} orders payable at doorstep</span>
-                    </div>
-                    <span class="font-mono font-extrabold text-sm text-amber-700">₹${codTotal}</span>
-                </div>
-                <div class="bg-white p-3 rounded-xl border border-slate-200 flex items-center justify-between">
-                    <div>
-                        <span class="font-extrabold text-slate-900 block">Promotional Discounts Granted</span>
-                        <span class="text-[11px] text-slate-500">Harvest promo savings</span>
-                    </div>
-                    <span class="font-mono font-extrabold text-sm text-emerald-700">-₹${totalDiscounts}</span>
+                <div class="bg-white p-3 rounded-xl border border-slate-200 flex flex-wrap gap-2">
+                    ${statusCounts.map(sc => `
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-[11px] font-bold text-slate-800">
+                            ${sc.status.replace(/_/g, ' ')}: <strong>${sc.count}</strong>
+                        </span>
+                    `).join('')}
                 </div>
             `;
 
             const tbody = document.getElementById('mis-orders-table-body');
-            if (orders.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-slate-400 font-semibold">No orders recorded for this date selection.</td></tr>`;
+            if (ordersForDay.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-slate-400 font-semibold">No orders recorded for ${selectedDate}.</td></tr>`;
                 return;
             }
 
-            tbody.innerHTML = orders.map(o => {
-                const wt = o.items.reduce((s, i) => s + (resolveCartItemWeightGrams(i) * i.qty), 0);
+            tbody.innerHTML = ordersForDay.map(o => {
+                const netWt = o.items.reduce((s, i) => s + (resolveCartItemWeightGrams(i) * i.qty), 0);
                 return `
                     <tr class="hover:bg-slate-50">
                         <td class="py-3 px-3 font-mono font-extrabold text-slate-900">#${o.id}</td>
                         <td class="py-3 px-3 text-slate-600">${new Date(o.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</td>
-                        <td class="py-3 px-3 font-bold text-slate-800">${o.deliveryDate}<span class="block text-[10px] text-farm-700">${o.deliverySlot}</span></td>
+                        <td class="py-3 px-3 font-semibold text-slate-800">${o.deliveryDate} <span class="block text-[10px] text-farm-700">${o.deliverySlot}</span></td>
                         <td class="py-3 px-3"><strong>${o.customer.name}</strong><span class="block text-[10px] text-slate-500">${o.customer.phone}</span></td>
-                        <td class="py-3 px-3 text-right font-mono font-bold text-slate-700">${formatWeightDisplay(wt)}</td>
+                        <td class="py-3 px-3 text-right font-mono font-bold text-slate-700">${formatWeightDisplay(netWt)}</td>
                         <td class="py-3 px-3 font-bold">${o.paymentMethod}</td>
                         <td class="py-3 px-3 text-right font-mono font-extrabold text-slate-900">₹${o.totals.total}</td>
-                        <td class="py-3 px-3"><span class="px-2 py-0.5 rounded text-[10px] font-extrabold bg-slate-100 text-slate-800">${o.status}</span></td>
+                        <td class="py-3 px-3">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-extrabold ${o.status === 'CANCELLED' ? 'bg-red-100 text-red-700' : o.status === 'DELIVERED' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}">${o.status}</span>
+                        </td>
                     </tr>
                 `;
             }).join('');
         }
 
         function exportMisCSV() {
-            const { dateVal, orders } = getMisFilteredOrders();
-            const csvRows = [
-                ['Order ID', 'Order Date', 'Order Timestamp', 'Delivery Date', 'Delivery Slot', 'Customer Name', 'Phone', 'Address', 'Net Weight (g)', 'Subtotal', 'Discount', 'Packaging/GST', 'Delivery Fee', 'Grand Total', 'Payment Mode', 'Status']
+            const mode = document.getElementById('mis-date-mode')?.value || 'ORDER_DATE';
+            const selectedDate = document.getElementById('mis-selected-date')?.value || toLocalDateStr(new Date());
+            const ordersForDay = state.orders.filter(o =>
+                mode === 'ORDER_DATE' ? o.orderDate === selectedDate : o.deliveryDate === selectedDate
+            );
+
+            if (ordersForDay.length === 0) {
+                showToast('No MIS records to export for selected date.', 'warning');
+                return;
+            }
+
+            const rows = [
+                ['Order ID', 'Order Placed Timestamp', 'Order Date', 'Delivery Date', 'Delivery Slot', 'Customer Name', 'Phone', 'Address', 'Total Weight', 'Payment Method', 'Subtotal', 'Discount', 'Delivery Fee', 'Grand Total', 'Status', 'Refund Status']
             ];
-            orders.forEach(o => {
-                const wt = o.items.reduce((s, i) => s + (resolveCartItemWeightGrams(i) * i.qty), 0);
-                csvRows.push([
+            ordersForDay.forEach(o => {
+                const netWt = o.items.reduce((s, i) => s + (resolveCartItemWeightGrams(i) * i.qty), 0);
+                rows.push([
                     o.id,
-                    o.orderDate,
                     o.createdAt,
+                    o.orderDate,
                     o.deliveryDate,
                     o.deliverySlot,
-                    `"${(o.customer.name || '').replace(/"/g, '""')}"`,
+                    `"${o.customer.name.replace(/"/g, '""')}"`,
                     o.customer.phone,
-                    `"${(o.customer.address || '').replace(/"/g, '""')}"`,
-                    wt,
+                    `"${o.customer.address.replace(/"/g, '""')}"`,
+                    formatWeightDisplay(netWt),
+                    o.paymentMethod,
                     o.totals.subtotal,
                     o.totals.discountAmount || 0,
-                    o.totals.gst,
-                    o.totals.delivery,
+                    o.totals.delivery || 0,
                     o.totals.total,
-                    o.paymentMethod,
-                    o.status
+                    o.status,
+                    `"${(o.refundStatus || '').replace(/"/g, '""')}"`
                 ]);
             });
-            downloadCSVFile(csvRows, `FarmFresh_Daily_MIS_${dateVal}.csv`);
-            showToast('Daily MIS CSV exported!', 'success');
+
+            downloadCSVFile(rows, `FarmFresh_Daily_MIS_${selectedDate}.csv`);
+            showToast('Daily MIS CSV downloaded!', 'success');
         }
 
         function downloadCSVFile(rowsArray, filename) {
-            const csvContent = rowsArray.map(r => r.join(',')).join('\n');
-            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = filename;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
+            const csvContent = 'data:text/csv;charset=utf-8,' + rowsArray.map(e => e.join(',')).join('\n');
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement('a');
+            link.setAttribute('href', encodedUri);
+            link.setAttribute('download', filename);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
         }
 
-        // --- CATALOG MANAGER (WITH PACKAGE WEIGHT, RATE, STOCK, OUT-OF-STOCK & DELETE) ---
+        // --- CATALOG & INVENTORY MANAGER (INCLUDING PKG WEIGHT FIELD & PERMANENT SUPABASE DELETE) ---
         function handleNewProductPhotoUpload(event) {
             const file = event.target.files[0];
             if (!file) return;
             const reader = new FileReader();
             reader.onload = (e) => {
                 state.newProductPhotoBase64 = e.target.result;
-                document.getElementById('new-prod-preview').src = e.target.result;
+                document.getElementById('new-prod-preview').src = state.newProductPhotoBase64;
             };
             reader.readAsDataURL(file);
         }
@@ -5109,203 +4427,225 @@
             event.preventDefault();
             const name = document.getElementById('new-prod-name').value.trim();
             const category = document.getElementById('new-prod-category').value;
-            const unit = document.getElementById('new-prod-unit').value.trim();
+            const unit = document.getElementById('new-prod-unit').value.trim() || '1 kg';
             const price = Number(document.getElementById('new-prod-price').value);
             const stock = Number(document.getElementById('new-prod-stock').value);
             const badge = document.getElementById('new-prod-badge').value.trim();
-            const imageUrlInput = document.getElementById('new-prod-image-url').value.trim();
-            const desc = document.getElementById('new-prod-desc').value.trim();
+            const urlImg = document.getElementById('new-prod-image-url').value.trim();
+            const desc = document.getElementById('new-prod-desc').value.trim() || `Freshly harvested ${name} sourced directly from partner farms.`;
 
-            if (!name || !unit || price <= 0) {
-                showToast('Please enter valid Name, Unit, and Rate.', 'error');
-                return;
-            }
+            const finalImage = state.newProductPhotoBase64 || urlImg || 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80';
+            const parsedWeight = parseWeightGramsFromText(unit) || 1000;
 
-            const finalImage = state.newProductPhotoBase64 || imageUrlInput || 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80';
-            const weightGrams = parseWeightGramsFromText(unit) || 1000;
-
-            const newItem = {
+            const newProd = {
                 id: 'ff-' + Date.now(),
                 name,
                 category,
                 unit,
-                weightGrams,
+                weightGrams: parsedWeight,
                 price,
                 stock,
                 outOfStock: stock <= 0,
-                badge: badge || 'Fresh',
+                badge,
                 veg: true,
-                desc: desc || `Farm-direct ${name} (${unit}) harvested fresh for next-day doorstep delivery.`,
+                desc,
                 image: finalImage,
                 customizable: false
             };
 
-            state.products.unshift(newItem);
+            state.products.unshift(newProd);
             state.newProductPhotoBase64 = '';
             document.getElementById('add-product-form').reset();
             document.getElementById('new-prod-preview').src = 'https://placehold.co/100x100/15803d/ffffff?text=Preview';
             saveState();
 
-            await saveProductToCloud(newItem);
-
+            await saveProductToCloud(newProd);
             refreshAllUI();
-            showToast(`${name} added to ${category} catalog & synced to cloud!`, 'success');
+            showToast(`${name} added to storefront & synced!`, 'success');
         }
 
         function renderKdsStockList() {
-            document.getElementById('kds-catalog-count').textContent = `${state.products.length} Items`;
             const container = document.getElementById('kds-stock-list');
+            document.getElementById('kds-catalog-count').textContent = `${state.products.length} Items`;
+
+            if (state.products.length === 0) {
+                container.innerHTML = `
+                    <div class="py-10 text-center text-slate-500 text-xs font-semibold">
+                        No articles in catalogue yet. Use the Catalog Builder above to add your first fruit or vegetable.
+                    </div>
+                `;
+                return;
+            }
+
             container.innerHTML = state.products.map(item => {
-                const isOos = Boolean(item.outOfStock) || Number(item.stock) <= 0;
-                const pkgWeightVal = Number(item.weightGrams || parseWeightGramsFromText(item.unit) || 1000);
+                const isOOS = !isProductAvailableForCustomer(item);
                 return `
-                    <div class="py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3 ${isOos ? 'bg-red-50/40 px-2 rounded-2xl' : ''}">
-                        <div class="flex items-center gap-3">
-                            <img src="${item.image}" class="w-12 h-12 rounded-xl object-cover border border-slate-200 ${isOos ? 'grayscale' : ''}" onerror="this.src='https://placehold.co/100x100/15803d/ffffff?text=FF'">
-                            <div>
+                    <div class="py-3.5 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <img src="${item.image}" alt="${item.name}" class="w-12 h-12 rounded-xl object-cover border border-slate-200 shrink-0 ${isOOS ? 'grayscale' : ''}" onerror="this.src='https://placehold.co/100x100/15803d/ffffff?text=Item'">
+                            <div class="min-w-0">
                                 <div class="flex items-center gap-2">
-                                    <span class="font-extrabold text-sm text-slate-900">${item.name}</span>
-                                    ${isOos ? `<span class="px-2 py-0.5 rounded bg-red-600 text-white text-[10px] font-extrabold uppercase">Out of Stock</span>` : ''}
+                                    <h4 class="font-extrabold text-xs sm:text-sm text-slate-900 truncate">${item.name}</h4>
+                                    <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${item.category === 'Fruits' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-farm-700'}">${item.category}</span>
                                 </div>
-                                <span class="text-xs text-slate-500">${item.category} • Unit Label: ${item.unit || '1 Pack'}</span>
+                                <p class="text-[11px] text-slate-500 truncate">${item.unit} • ${item.badge || 'Standard'}</p>
                             </div>
                         </div>
 
                         <div class="flex flex-wrap items-center gap-2 sm:gap-3">
-                            <div class="flex items-center gap-1.5 bg-slate-50 px-2.5 py-1.5 rounded-xl border border-slate-200">
-                                <span class="text-[11px] font-bold text-slate-500">Rate ₹:</span>
-                                <input type="number" min="1" value="${item.price}" onchange="updateProductPrice('${item.id}', this.value)" class="w-16 font-mono text-xs font-extrabold text-slate-900 bg-white border border-slate-200 rounded-lg px-2 py-1 text-right focus:outline-none focus:border-farm-600">
+                            <div class="flex items-center gap-1 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1">
+                                <span class="text-[10px] font-bold text-slate-500">Rate ₹</span>
+                                <input type="number" min="1" value="${item.price}" onchange="updateProductRate('${item.id}', this.value)" class="w-16 font-mono font-extrabold text-xs text-slate-900 bg-transparent focus:outline-none text-right">
                             </div>
 
-                            <div class="flex items-center gap-1.5 bg-slate-50 px-2.5 py-1.5 rounded-xl border border-slate-200">
-                                <span class="text-[11px] font-bold text-slate-500">Stock:</span>
-                                <input type="number" min="0" value="${item.stock}" onchange="updateProductStock('${item.id}', this.value)" class="w-16 font-mono text-xs font-extrabold text-slate-900 bg-white border border-slate-200 rounded-lg px-2 py-1 text-right focus:outline-none focus:border-farm-600">
+                            <div class="flex items-center gap-1 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1">
+                                <span class="text-[10px] font-bold text-slate-500">Pkg Wt</span>
+                                <input type="text" value="${item.unit || '1 kg'}" onchange="updateProductPkgWeight('${item.id}', this.value)" class="w-24 font-mono font-extrabold text-xs text-slate-900 bg-transparent focus:outline-none text-right" placeholder="e.g. 500 g">
                             </div>
 
-                            <div class="flex items-center gap-1.5 bg-slate-50 px-2.5 py-1.5 rounded-xl border border-slate-200">
-                                <span class="text-[11px] font-bold text-slate-500">Pkg Wt (g):</span>
-                                <input type="number" min="1" step="1" value="${pkgWeightVal}" onchange="updateProductPkgWeight('${item.id}', this.value)" class="w-20 font-mono text-xs font-extrabold text-slate-900 bg-white border border-slate-200 rounded-lg px-2 py-1 text-right focus:outline-none focus:border-farm-600">
+                            <div class="flex items-center gap-1 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1">
+                                <span class="text-[10px] font-bold text-slate-500">Stock</span>
+                                <input type="number" min="0" value="${item.stock}" onchange="updateProductStockQty('${item.id}', this.value)" class="w-14 font-mono font-extrabold text-xs text-slate-900 bg-transparent focus:outline-none text-right">
                             </div>
 
-                            <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border ${isOos ? 'bg-red-100 border-red-300 text-red-800' : 'bg-emerald-50 border-emerald-200 text-emerald-800'} text-xs font-extrabold cursor-pointer">
-                                <input type="checkbox" ${isOos ? 'checked' : ''} onchange="toggleProductOutOfStock('${item.id}', this.checked)" class="accent-red-600 w-3.5 h-3.5">
-                                <span>Out of Stock</span>
-                            </label>
+                            <button onclick="toggleItemOutOfStock('${item.id}')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border transition ${
+                                isOOS
+                                ? 'bg-red-600 text-white border-red-600'
+                                : 'bg-emerald-50 text-farm-700 border-emerald-200 hover:bg-emerald-100'
+                            }">
+                                ${isOOS ? 'Out of Stock (Tap to Restock)' : 'In Stock'}
+                            </button>
 
-                            <button onclick="deleteProductItem('${item.id}')" class="p-2 rounded-xl text-slate-400 hover:text-red-600 hover:bg-red-50 transition" title="Delete Product">
+                            <button type="button" onclick="deleteProductItem('${item.id}')" class="p-1.5 rounded-xl text-slate-400 hover:text-red-600 hover:bg-red-50 transition" title="Delete Product Permanently">
                                 <i data-lucide="trash-2" class="w-4 h-4"></i>
                             </button>
                         </div>
                     </div>
                 `;
             }).join('');
+            lucide.createIcons();
         }
 
-        async function updateProductPrice(id, val) {
-            const p = state.products.find(x => x.id === id);
-            if (!p) return;
-            const num = Math.max(1, Number(val) || 1);
-            p.price = num;
+        async function updateProductRate(id, newVal) {
+            const prod = state.products.find(p => p.id === id);
+            if (!prod) return;
+            prod.price = Math.max(1, Number(newVal) || prod.price);
             saveState();
-            await saveProductToCloud(p);
+            await saveProductToCloud(prod);
             refreshAllUI();
-            showToast(`Updated ${p.name} rate to ₹${num}`, 'success');
+            showToast(`Updated ${prod.name} rate to ₹${prod.price}`, 'success');
         }
 
-        async function updateProductStock(id, val) {
-            const p = state.products.find(x => x.id === id);
-            if (!p) return;
-            const num = Math.max(0, Number(val) || 0);
-            p.stock = num;
-            p.outOfStock = (num === 0);
+        async function updateProductPkgWeight(id, newUnitVal) {
+            const prod = state.products.find(p => p.id === id);
+            if (!prod) return;
+            const trimmed = String(newUnitVal || '').trim();
+            if (!trimmed) return;
+            prod.unit = trimmed;
+            const parsedGrams = parseWeightGramsFromText(trimmed);
+            if (parsedGrams > 0) {
+                prod.weightGrams = parsedGrams;
+            }
             saveState();
-            await saveProductToCloud(p);
+            await saveProductToCloud(prod);
             refreshAllUI();
-            showToast(`Updated ${p.name} stock to ${num} packs`, 'success');
+            showToast(`Updated ${prod.name} package weight to ${prod.unit}`, 'success');
         }
 
-        async function updateProductPkgWeight(id, val) {
-            const p = state.products.find(x => x.id === id);
-            if (!p) return;
-            const grams = Math.max(1, Math.round(Number(val) || 1000));
-            p.weightGrams = grams;
-            p.unit = formatWeightDisplay(grams);
+        async function updateProductStockQty(id, newVal) {
+            const prod = state.products.find(p => p.id === id);
+            if (!prod) return;
+            prod.stock = Math.max(0, Number(newVal) || 0);
+            prod.outOfStock = prod.stock === 0;
             saveState();
-            await saveProductToCloud(p);
+            await saveProductToCloud(prod);
             refreshAllUI();
-            showToast(`Updated ${p.name} package weight to ${formatWeightDisplay(grams)}`, 'success');
+            showToast(`Updated ${prod.name} stock to ${prod.stock}`, 'success');
         }
 
-        async function toggleProductOutOfStock(id, checked) {
-            const p = state.products.find(x => x.id === id);
-            if (!p) return;
-            p.outOfStock = Boolean(checked);
-            if (!p.outOfStock && Number(p.stock) <= 0) p.stock = 10;
+        async function toggleItemOutOfStock(id) {
+            const prod = state.products.find(p => p.id === id);
+            if (!prod) return;
+            if (!isProductAvailableForCustomer(prod)) {
+                prod.outOfStock = false;
+                if (Number(prod.stock) <= 0) prod.stock = 15;
+            } else {
+                prod.outOfStock = true;
+            }
             saveState();
-            await saveProductToCloud(p);
+            await saveProductToCloud(prod);
             refreshAllUI();
-            showToast(`${p.name} marked ${p.outOfStock ? 'OUT OF STOCK' : 'IN STOCK'}`, p.outOfStock ? 'warning' : 'success');
+            showToast(`${prod.name} marked ${prod.outOfStock ? 'OUT OF STOCK' : 'IN STOCK'}`, 'info');
         }
 
         async function deleteProductItem(id) {
-            const idx = state.products.findIndex(x => x.id === id);
-            if (idx === -1) return;
-            const name = state.products[idx].name;
-            state.products.splice(idx, 1);
+            const target = state.products.find(p => p.id === id);
+            if (!target) return;
+
+            state.deletedProductIds.add(id);
+
+            const dbResult = await deleteProductFromCloud(id);
+            if (!dbResult.ok) {
+                state.deletedProductIds.delete(id);
+                showToast(`Failed to delete "${target.name}" from Supabase: ${dbResult.error || 'Database error'}`, 'error');
+                return;
+            }
+
+            state.products = state.products.filter(p => p.id !== id);
+            state.cart = state.cart.filter(c => c.itemId !== id);
             saveState();
-            await deleteProductFromCloud(id);
             refreshAllUI();
-            showToast(`Removed ${name} from catalog`, 'warning');
+            showToast(`"${target.name}" deleted permanently from catalogue & Supabase.`, 'warning');
         }
 
-        // --- SETTINGS TAB (UPI, COD, PINS, MIN ORDER, PROMO, LEAD POP-UP & ZONE A/B) ---
+        // --- SETTINGS TAB (UPI, COD, PINS, MIN ORDER, PROMO, STORE HUB, ZONE A/B, LEAD POP-UP FLYER) ---
         function populateSettingsTab() {
-            document.getElementById('cfg-upi-id').value = state.config.upiId || 'farmfresh@upi';
-            document.getElementById('cfg-upi-name').value = state.config.upiName || 'Farm Fresh Produce';
+            document.getElementById('cfg-upi-id').value = state.config.upiId || '';
+            document.getElementById('cfg-upi-name').value = state.config.upiName || '';
             document.getElementById('cfg-cod-enabled').checked = state.config.codEnabled !== false;
-            document.getElementById('cfg-kds-pin').value = state.config.kdsPin;
-            document.getElementById('cfg-rider-pin').value = state.config.riderPin;
-            document.getElementById('cfg-min-order-amount').value = Number(state.config.minOrderAmount ?? 199);
+            document.getElementById('cfg-kds-pin').value = state.config.kdsPin || '1234';
+            document.getElementById('cfg-rider-pin').value = state.config.riderPin || '5678';
+            document.getElementById('cfg-min-order-amount').value = state.config.minOrderAmount ?? 199;
             document.getElementById('cfg-promo-enabled').checked = Boolean(state.config.promoEnabled);
-            document.getElementById('cfg-promo-code').value = (state.config.promoCode || 'FRESH15').toUpperCase();
-            document.getElementById('cfg-promo-percent').value = Number(state.config.promoPercent ?? 15);
+            document.getElementById('cfg-promo-code').value = state.config.promoCode || 'FRESH15';
+            document.getElementById('cfg-promo-percent').value = state.config.promoPercent ?? 15;
+            document.getElementById('cfg-store-label').value = state.config.storeLabel || '';
+            document.getElementById('cfg-store-lat').value = state.config.storeLat;
+            document.getElementById('cfg-store-lng').value = state.config.storeLng;
+            document.getElementById('cfg-within-3km-enabled').checked = Boolean(state.config.within3kmEnabled);
+            document.getElementById('cfg-zone-a-limit-km').value = state.config.zoneALimitKm ?? 3.0;
+            document.getElementById('cfg-within-3km-fee').value = state.config.within3kmFee ?? 0;
+            document.getElementById('cfg-beyond-3km-enabled').checked = Boolean(state.config.beyond3kmEnabled);
+            document.getElementById('cfg-zone-b-calc-fee').checked = state.config.zoneBCalcFee !== false;
+            document.getElementById('cfg-beyond-3km-per-km').value = state.config.beyond3kmPerKmCharge ?? 15;
 
-            // Populate Lead Pop-up & Flyer settings
+            // Populate Customer Lead Pop-Up & Advertising Flyer Controls
             const leadEnabled = state.config.leadPopupEnabled !== false;
-            const leadEnabledCheckbox = document.getElementById('cfg-lead-popup-enabled');
+            const leadToggleEl = document.getElementById('cfg-lead-popup-enabled');
             const leadStatusLabel = document.getElementById('cfg-lead-popup-status-label');
-            if (leadEnabledCheckbox) leadEnabledCheckbox.checked = leadEnabled;
+            if (leadToggleEl) leadToggleEl.checked = leadEnabled;
             if (leadStatusLabel) {
                 leadStatusLabel.textContent = leadEnabled ? 'ENABLED (Shows on storefront)' : 'DISABLED (Hidden from storefront)';
                 leadStatusLabel.className = leadEnabled ? 'text-[10px] font-bold text-emerald-700' : 'text-[10px] font-bold text-red-600';
             }
 
-            const flyerSrc = state.config.leadFlyerImage || '';
-            updateSettingsFlyerPreview(flyerSrc);
-            const flyerUrlInput = document.getElementById('cfg-lead-flyer-url');
-            if (flyerUrlInput) {
-                flyerUrlInput.value = flyerSrc.startsWith('data:') ? '' : flyerSrc;
+            const flyerImg = state.config.leadFlyerImage || '';
+            const urlInput = document.getElementById('cfg-lead-flyer-url');
+            if (urlInput) {
+                urlInput.value = flyerImg.startsWith('data:') ? '' : flyerImg;
             }
+            updateSettingsFlyerPreview(flyerImg);
+
             const badgeInput = document.getElementById('cfg-lead-badge');
             const titleInput = document.getElementById('cfg-lead-title');
-            const subtitleInput = document.getElementById('cfg-lead-subtitle');
+            const subInput = document.getElementById('cfg-lead-subtitle');
             const ctaInput = document.getElementById('cfg-lead-cta');
             if (badgeInput) badgeInput.value = state.config.leadBadgeText || DEFAULT_LEAD_POPUP_CONFIG.leadBadgeText;
             if (titleInput) titleInput.value = state.config.leadTitleText || DEFAULT_LEAD_POPUP_CONFIG.leadTitleText;
-            if (subtitleInput) subtitleInput.value = state.config.leadSubtitleText || DEFAULT_LEAD_POPUP_CONFIG.leadSubtitleText;
+            if (subInput) subInput.value = state.config.leadSubtitleText || DEFAULT_LEAD_POPUP_CONFIG.leadSubtitleText;
             if (ctaInput) ctaInput.value = state.config.leadCtaText || DEFAULT_LEAD_POPUP_CONFIG.leadCtaText;
 
-            document.getElementById('cfg-store-label').value = state.config.storeLabel;
-            document.getElementById('cfg-store-lat').value = state.config.storeLat;
-            document.getElementById('cfg-store-lng').value = state.config.storeLng;
-            document.getElementById('cfg-zone-a-limit-km').value = Number(state.config.zoneALimitKm ?? 3.0);
-            document.getElementById('cfg-within-3km-enabled').checked = state.config.within3kmEnabled;
-            document.getElementById('cfg-within-3km-fee').value = state.config.within3kmFee;
-            document.getElementById('cfg-beyond-3km-enabled').checked = state.config.beyond3kmEnabled;
-            document.getElementById('cfg-zone-b-calc-fee').checked = state.config.zoneBCalcFee !== false;
-            document.getElementById('cfg-beyond-3km-per-km').value = state.config.beyond3kmPerKmCharge;
-
-            setTimeout(() => initOrRefreshKdsStoreMap(), 60);
+            setTimeout(() => initOrRefreshKdsStoreMap(), 40);
         }
 
         async function saveUpiConfig() {
@@ -5314,60 +4654,88 @@
             const codEnabled = document.getElementById('cfg-cod-enabled').checked;
 
             if (!upiId || !upiId.includes('@')) {
-                showToast('Please enter a valid UPI ID (e.g. store@upi)', 'error');
+                showToast('Please enter a valid UPI ID (e.g. farmfresh@upi)', 'error');
                 return;
             }
             state.config.upiId = upiId;
             state.config.upiName = upiName || 'Farm Fresh Produce';
-            state.config.codEnabled = Boolean(codEnabled);
+            state.config.codEnabled = codEnabled;
             saveState();
             await saveConfigToCloud();
             updateCodAvailabilityUI();
-            showToast(`UPI ID (${upiId}) & COD (${state.config.codEnabled ? 'ON' : 'OFF'}) saved & synced!`, 'success');
+            showToast(`UPI (${upiId}) & COD (${codEnabled ? 'ON' : 'OFF'}) synced!`, 'success');
         }
 
         async function savePortalPinsConfig() {
             const kPin = document.getElementById('cfg-kds-pin').value.trim();
             const rPin = document.getElementById('cfg-rider-pin').value.trim();
-            const minOrder = Math.max(0, Number(document.getElementById('cfg-min-order-amount').value) || 0);
+            const minAmt = Math.max(0, Number(document.getElementById('cfg-min-order-amount').value) || 0);
             const promoEnabled = document.getElementById('cfg-promo-enabled').checked;
             const promoCode = (document.getElementById('cfg-promo-code').value.trim() || 'FRESH15').toUpperCase();
             const promoPercent = Math.min(100, Math.max(0, Number(document.getElementById('cfg-promo-percent').value) || 0));
 
             if (!/^\d{4}$/.test(kPin) || !/^\d{4}$/.test(rPin)) {
-                showToast('Both PINs must be 4 digits.', 'error');
+                showToast('PINs must be exactly 4 digits.', 'error');
                 return;
             }
             state.config.kdsPin = kPin;
             state.config.riderPin = rPin;
-            state.config.minOrderAmount = minOrder;
-            state.config.promoEnabled = Boolean(promoEnabled);
+            state.config.minOrderAmount = minAmt;
+            state.config.promoEnabled = promoEnabled;
             state.config.promoCode = promoCode;
             state.config.promoPercent = promoPercent;
-            if (!state.config.promoEnabled) {
-                state.appliedPromoCode = '';
-            }
+
             saveState();
             await saveConfigToCloud();
             refreshAllUI();
-            showToast('PINs, Min Order & Discount Coupon settings saved & synced!', 'success');
+            showToast(`Saved PINs, Min Order (₹${minAmt}) & Promo (${promoEnabled ? promoCode + ' ' + promoPercent + '%' : 'OFF'})!`, 'success');
         }
 
         async function saveDeliveryZoneConfig() {
-            state.config.storeLabel = document.getElementById('cfg-store-label').value.trim() || 'Store Hub';
-            state.config.storeLat = Number(document.getElementById('cfg-store-lat').value) || 28.6315;
-            state.config.storeLng = Number(document.getElementById('cfg-store-lng').value) || 77.2167;
-            state.config.zoneALimitKm = Math.max(0.1, Number(document.getElementById('cfg-zone-a-limit-km').value) || 3.0);
-            state.config.within3kmEnabled = document.getElementById('cfg-within-3km-enabled').checked;
-            state.config.within3kmFee = Math.max(0, Number(document.getElementById('cfg-within-3km-fee').value) || 0);
-            state.config.beyond3kmEnabled = document.getElementById('cfg-beyond-3km-enabled').checked;
-            state.config.zoneBCalcFee = document.getElementById('cfg-zone-b-calc-fee').checked;
-            state.config.beyond3kmPerKmCharge = Math.max(0, Number(document.getElementById('cfg-beyond-3km-per-km').value) || 0);
+            const storeLat = Number(document.getElementById('cfg-store-lat').value);
+            const storeLng = Number(document.getElementById('cfg-store-lng').value);
+            const storeLabel = document.getElementById('cfg-store-label').value.trim();
+            const zoneALimitKm = Math.max(0.1, Number(document.getElementById('cfg-zone-a-limit-km').value) || 3.0);
+            const within3kmEnabled = document.getElementById('cfg-within-3km-enabled').checked;
+            const within3kmFee = Math.max(0, Number(document.getElementById('cfg-within-3km-fee').value) || 0);
+            const beyond3kmEnabled = document.getElementById('cfg-beyond-3km-enabled').checked;
+            const zoneBCalcFee = document.getElementById('cfg-zone-b-calc-fee').checked;
+            const beyond3kmPerKmCharge = Math.max(0, Number(document.getElementById('cfg-beyond-3km-per-km').value) || 0);
+
+            if (Number.isNaN(storeLat) || Number.isNaN(storeLng)) {
+                showToast('Invalid Store Hub coordinates.', 'error');
+                return;
+            }
+
+            state.config.storeLabel = storeLabel || 'Store Hub';
+            state.config.storeLat = Number(storeLat.toFixed(5));
+            state.config.storeLng = Number(storeLng.toFixed(5));
+            state.config.zoneALimitKm = zoneALimitKm;
+            state.config.within3kmEnabled = within3kmEnabled;
+            state.config.within3kmFee = within3kmFee;
+            state.config.beyond3kmEnabled = beyond3kmEnabled;
+            state.config.zoneBCalcFee = zoneBCalcFee;
+            state.config.beyond3kmPerKmCharge = beyond3kmPerKmCharge;
+
             saveState();
             await saveConfigToCloud();
             initOrRefreshKdsStoreMap();
             refreshAllUI();
-            showToast('Store Hub & Zone A / Zone B settings saved & synced!', 'success');
+            showToast(`Saved Store Hub & Zone A (${zoneALimitKm} km) / Zone B settings!`, 'success');
+        }
+
+        function captureStoreHubGPS() {
+            if (!navigator.geolocation) {
+                showToast('Geolocation not supported.', 'error');
+                return;
+            }
+            navigator.geolocation.getCurrentPosition((pos) => {
+                document.getElementById('cfg-store-lat').value = pos.coords.latitude.toFixed(5);
+                document.getElementById('cfg-store-lng').value = pos.coords.longitude.toFixed(5);
+                saveDeliveryZoneConfig();
+            }, () => {
+                showToast('Unable to capture Store GPS.', 'error');
+            });
         }
 
         function initOrRefreshKdsStoreMap() {
@@ -5380,48 +4748,36 @@
             if (!kdsStoreMap) {
                 kdsStoreMap = L.map('kds-store-map').setView([sLat, sLng], 12);
                 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap' }).addTo(kdsStoreMap);
-                kdsStoreMarker = L.marker([sLat, sLng], { draggable: true }).addTo(kdsStoreMap).bindPopup('Base Store Hub');
-                kdsRadiusCircle = L.circle([sLat, sLng], { radius: radiusMeters, color: '#16a34a', fillColor: '#22c55e', fillOpacity: 0.14, weight: 2 }).addTo(kdsStoreMap);
+                kdsStoreMarker = L.marker([sLat, sLng], { draggable: true }).addTo(kdsStoreMap).bindPopup('Store Hub');
+                kdsRadiusCircle = L.circle([sLat, sLng], { radius: radiusMeters, color: '#16a34a', fillColor: '#22c55e', fillOpacity: 0.14 }).addTo(kdsStoreMap);
 
                 kdsStoreMarker.on('dragend', () => {
-                    const pos = kdsStoreMarker.getLatLng();
-                    document.getElementById('cfg-store-lat').value = pos.lat.toFixed(5);
-                    document.getElementById('cfg-store-lng').value = pos.lng.toFixed(5);
+                    const p = kdsStoreMarker.getLatLng();
+                    document.getElementById('cfg-store-lat').value = p.lat.toFixed(5);
+                    document.getElementById('cfg-store-lng').value = p.lng.toFixed(5);
                     saveDeliveryZoneConfig();
                 });
             } else {
                 kdsStoreMarker.setLatLng([sLat, sLng]);
                 kdsRadiusCircle.setLatLng([sLat, sLng]).setRadius(radiusMeters);
-                kdsStoreMap.setView([sLat, sLng]);
+                kdsStoreMap.setView([sLat, sLng], kdsStoreMap.getZoom());
                 kdsStoreMap.invalidateSize();
             }
         }
 
-        function captureStoreHubGPS() {
-            if (!navigator.geolocation) return;
-            navigator.geolocation.getCurrentPosition((pos) => {
-                document.getElementById('cfg-store-lat').value = pos.coords.latitude.toFixed(5);
-                document.getElementById('cfg-store-lng').value = pos.coords.longitude.toFixed(5);
-                saveDeliveryZoneConfig();
-            }, () => showToast('Unable to read store GPS.', 'error'));
-        }
-
-        // --- RIDER PORTAL WITH ACTIVE DELIVERIES & COMPLETED/IN-PROCESS LOG ---
+        // --- RIDER PORTAL & LOGS ---
         function switchRiderTab(tab) {
             state.riderTab = tab;
-            const activeSec = document.getElementById('rider-active-section');
-            const logSec = document.getElementById('rider-log-section');
+            document.getElementById('rider-active-section').classList.toggle('hidden', tab !== 'active');
+            document.getElementById('rider-log-section').classList.toggle('hidden', tab !== 'log');
+
             const activeBtn = document.getElementById('rider-tab-active');
             const logBtn = document.getElementById('rider-tab-log');
 
             if (tab === 'active') {
-                activeSec.classList.remove('hidden');
-                logSec.classList.add('hidden');
                 activeBtn.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-amber-600 text-white transition shadow-sm';
                 logBtn.className = 'px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition';
             } else {
-                activeSec.classList.add('hidden');
-                logSec.classList.remove('hidden');
                 activeBtn.className = 'px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition';
                 logBtn.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-amber-600 text-white transition shadow-sm';
             }
@@ -5429,110 +4785,91 @@
         }
 
         function renderRiderPortal() {
-            const completed = state.orders.filter(o => o.status === 'DELIVERED').length;
-            document.getElementById('rider-completed-count').textContent = completed;
+            const completedCount = state.orders.filter(o => o.status === 'DELIVERED').length;
+            document.getElementById('rider-completed-count').textContent = completedCount;
 
-            const activeDeliveries = state.orders.filter(o => ['READY', 'OUT_FOR_DELIVERY'].includes(o.status));
-            const grid = document.getElementById('rider-orders-grid');
+            if (state.riderTab === 'active') {
+                const grid = document.getElementById('rider-orders-grid');
+                const activeDeliveries = state.orders.filter(o => ['READY', 'OUT_FOR_DELIVERY'].includes(o.status));
 
-            if (activeDeliveries.length === 0) {
-                grid.innerHTML = `<div class="col-span-full text-center py-12 bg-white rounded-3xl border border-slate-200 text-slate-500 font-bold text-sm">No active dispatches right now. Packed slot orders will appear here.</div>`;
-            } else {
+                if (activeDeliveries.length === 0) {
+                    grid.innerHTML = `<div class="col-span-full text-center py-12 bg-white rounded-3xl border border-slate-200 text-slate-500 font-bold text-sm">No active dispatches in queue.</div>`;
+                    return;
+                }
+
                 grid.innerHTML = activeDeliveries.map(order => `
-                    <div class="bg-white rounded-3xl border-2 ${order.status === 'OUT_FOR_DELIVERY' ? 'border-blue-500 shadow-lg' : 'border-amber-400'} p-5 flex flex-col justify-between">
+                    <div class="bg-white rounded-3xl border-2 ${order.status === 'OUT_FOR_DELIVERY' ? 'border-blue-500 shadow-lg' : 'border-amber-400'} p-5 flex flex-col justify-between space-y-4">
                         <div>
                             <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-                                <span class="font-mono font-extrabold text-base text-slate-900">#${order.id}</span>
-                                <span class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold ${order.status === 'OUT_FOR_DELIVERY' ? 'bg-blue-100 text-blue-800' : 'bg-amber-100 text-amber-800'}">
-                                    ${order.status === 'READY' ? 'READY FOR PICKUP' : 'EN ROUTE'}
+                                <div>
+                                    <span class="font-mono font-extrabold text-base text-slate-900">#${order.id}</span>
+                                    <span class="text-[11px] font-bold text-farm-700 block">${order.deliveryDate} • ${order.deliverySlot}</span>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold ${order.status === 'OUT_FOR_DELIVERY' ? 'bg-blue-100 text-blue-700' : 'bg-amber-100 text-amber-800'}">
+                                    ${order.status === 'OUT_FOR_DELIVERY' ? 'En Route' : 'Packed at Hub'}
                                 </span>
                             </div>
 
-                            <div class="mt-2.5 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] font-extrabold text-amber-900 flex items-center justify-between">
-                                <span>Slot: ${order.deliverySlot}</span>
-                                <span>${order.deliveryDate}</span>
+                            <div class="mt-3 text-xs space-y-1">
+                                <p class="font-extrabold text-slate-900 text-sm">${order.customer.name}</p>
+                                <p class="text-slate-600">${order.customer.address}</p>
+                                <p class="font-mono text-[11px] text-slate-500">${order.customer.phone} • ${order.customer.distanceKm} km</p>
                             </div>
 
-                            <div class="mt-3 space-y-1.5 text-xs">
-                                <div class="font-extrabold text-sm text-slate-900">${order.customer.name}</div>
-                                <div class="text-slate-600">${order.customer.address}</div>
-                                <div class="text-farm-700 font-bold">Distance: ${order.customer.distanceKm} km</div>
+                            <div class="mt-3 p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between text-xs">
+                                <span class="font-bold text-slate-600">${order.paymentMethod === 'COD' ? 'Collect Cash (COD)' : 'Prepaid via UPI'}</span>
+                                <span class="font-mono font-extrabold text-sm ${order.paymentMethod === 'COD' ? 'text-amber-700' : 'text-emerald-700'}">₹${order.totals.total}</span>
                             </div>
                         </div>
 
-                        <div class="mt-5 pt-3 border-t border-slate-100 space-y-2.5">
-                            <div class="flex items-center justify-between text-xs">
-                                <span class="text-slate-500">Collect Amount:</span>
-                                <span class="font-extrabold text-sm ${order.paymentMethod === 'COD' ? 'text-red-600' : 'text-emerald-600'}">
-                                    ${order.paymentMethod === 'COD' ? `₹${order.totals.total} (CASH)` : '₹0 (PREPAID UPI)'}
-                                </span>
-                            </div>
+                        <div class="flex flex-col gap-2">
+                            <a href="https://www.google.com/maps/dir/?api=1&destination=${order.customer.lat},${order.customer.lng}" target="_blank" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition">
+                                <i data-lucide="navigation" class="w-3.5 h-3.5 text-harvest-400"></i> Navigate in Google Maps
+                            </a>
 
-                            <div class="grid grid-cols-2 gap-2">
-                                <a href="https://www.google.com/maps/dir/?api=1&destination=${order.customer.lat},${order.customer.lng}" target="_blank" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs flex items-center justify-center gap-1.5 transition">
-                                    <i data-lucide="navigation" class="w-3.5 h-3.5 text-blue-600"></i> Navigate
-                                </a>
-
-                                ${order.status === 'READY' ? `
-                                    <button onclick="updateOrderStatus('${order.id}', 'OUT_FOR_DELIVERY')" class="py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs transition">
-                                        Start Delivery
-                                    </button>
-                                ` : `
-                                    <button onclick="updateOrderStatus('${order.id}', 'DELIVERED')" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs transition">
-                                        Mark Delivered
-                                    </button>
-                                `}
-                            </div>
+                            ${order.status === 'READY' ? `
+                                <button onclick="updateOrderStatus('${order.id}', 'OUT_FOR_DELIVERY')" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs transition">
+                                    Pick Up & Start Delivery
+                                </button>
+                            ` : `
+                                <button onclick="updateOrderStatus('${order.id}', 'DELIVERED')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs transition">
+                                    Mark Delivered to Customer
+                                </button>
+                            `}
                         </div>
                     </div>
                 `).join('');
-            }
-
-            const logOrders = state.orders.filter(o => ['READY', 'OUT_FOR_DELIVERY', 'DELIVERED'].includes(o.status));
-            const logList = document.getElementById('rider-log-list');
-            if (logList) {
-                if (logOrders.length === 0) {
-                    logList.innerHTML = `<div class="py-8 text-center text-xs text-slate-400 font-semibold">No completed or in-process deliveries logged yet.</div>`;
+            } else {
+                const logList = document.getElementById('rider-log-list');
+                const relevantLogs = state.orders.filter(o => ['READY', 'OUT_FOR_DELIVERY', 'DELIVERED'].includes(o.status));
+                if (relevantLogs.length === 0) {
+                    logList.innerHTML = `<p class="py-8 text-center text-xs text-slate-400 font-semibold">No delivery log entries yet.</p>`;
                 } else {
-                    logList.innerHTML = logOrders.map(order => `
-                        <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    logList.innerHTML = relevantLogs.map(o => `
+                        <div class="py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
                             <div>
-                                <div class="flex items-center gap-2">
-                                    <span class="font-mono font-extrabold text-xs text-slate-900">#${order.id}</span>
-                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${
-                                        order.status === 'DELIVERED'
-                                            ? 'bg-emerald-100 text-emerald-700'
-                                            : order.status === 'OUT_FOR_DELIVERY'
-                                                ? 'bg-blue-100 text-blue-700'
-                                                : 'bg-amber-100 text-amber-800'
-                                    }">${order.status === 'DELIVERED' ? 'COMPLETED' : 'IN PROCESS (' + order.status.replace(/_/g, ' ') + ')'}</span>
-                                </div>
-                                <p class="text-xs text-slate-700 font-bold mt-0.5">${order.customer.name} • ${order.customer.address}</p>
-                                <span class="text-[11px] text-slate-500">Slot: ${order.deliveryDate} (${order.deliverySlot}) • ${order.customer.distanceKm} km</span>
+                                <span class="font-mono font-extrabold text-slate-900">#${o.id}</span> • <strong>${o.customer.name}</strong>
+                                <span class="block text-[11px] text-slate-500">${o.deliveryDate} (${o.deliverySlot}) • ${o.customer.address}</span>
                             </div>
-                            <div class="text-left sm:text-right">
-                                <span class="font-mono font-extrabold text-xs text-slate-900 block">₹${order.totals.total}</span>
-                                <span class="text-[10px] font-bold ${order.paymentMethod === 'COD' ? 'text-amber-700' : 'text-emerald-700'}">${order.paymentMethod}</span>
+                            <div class="text-right">
+                                <span class="px-2 py-0.5 rounded text-[10px] font-extrabold ${o.status === 'DELIVERED' ? 'bg-emerald-100 text-emerald-700' : 'bg-blue-100 text-blue-700'}">${o.status.replace(/_/g, ' ')}</span>
+                                <span class="block font-mono font-bold text-slate-900 mt-0.5">₹${o.totals.total} (${o.paymentMethod})</span>
                             </div>
                         </div>
                     `).join('');
                 }
             }
-
             lucide.createIcons();
         }
 
         function toggleAdvtMute() {
-            const video = document.getElementById('farm-fresh-advt-video');
+            const vid = document.getElementById('farm-fresh-advt-video');
             const btn = document.getElementById('advt-mute-btn');
-            if (!video || !btn) return;
-            video.muted = !video.muted;
-            if (video.muted) {
-                btn.innerHTML = `<i data-lucide="volume-x" class="w-3.5 h-3.5 text-harvest-400"></i><span>Unmute Ad</span>`;
-            } else {
-                video.play().catch(() => {});
-                btn.innerHTML = `<i data-lucide="volume-2" class="w-3.5 h-3.5 text-emerald-400"></i><span>Mute Ad</span>`;
-            }
+            if (!vid) return;
+            vid.muted = !vid.muted;
+            btn.innerHTML = vid.muted
+                ? `<i data-lucide="volume-x" class="w-3.5 h-3.5 text-harvest-400"></i><span>Unmute Ad</span>`
+                : `<i data-lucide="volume-2" class="w-3.5 h-3.5 text-emerald-400"></i><span>Mute Ad</span>`;
             lucide.createIcons();
         }
 
@@ -5540,16 +4877,21 @@
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
             const colors = {
-                success: 'bg-slate-900 text-white border-l-4 border-emerald-500',
-                error: 'bg-red-600 text-white border-l-4 border-white',
-                warning: 'bg-amber-500 text-slate-950 border-l-4 border-slate-900',
-                info: 'bg-slate-800 text-white border-l-4 border-blue-400'
+                success: 'bg-emerald-900 text-white border-emerald-700',
+                error: 'bg-red-900 text-white border-red-700',
+                warning: 'bg-amber-900 text-white border-amber-700',
+                info: 'bg-slate-900 text-white border-slate-700'
             };
-            toast.className = `${colors[type] || colors.info} px-4 py-3 rounded-2xl shadow-xl text-xs font-bold flex items-center gap-2.5 pointer-events-auto transition-all duration-300`;
+            toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-xs font-bold flex items-center gap-2 transition-all transform translate-y-2 opacity-0 ${colors[type] || colors.info}`;
             toast.innerHTML = `<span>${message}</span>`;
             container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
             setTimeout(() => {
-                toast.style.opacity = '0';
+                toast.classList.add('opacity-0', 'translate-y-2');
                 setTimeout(() => toast.remove(), 300);
             }, 3200);
         }
