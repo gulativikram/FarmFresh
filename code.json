@@ -1,0 +1,25 @@
+{
+  "name": "Farm Fresh | Fresh Produce & Live Store Ops",
+  "short_name": "Farm Fresh",
+  "description": "Next-Day Farm-to-Doorstep Delivery • Wholesale Mandi Rates",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f8faf7",
+  "theme_color": "#064e3b",
+  "icons": [
+    {
+      "src": "Farm Fresh Logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "Farm Fresh Logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
