@@ -82,9 +82,6 @@
         .animate-fly-banner { animation: fly-in-banner 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
         .no-scrollbar::-webkit-scrollbar { display: none; }
-        .drag-item { transition: transform 0.15s ease, opacity 0.15s ease; }
-        .drag-item.dragging { opacity: 0.45; background: #f0fdf4; border-radius: 0.75rem; }
-        .drag-item.drag-over { border-top: 3px solid #16a34a !important; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
         /* Prevent iOS Safari auto-zoom on input focus */
@@ -981,25 +978,6 @@
                             </div>
                         </div>
 
-                        <div class="p-4 rounded-2xl bg-emerald-50/50 border border-emerald-200 space-y-2.5">
-                            <div class="flex items-center justify-between">
-                                <span class="text-[11px] font-extrabold uppercase tracking-wider text-farm-800">Multi-Hub Network</span>
-                                <span id="cfg-hubs-count" class="px-2 py-0.5 rounded-full bg-white text-farm-700 text-[10px] font-extrabold border border-emerald-200">1 Hub</span>
-                            </div>
-                            <p class="text-[10px] text-slate-600">Add additional dark stores/hubs. Orders auto-tag to the nearest hub by GPS.</p>
-                            <div id="cfg-hubs-list" class="space-y-2 max-h-48 overflow-y-auto"></div>
-                            <div class="pt-2 border-t border-emerald-200/70 space-y-2">
-                                <input id="new-hub-label" type="text" placeholder="New Hub Name (e.g. Dwarka Hub)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold bg-white">
-                                <div class="grid grid-cols-2 gap-2">
-                                    <input id="new-hub-lat" type="number" step="0.00001" placeholder="Lat (e.g. 28.5921)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 font-mono text-xs bg-white">
-                                    <input id="new-hub-lng" type="number" step="0.00001" placeholder="Lng (e.g. 77.0460)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 font-mono text-xs bg-white">
-                                </div>
-                                <button type="button" onclick="addNewHub()" class="w-full py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition flex items-center justify-center gap-1.5">
-                                    <i data-lucide="plus-circle" class="w-3.5 h-3.5 text-harvest-400"></i> Add Delivery Hub
-                                </button>
-                            </div>
-                        </div>
-
                         <div class="p-4 rounded-2xl border-2 border-emerald-200 bg-emerald-50/40 space-y-2.5">
                             <div class="flex items-center justify-between">
                                 <div>
@@ -1660,10 +1638,6 @@
                 beyond3kmEnabled: true,
                 zoneBCalcFee: true,
                 beyond3kmPerKmCharge: 15,
-                productDisplayOrder: [],
-                hubs: [
-                    { id: 'HUB-1', label: 'Connaught Place Hub, New Delhi', lat: 28.6315, lng: 77.2167 }
-                ],
                 ...DEFAULT_LEAD_POPUP_CONFIG
             },
             customerLocation: {
@@ -2198,12 +2172,6 @@
             if (remoteCfg.leadTitleText !== undefined) state.config.leadTitleText = String(remoteCfg.leadTitleText || '');
             if (remoteCfg.leadSubtitleText !== undefined) state.config.leadSubtitleText = String(remoteCfg.leadSubtitleText || '');
             if (remoteCfg.leadCtaText !== undefined) state.config.leadCtaText = String(remoteCfg.leadCtaText || '');
-            if (Array.isArray(remoteCfg.productDisplayOrder)) {
-                state.config.productDisplayOrder = remoteCfg.productDisplayOrder;
-            }
-            if (Array.isArray(remoteCfg.hubs) && remoteCfg.hubs.length > 0) {
-                state.config.hubs = remoteCfg.hubs;
-            }
             saveState();
             applyLeadPopupUI();
             updateContactPhoneUI();
@@ -2484,14 +2452,6 @@
                     cleanNotes = cleanNotes.replace(dateMatch[0], '').trim();
                 }
             }
-            let extractedHub = row.assigned_hub || row.assignedHub || customerObj.assignedHub || '';
-            if (!extractedHub && typeof cleanNotes === 'string') {
-                const hubMatch = cleanNotes.match(/\[HUB:([^\]]+)\]/);
-                if (hubMatch) {
-                    extractedHub = hubMatch[1].trim();
-                    cleanNotes = cleanNotes.replace(hubMatch[0], '').trim();
-                }
-            }
 
             customerObj.notes = cleanNotes;
 
@@ -2501,7 +2461,6 @@
                 orderDate: row.order_date || row.orderDate || sched.orderDateStr,
                 deliveryDate: extractedDate || sched.deliveryDateStr,
                 deliverySlot: extractedSlot || DELIVERY_SLOTS[0],
-                assignedHub: extractedHub || (getActiveHubs()[0]?.label || 'Main Hub'),
                 customer: customerObj,
                 items: row.items || [],
                 totals: row.totals || { subtotal: 0, discountAmount: 0, gst: 0, delivery: 0, total: 0 },
@@ -2539,7 +2498,7 @@
 
         async function saveOrderToCloud(orderObj) {
             if (!supabaseClient) return;
-            const encodedNotes = `${orderObj.customer.notes || ''} [DATE:${orderObj.deliveryDate}] [SLOT:${orderObj.deliverySlot}] [HUB:${orderObj.assignedHub || ''}]`.trim();
+            const encodedNotes = `${orderObj.customer.notes || ''} [DATE:${orderObj.deliveryDate}] [SLOT:${orderObj.deliverySlot}]`.trim();
 
             const { error } = await supabaseClient
                 .from('orders')
@@ -2965,17 +2924,6 @@
             `;
         }
 
-        function getSortedProducts(list) {
-            const order = Array.isArray(state.config.productDisplayOrder) ? state.config.productDisplayOrder : [];
-            if (order.length === 0) return list;
-            const rankMap = new Map(order.map((id, idx) => [String(id), idx]));
-            return [...list].sort((a, b) => {
-                const rankA = rankMap.has(String(a.id)) ? rankMap.get(String(a.id)) : 999999;
-                const rankB = rankMap.has(String(b.id)) ? rankMap.get(String(b.id)) : 999999;
-                return rankA - rankB;
-            });
-        }
-
         function renderMenu() {
             const search = document.getElementById('menu-search').value.toLowerCase().trim();
             const container = document.getElementById('menu-sections-container');
@@ -2994,7 +2942,7 @@
                 return;
             }
 
-            const filtered = getSortedProducts(state.products).filter(item => {
+            const filtered = state.products.filter(item => {
                 const matchesVeg = !state.vegOnly || (item.badge && (item.badge.toLowerCase().includes('organic') || item.badge.toLowerCase().includes('farm')));
                 const matchesSearch = !search || item.name.toLowerCase().includes(search) || (item.desc && item.desc.toLowerCase().includes(search));
                 return matchesVeg && matchesSearch;
@@ -3248,104 +3196,13 @@
             return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
         }
 
-        function getActiveHubs() {
-            if (Array.isArray(state.config.hubs) && state.config.hubs.length > 0) {
-                return state.config.hubs;
-            }
-            return [{
-                id: 'HUB-1',
-                label: state.config.storeLabel || 'Main Hub',
-                lat: Number(state.config.storeLat) || 28.6315,
-                lng: Number(state.config.storeLng) || 77.2167
-            }];
-        }
-
-        function findNearestHub(customerLat, customerLng) {
-            const hubs = getActiveHubs();
-            let nearest = hubs[0];
-            let minDist = Infinity;
-
-            for (const hub of hubs) {
-                const dist = calculateHaversineKm(Number(hub.lat), Number(hub.lng), Number(customerLat), Number(customerLng));
-                if (dist < minDist) {
-                    minDist = dist;
-                    nearest = hub;
-                }
-            }
-            return { hub: nearest, distanceKm: Number(minDist.toFixed(2)) };
-        }
-
-        function renderHubsList() {
-            const listEl = document.getElementById('cfg-hubs-list');
-            const countEl = document.getElementById('cfg-hubs-count');
-            const hubs = getActiveHubs();
-            if (countEl) countEl.textContent = `${hubs.length} Hub${hubs.length > 1 ? 's' : ''}`;
-            if (!listEl) return;
-
-            listEl.innerHTML = hubs.map((h) => `
-                <div class="p-2 rounded-xl bg-white border border-emerald-200 flex items-center justify-between gap-2 text-xs">
-                    <div class="min-w-0">
-                        <span class="font-extrabold text-slate-900 block truncate">${h.label}</span>
-                        <span class="text-[10px] font-mono text-slate-500">${h.id} • ${Number(h.lat).toFixed(4)}, ${Number(h.lng).toFixed(4)}</span>
-                    </div>
-                    ${hubs.length > 1 ? `
-                        <button type="button" onclick="removeHub('${h.id}')" class="p-1 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition" title="Remove Hub">
-                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                        </button>
-                    ` : `<span class="text-[10px] font-bold text-emerald-700 px-1.5 py-0.5 bg-emerald-50 rounded">Primary</span>`}
-                </div>
-            `).join('');
-            lucide.createIcons();
-        }
-
-        async function addNewHub() {
-            const label = document.getElementById('new-hub-label')?.value.trim();
-            const lat = Number(document.getElementById('new-hub-lat')?.value);
-            const lng = Number(document.getElementById('new-hub-lng')?.value);
-            if (!label || Number.isNaN(lat) || Number.isNaN(lng)) {
-                showToast('Enter valid Hub Name, Latitude, and Longitude.', 'error');
-                return;
-            }
-            if (!Array.isArray(state.config.hubs) || state.config.hubs.length === 0) {
-                state.config.hubs = getActiveHubs();
-            }
-            state.config.hubs.push({
-                id: 'HUB-' + (Date.now().toString().slice(-4)),
-                label,
-                lat,
-                lng
-            });
-            document.getElementById('new-hub-label').value = '';
-            document.getElementById('new-hub-lat').value = '';
-            document.getElementById('new-hub-lng').value = '';
-            saveState();
-            await saveConfigToCloud();
-            renderHubsList();
-            initOrRefreshKdsStoreMap();
-            refreshAllUI();
-            showToast(`Added delivery hub: ${label}`, 'success');
-        }
-
-        async function removeHub(hubId) {
-            const hubs = getActiveHubs();
-            if (hubs.length <= 1) {
-                showToast('At least one active hub is required.', 'warning');
-                return;
-            }
-            state.config.hubs = hubs.filter(h => h.id !== hubId);
-            saveState();
-            await saveConfigToCloud();
-            renderHubsList();
-            initOrRefreshKdsStoreMap();
-            refreshAllUI();
-            showToast('Hub removed and synced.', 'info');
-        }
-
         function evaluateDeliveryZone() {
-            const { hub: nearestHub, distanceKm: distKm } = findNearestHub(
+            const distKm = Number(calculateHaversineKm(
+                Number(state.config.storeLat),
+                Number(state.config.storeLng),
                 Number(state.customerLocation.lat),
                 Number(state.customerLocation.lng)
-            );
+            ).toFixed(2));
             const zoneALimitKm = Number(state.config.zoneALimitKm ?? 3.0) || 3.0;
             const isWithinZoneA = distKm <= zoneALimitKm;
             const zoneBCalcFee = state.config.zoneBCalcFee !== false;
@@ -3359,7 +3216,6 @@
                 : (zoneBCalcFee ? Math.round(distKm * perKmRate) : 0);
             return {
                 distanceKm: distKm,
-                nearestHub,
                 zoneALimitKm,
                 isWithin3km: isWithinZoneA,
                 isWithinZoneA,
@@ -3714,8 +3570,6 @@
                 orderDate: sched.orderDateStr,
                 deliveryDate: sched.deliveryDateStr,
                 deliverySlot,
-                assignedHubId: totals.zone.nearestHub.id,
-                assignedHub: totals.zone.nearestHub.label,
                 customer: {
                     name,
                     phone,
@@ -3723,8 +3577,6 @@
                     notes,
                     lat: state.customerLocation.lat,
                     lng: state.customerLocation.lng,
-                    assignedHub: totals.zone.nearestHub.label,
-                    assignedHubId: totals.zone.nearestHub.id,
                     distanceKm: totals.zone.distanceKm,
                     deliveryDate: sched.deliveryDateStr,
                     deliverySlot
@@ -4369,10 +4221,6 @@
                                 <span>📅 ${order.deliveryDate}</span>
                                 <span>⏰ ${order.deliverySlot}</span>
                             </div>
-                            <div class="px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200 text-[11px] font-bold text-slate-700 mb-3 flex items-center gap-1.5">
-                                <i data-lucide="warehouse" class="w-3.5 h-3.5 text-farm-600"></i>
-                                <span>Hub: <strong>${order.assignedHub || 'Main Hub'}</strong> (${order.customer.distanceKm} km)</span>
-                            </div>
 
                             <div class="text-xs text-slate-700 space-y-1 mb-3">
                                 <p><strong>${order.customer.name}</strong> • <span class="font-mono">${order.customer.phone}</span></p>
@@ -4832,33 +4680,19 @@
             }
         }
 
-        let draggedProductId = null;
-
         function renderKdsStockList() {
             const container = document.getElementById('kds-stock-list');
             const countBadge = document.getElementById('kds-catalog-count');
-            const sorted = getSortedProducts(state.products);
-            if (countBadge) countBadge.textContent = `${sorted.length} Items`;
+            if (countBadge) countBadge.textContent = `${state.products.length} Items`;
 
-            if (sorted.length === 0) {
+            if (state.products.length === 0) {
                 container.innerHTML = `<div class="py-8 text-center text-xs text-slate-400 font-semibold">No products in catalog yet. Use the form above to add fresh vegetables or fruits.</div>`;
                 return;
             }
 
-            container.innerHTML = sorted.map((item, idx) => `
-                <div class="drag-item py-3.5 px-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-grab active:cursor-grabbing"
-                     draggable="true"
-                     data-product-id="${item.id}"
-                     ondragstart="handleProdDragStart(event, '${item.id}')"
-                     ondragover="handleProdDragOver(event)"
-                     ondragleave="handleProdDragLeave(event)"
-                     ondrop="handleProdDrop(event, '${item.id}')"
-                     ondragend="handleProdDragEnd(event)">
+            container.innerHTML = state.products.map(item => `
+                <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div class="flex items-center gap-3 min-w-0">
-                        <div class="flex flex-col items-center text-slate-400 hover:text-farm-600 shrink-0" title="Drag to reorder">
-                            <i data-lucide="grip-vertical" class="w-4 h-4"></i>
-                            <span class="text-[9px] font-mono font-bold">#${idx + 1}</span>
-                        </div>
                         <img src="${item.image}" class="w-12 h-12 rounded-xl object-cover border border-slate-200 shrink-0" onerror="this.src='https://placehold.co/100x100/15803d/ffffff?text=Produce'">
                         <div class="min-w-0">
                             <div class="flex items-center gap-2 flex-wrap">
@@ -4894,49 +4728,6 @@
                 </div>
             `).join('');
             lucide.createIcons();
-        }
-
-        function handleProdDragStart(e, id) {
-            draggedProductId = id;
-            e.currentTarget.classList.add('dragging');
-            e.dataTransfer.effectAllowed = 'move';
-            e.dataTransfer.setData('text/plain', id);
-        }
-
-        function handleProdDragOver(e) {
-            e.preventDefault();
-            e.dataTransfer.dropEffect = 'move';
-            e.currentTarget.classList.add('drag-over');
-        }
-
-        function handleProdDragLeave(e) {
-            e.currentTarget.classList.remove('drag-over');
-        }
-
-        function handleProdDragEnd(e) {
-            document.querySelectorAll('.drag-item').forEach(el => el.classList.remove('dragging', 'drag-over'));
-            draggedProductId = null;
-        }
-
-        async function handleProdDrop(e, targetId) {
-            e.preventDefault();
-            e.currentTarget.classList.remove('drag-over');
-            if (!draggedProductId || draggedProductId === targetId) return;
-
-            const currentOrder = getSortedProducts(state.products).map(p => String(p.id));
-            const fromIdx = currentOrder.indexOf(String(draggedProductId));
-            const toIdx = currentOrder.indexOf(String(targetId));
-            if (fromIdx === -1 || toIdx === -1) return;
-
-            const [moved] = currentOrder.splice(fromIdx, 1);
-            currentOrder.splice(toIdx, 0, moved);
-
-            state.config.productDisplayOrder = currentOrder;
-            saveState();
-            await saveConfigToCloud();
-            renderKdsStockList();
-            renderMenu();
-            showToast('Storefront display order updated & synced!', 'success');
         }
 
         async function saveProductEdits(productId) {
@@ -5027,7 +4818,6 @@
             if (leadTitleEl) leadTitleEl.value = state.config.leadTitleText || DEFAULT_LEAD_POPUP_CONFIG.leadTitleText;
             if (leadSubtitleEl) leadSubtitleEl.value = state.config.leadSubtitleText || DEFAULT_LEAD_POPUP_CONFIG.leadSubtitleText;
             if (leadCtaEl) leadCtaEl.value = state.config.leadCtaText || DEFAULT_LEAD_POPUP_CONFIG.leadCtaText;
-            renderHubsList();
         }
 
         async function saveUpiConfig() {
@@ -5370,10 +5160,6 @@
                         <div class="px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-[11px] font-extrabold text-amber-950 flex items-center justify-between">
                             <span>📅 ${order.deliveryDate}</span>
                             <span>⏰ ${order.deliverySlot}</span>
-                        </div>
-                        <div class="px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200 text-[11px] font-bold text-slate-700 flex items-center gap-1.5">
-                            <i data-lucide="warehouse" class="w-3.5 h-3.5 text-farm-600"></i>
-                            <span>Hub: <strong>${order.assignedHub || 'Main Hub'}</strong> (${order.customer.distanceKm} km)</span>
                         </div>
 
                         <div class="text-xs text-slate-700 space-y-1">
